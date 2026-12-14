@@ -1,0 +1,35 @@
+{
+ "arms_shown": [
+  "A6",
+  "C6"
+ ],
+ "attribution": "Sentinel-2 L2A (Copernicus) via Earth Search",
+ "banner": "Unscored illustration: no ground truth exists for these tiles. Parameters frozen on France; not a result.",
+ "block_json_sha256": "15fcdda4da75a165f9e1eb8d7e5734664e487e88cd04443e371bb2c9f4f4f6c3",
+ "caption": "Large area, demo only: 16 adjacent 2.56 km tiles in France (Beauce), each predicted on its own with the settings frozen on French validation. No reference fields and no score. Straight seams every 2.56 km are tile edges. Imagery: our own six-month NDVI composite of 2019 Sentinel-2 (same recipe as the Punjab tiles), not the AI4Boundaries composite.",
+ "chips": [
+  "FRM_00",
+  "FRM_01",
+  "FRM_02",
+  "FRM_03",
+  "FRM_10",
+  "FRM_11",
+  "FRM_12",
+  "FRM_13",
+  "FRM_20",
+  "FRM_21",
+  "FRM_22",
+  "FRM_23",
+  "FRM_30",
+  "FRM_31",
+  "FRM_32",
+  "FRM_33"
+ ],
+ "crs": "EPSG:32631",
+ "frozen_v3_sha256": "5582f6e8ad5e45f3e000c6d3df8f62ce87b4c1644e9c93ff7291ba46f5cd0dd4",
+ "run_id": "block-fr-5582f6e8ad5e",
+ "run_id_rule": "block-<region>-<first 12 hex of sha256 of configs/frozen_v3.json>",
+ "split": "unlabelled",
+ "status": "none",
+ "tile_rule_sha256": "5dccd49aa47bf86d79024ecc14d8e4726a370618baf032202a66408f5381034f"
+}

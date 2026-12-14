@@ -1,0 +1,17 @@
+{
+ "bytes": 31127460,
+ "bytes_note": "decoded window bytes plus STAC response bytes; compressed COG blocks are not observable",
+ "decoded_window_bytes": 25493504,
+ "minutes": 48.58,
+ "n_search": 12,
+ "n_windows": 254,
+ "stac_bytes": 5633956,
+ "tile_rule_sha256_after": "5dccd49aa47bf86d79024ecc14d8e4726a370618baf032202a66408f5381034f",
+ "tiles": {
+  "Faisalabad": [
+   "PK_11"
+  ],
+  "Okara": [],
+  "Sahiwal": []
+ }
+}

@@ -1,0 +1,4 @@
+#!/bin/bash
+P="$(cd "$(dirname "$0")/.." && pwd)"
+sed 's#</body>#<script>addEventListener("load",()=>{const k=3.7795;const r=[];document.querySelectorAll(".col").forEach((c,i)=>{r.push("col"+(i+1)+" top="+(c.getBoundingClientRect().top/k).toFixed(0));c.querySelectorAll(":scope>.sec").forEach(e=>{r.push("c"+(i+1)+" "+(e.querySelector(".bar")?e.querySelector(".bar").textContent.slice(0,14):"terms")+" "+(e.getBoundingClientRect().height/k).toFixed(0))})});const d=document.createElement("pre");d.id="rep";d.textContent=r.join("|");document.body.appendChild(d)})</script></body>#' "$P/poster.html" > "$P/poster.check.html"
+(cd /tmp && timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=5000 --dump-dom "file://$P/poster.check.html" 2>/dev/null | grep -o 'id="rep">[^<]*'); rm -f "$P/poster.check.html"

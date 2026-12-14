@@ -1,0 +1,115 @@
+@page { size: 841mm 1189mm; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+:root { --navy:#1F2A55; --purple:#5B3B8C; --teal:#1E7F7A; --olive:#7A7A2A; --gold:#E0A526; --grey:#F2F3F6; --ink:#1b1f2a }
+html, body { width: 841mm; height: 1189mm }
+body { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 26pt; line-height: 1.25; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.page { width: 841mm; height: 1189mm; display: flex; flex-direction: column; overflow: hidden; background: #fff }
+.ph { background:#FFE45C; color:#000; padding: 0 .25em; border-radius: 4pt; font-weight: 700 }
+header { background: var(--navy); color:#fff; height: 125mm; padding: 0 20mm; display:flex; align-items:center; gap: 20mm; flex: none }
+.logo { width: 70mm; height: 70mm; border: none; border-radius: 6mm; display:flex; align-items:center; justify-content:center; text-align:center; flex:none }
+.logo .ph { font-size: 26pt }
+.htext { flex: 1; text-align: center }
+h1 { font-size: 80pt; line-height: 1.05; font-weight: 800; letter-spacing: -.5pt }
+.sub { font-size: 28pt; margin-top: 2mm; opacity: .95 }
+.names { font-size: 32pt; font-weight: 700; color: var(--gold); margin-top: 3mm }
+.names .ph { color:#000 }
+.meta { font-size: 25pt; margin-top: 2mm }
+.abstract { margin: 9mm 20mm 0; background: var(--grey); padding: 6mm 10mm; border-radius: 4mm; font-size: 25pt; line-height: 1.3; flex:none }
+.abstract b { color: var(--navy) }
+.keys { margin: 9mm 20mm 0; display:grid; grid-template-columns: repeat(4,1fr); gap: 12mm; flex:none }
+.key { border-top: 6pt solid var(--gold); padding-top: 4mm; text-align:center }
+.key .n { font-size: 72pt; font-weight: 800; color: var(--navy); line-height: 1.05 }
+.key .l { font-size: 23pt; line-height: 1.25; margin-top: 2mm }
+.cols { margin: 10mm 20mm 0; display:grid; grid-template-columns: repeat(3,1fr); gap: 16mm; flex: 1; min-height:0 }
+.col { display:flex; flex-direction:column; gap: 6mm; min-width:0 }
+.sec { min-width:0 }
+.bar { color:#fff; font-size: 34pt; font-weight: 800; padding: 2mm 7mm; border-radius: 3mm; margin-bottom: 4mm }
+.navy{background:var(--navy)} .purple{background:var(--purple)} .teal{background:var(--teal)} .olive{background:var(--olive)}
+p { margin-bottom: 3mm } 
+ul { padding-left: 11mm } li { margin-bottom: 2mm }
+img { display:block; max-width:100% }
+.fig { margin-top: 3mm }
+.cap { font-size: 22pt; line-height:1.25; color:#333; margin-top: 2mm }
+.box { background: var(--grey); border-radius: 4mm; padding: 6mm 8mm }
+table { border-collapse: collapse; width:100%; font-size: 24pt }
+th, td { padding: 2mm 3mm; border-bottom: 2pt solid #cdd0da; text-align:left }
+th { background: var(--navy); color:#fff }
+td.k { background: var(--gold); font-weight:800 }
+.cmp { display:grid; grid-template-columns: 1fr 1fr; gap: 4mm; font-size: 23pt }
+.cmp h4 { font-size: 23pt; padding: 2mm 4mm; color:#fff; border-radius: 2mm; margin-bottom: 3mm }
+.cmp .a h4 { background:#8a8fa3 } .cmp .b h4 { background: var(--olive) }
+.cmp .st { background:#fff; border: 2pt solid #c5c8d4; border-radius: 2mm; padding: 2mm 4mm; margin-bottom: 7mm; position:relative; min-height: 22mm; display:flex; align-items:center }
+.cmp .b .st { border-color: var(--olive) }
+.cmp .st:not(:last-child)::after { content:"\25BC"; position:absolute; left: 50%; bottom:-8.5mm; transform:translateX(-50%); font-size: 20pt; color:#666 }
+.flow { display:flex; flex-direction:column; gap: 5mm }
+.flow .s { display:flex; align-items:center; gap: 5mm; background: var(--grey); border-left: 8pt solid var(--navy); border-radius: 2mm; padding: 1.5mm 5mm; font-size: 25pt; line-height:1.2 }
+.flow .n { flex:none; width: 14mm; height: 14mm; border-radius:50%; background: var(--navy); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size: 28pt }
+.strip { display:grid; gap: 2mm }
+.strip div { text-align:center; font-size: 22pt; line-height:1.15 }
+.strip img { width:100% }
+.maths .katex { font-size: 1em }
+.maths .katex-display { margin: 1.5mm 0; overflow: hidden }
+.sm { font-size: 23pt; line-height:1.2 }
+.refs { font-size: 20pt; line-height: 1.12 }
+.refs li { margin-bottom: 1mm } .refs ul { list-style:none; padding:0 }
+footer { background: var(--navy); color:#fff; height: 32mm; margin-top: 8mm; padding: 0 20mm; display:flex; align-items:center; justify-content:space-between; font-size: 24pt; flex:none }
+.strip.big div { font-size: 28pt; font-weight:700 }
+.unsc { background:#B3261E; color:#fff; font-weight:800; font-size:30pt; text-align:center; padding:2mm 4mm; border-radius:2mm; margin-bottom:3mm }
+.rd { margin: 4mm 20mm 0; font-size: 22pt; color:#555; text-align:center; flex:none }
+.key .pl { font-size: 22pt; font-style: italic; line-height: 1.2; margin-top: 2mm; color:#333 }
+.kfoot { margin: 5mm 20mm 0; font-size: 22pt; line-height:1.25; color:#333; text-align:center; flex:none }
+.pl { font-size: 22pt; font-style: italic; line-height: 1.2; color:#2b3040 }
+p.pl { margin-bottom: 2mm }
+.terms { font-size: 22pt; line-height:1.2 }
+.terms h4 { font-size: 28pt; color: var(--navy); margin-bottom: 2mm }
+.terms ul { padding-left: 8mm } .terms li { margin-bottom: 1.2mm }
+.crop { width:100%; height: 62mm; object-fit: cover }
+.cmp .st { min-height: 14mm; margin-bottom: 6mm; padding: 1mm 4mm }
+.cmp .st:not(:last-child)::after { bottom:-7mm; font-size:16pt }
+.flow { gap: 3mm } .flow .s { padding: 1mm 4mm } .flow .n { width:11mm; height:11mm; font-size:24pt }
+.maths .katex { font-size: .9em }
+.key .n { font-size: 64pt }
+.keys { margin-top: 6mm } .abstract { margin-top: 6mm }
+.kfoot { margin-top: 3mm }
+.refs { font-size: 19pt; line-height:1.1 }
+.bar { padding: 1mm 6mm; margin-bottom: 3mm }
+.col { gap: 4mm }
+.fig { margin-top: 2mm }
+body { line-height: 1.2 }
+p { margin-bottom: 2mm }
+.crop { height: 38mm }
+.cmp .st { min-height: 11mm; margin-bottom: 5mm }
+.cmp h4 { margin-bottom: 2mm }
+.box { padding: 4mm 6mm }
+.terms ul { padding-left: 6mm } .terms li { margin-bottom: .6mm }
+.refs { font-size: 18.5pt }
+.pl { line-height: 1.15 }
+.maths .katex-display { margin: .5mm 0 }
+.terms { line-height:1.15 }
+.cmp .st { min-height: 9mm; margin-bottom: 4.5mm }
+.cmp .st:not(:last-child)::after { bottom:-6mm }
+.flow { gap: 2mm }
+.cap { line-height:1.18 }
+.cols { margin-top: 5mm }
+.abstract { padding: 4mm 10mm }
+.keys { margin-top: 5mm } .abstract { margin-top: 5mm }
+.key { padding-top: 2mm }
+.sec .bar { font-size: 33pt }
+.col { gap: 3mm }
+.maths .box { padding: 3mm 6mm }
+.crop { height: 60mm }
+.refs { font-size: 20pt; line-height: 1.12 }
+.col:nth-child(3) .sec { margin-bottom: 2mm }
+/* col 3 has spare room: larger text there */
+.col:last-child { font-size: 26pt }
+.col:last-child .pl, .col:last-child .cap { font-size: 23pt }
+.col:last-child table { font-size: 25.5pt }
+.cmp .st { padding-top:.5mm; padding-bottom:.5mm }
+/* larger text, taller page (PDF only, not printed) */
+@page { size: 841mm 1360mm }
+html, body, .page { height: 1360mm }
+body { font-size: 30pt }
+.cap, .pl, .key .pl, .kfoot, .terms, .sm, .strip div, .rd { font-size: 26pt }
+.cmp, .cmp h4, .key .l, table { font-size: 27pt }
+.abstract, .flow .s { font-size: 28pt }
+.refs { font-size: 22pt }

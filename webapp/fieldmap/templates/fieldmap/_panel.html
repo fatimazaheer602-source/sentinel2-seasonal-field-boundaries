@@ -1,0 +1,127 @@
+<aside class="panel" aria-label="Controls and numbers">
+  <section class="p-sec p-title">
+    <h1>{% if region_key == 'fr' %}France{% elif region_key == 'at' %}Austria{% elif region_key == 'pk' %}Punjab{% elif region_key == 'blocks' %}Large area{% else %}Synthetic sample{% endif %}</h1>
+    <div class="kind">{{ crumb }}</div>
+  </section>
+
+  <section class="p-sec" id="sec-region">
+    <h2>About this region</h2>
+    {% if run.caption %}<blockquote class="run-caption">{{ run.caption }}</blockquote>{% endif %}
+    {% if run_kind == 'val' %}<p>These tiles were used to choose the method's settings, so any score shown here is a selection number, not a result.</p>
+    {% elif run_kind == 'test' or run_kind == 'at-test' %}<p>These tiles were scored once, after the settings were frozen. Scores shown here are test results.</p>
+    {% elif run_kind == 'unlabelled' %}<p>No farmer declarations exist for these tiles, so nothing can be checked or scored.</p>
+    {% elif run_kind == 'block' %}<p>Each area is 4 × 4 tiles of 2.56 km. The method ran on each tile separately, so fields are cut where tiles meet (the dashed lines). Nothing is scored.</p>
+    {% if block_region == 'fr' or block_region == 'at' %}<p>The images under these fields are our own 2019 Sentinel-2 composite, built the same way as the Punjab tiles, not the AI4Boundaries composite.</p>{% endif %}
+    {% endif %}
+    <details class="p-more" id="regions-more">
+      <summary>Compare with other regions</summary>
+      <div id="regions-body" class="ins"><p class="muted">Loading.</p></div>
+    </details>
+  </section>
+
+  <section class="p-sec" id="sec-chip">
+    <h2>Tile</h2>
+    <div id="chip-open" hidden>
+      <div class="muted-2">Image tile, 2.56 km</div>
+      <div id="chip-head" class="chip-head"></div>
+      <div id="chip-decl" class="muted-2"></div>
+      <div id="chip-example" class="hint" hidden></div>
+      <div id="chip-note" class="note" hidden></div>
+      {% if run_kind != 'block' %}<button type="button" class="btn" id="back-all">Back to all tiles</button>{% endif %}
+    </div>
+    <div id="chip-none">
+      {% if run_kind == 'block' %}<p id="block-open" class="muted-2">Loading the tiles.</p>
+      {% elif run_kind == 'unlabelled' %}<p>Click a yellow dot on the map, or open a tile:</p><div id="tile-buttons" class="btn-row"></div>
+      {% else %}<p>Click a yellow dot on the map, or open an example:</p><div id="examples" class="btn-col"></div><p id="example-note" class="hint"></p>{% endif %}
+    </div>
+  </section>
+
+  <section class="p-sec" id="sec-layers">
+    <h2>What the method looked at</h2>
+    <label class="sat-toggle"><input type="checkbox" id="sat-toggle" disabled title="Open a tile first"> Show what the satellite saw (10 m, 2019)</label>
+    <p class="hint">The background photo is recent and sharp. The method only saw 10 m Sentinel-2 pixels from 2019: each square is 10 m × 10 m. Turn this on to see them.</p>
+    <div class="sat-opts" id="sat-opts" hidden>
+      <label class="check"><input type="radio" name="img" id="true-toggle" value="true" checked disabled> Colour photo, July 2019</label>
+      <label class="check"><input type="radio" name="img" id="ndvi-toggle" value="ndvi" disabled> Greenness (NDVI), by month</label>
+      <div class="slider-row">
+        <input type="range" id="ndvi-month" min="0" max="5" step="1" value="0" disabled aria-label="Month of the greenness image">
+        <output id="ndvi-label" for="ndvi-month">March 2019</output>
+      </div>
+      <div id="strip" class="strip" aria-label="Six monthly greenness images"></div>
+      <label class="field">Image strength
+        <input type="range" id="opacity" min="0" max="1" step="0.05" value="1">
+      </label>
+    </div>
+  </section>
+
+  <section class="p-sec" id="sec-compare">
+    <h2>Compare</h2>
+    <div class="seg" role="radiogroup" aria-label="View">
+      <label><input type="radio" name="cmode" id="mode-one" value="one" checked><span>One map</span></label>
+      <label><input type="radio" name="cmode" id="mode-side" value="side"><span>Side by side</span></label>
+    </div>
+    <div id="presets" class="btn-row"></div>
+    <label class="field" id="left-wrap">Left map<select id="left-select"></select></label>
+    <label class="field" id="right-wrap"><span id="right-label">Layer shown</span><select id="right-select"></select></label>
+    {% if run_kind == 'at-test' %}
+    <div class="field">Settings
+      <div class="seg stack" role="radiogroup" aria-label="Settings">
+        <label><input type="radio" name="settings" id="settings-T" value="T" checked><span>Chosen in France (transfer)</span></label>
+        <label><input type="radio" name="settings" id="settings-L" value="L"><span>Re-chosen in Austria (local)</span></label>
+      </div>
+    </div>
+    {% endif %}
+    <label class="check"><input type="checkbox" id="fill-toggle"> Fill each field with a colour</label>
+    <div id="fill-extra" hidden>
+    <p class="hint">Colours only tell neighbouring fields apart. The same colour on both sides does not mean a match.</p>
+    {% if run_kind != 'unlabelled' and run_kind != 'block' %}
+    <div class="field">Colour fields by
+      <label class="check"><input type="radio" name="colourby" id="colour-identity" value="identity" checked> Each field its own colour</label>
+      <label class="check"><input type="radio" name="colourby" id="colour-result" value="result"> Matched or missed</label>
+    </div>
+    {% endif %}
+    </div>
+    <label class="field" id="fill-strength" hidden>Colour strength
+      <input type="range" id="fill-opacity" min="0" max="0.85" step="0.05" value="0.45">
+    </label>
+  </section>
+
+  <section class="p-sec" id="sec-drawn" hidden>
+    <svg class="vz-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="vz-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#D6DCD3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9AA59E" stroke-width="2"/></pattern></defs></svg>
+    <h2 id="drawn-title">{% if run_kind == 'block' %}What the methods drew on this area{% else %}What the methods drew on this tile{% endif %}</h2>
+    <div id="drawn-body" class="ins"></div>
+    {% if run_kind == 'block' %}<div id="grid-body" class="ins"></div>{% endif %}
+  </section>
+
+  {% if scored_run %}
+  <section class="p-sec" id="sec-scores">
+    <h2>How this tile scored</h2>
+    <div id="score-kind" class="score-kind"></div>
+    <div id="scores" class="scores"><span class="muted">Open a tile to see its score.</span></div>
+    <div id="among" class="ins" hidden></div>
+    <p class="hint">F1 runs from 0 to 1 (1 = every declared field found, nothing extra). A predicted field counts as found when it overlaps a declared field by more than half. Unmasked also counts predicted fields outside declared farmland as errors.</p>
+    <p class="caption">{{ score_caption }}</p>
+  </section>
+  {% endif %}
+
+  <details class="p-sec" id="sec-tech">
+    <summary>Technical details</summary>
+    <label class="field">Method (technical name)
+      <select id="arm-select" aria-label="Method (technical name)">{% for a in config.arms %}<option value="{{ a }}"{% if a == config.defaultArm %} selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+    </label>
+    {% if scored_run %}<div id="tech-scores" class="scores"></div>{% else %}<p class="caption">{{ score_caption }}</p>{% endif %}
+    {% if run_kind != 'unlabelled' and run_kind != 'block' %}
+    <details class="c1">
+      <summary>Gate caveat C1</summary>
+      <p><strong>Gate caveat C1 (Phase 0, France validation, reference parcels used as an oracle):</strong> with six NDVI dates, 59.7% of adjacent qualifying parcel pairs (95% CI 57.5–62.3%) differ by more than within-parcel noise; with the best single date (August), 41.1% (95% CI 39.6–43.7%). No gate size bin (core pixels: small 20–49, medium 50–199, large ≥ 200) reaches a lower CI bound of 60% (54.3%, 59.1%, 55.4%), so this table supports no field-level claim in any size bin. Heavy under-segmentation is expected. The gate bins are not this table's XS/S/M/L bins.</p>
+    </details>
+    {% endif %}
+    <form class="run-pick" method="get">
+      <label for="run-select">Run</label>
+      <select id="run-select" name="run" onchange="this.form.submit()">
+        {% for r in runs %}<option value="{{ r.run_id }}"{% if r.id == run.id %} selected{% endif %}>{{ r.run_id }}</option>{% endfor %}
+      </select>
+      <div class="muted">Run: {{ run.run_id }}</div>
+    </form>
+  </details>
+</aside>

@@ -1,0 +1,53 @@
+{% extends "fieldmap/base.html" %}
+{% load static %}
+{% block title %}Dashboard · Field boundaries from time{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'fieldmap/viz.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'fieldmap/dashboard.css' %}?v=ux3">
+<script defer src="{% static 'fieldmap/vizkit.js' %}"></script>
+<script defer src="{% static 'fieldmap/dashboard.js' %}?v=ux3"></script>
+{% endblock %}
+{% block banners %}{% endblock %}
+{% block content %}
+<div id="db-cfg" hidden data-results="{% static 'fieldmap/viz/method/results.json' %}" data-regions="{% static 'fieldmap/viz/regions.json' %}" data-runs="/api/runs/" data-a6="{% static 'fieldmap/viz/method/a6_full.png' %}" data-map="{% url 'map' %}"></div>
+<main class="db-main">
+<h1>Dashboard</h1>
+<p class="db-lead">The numbers behind the maps, in one place. Scores come from the test split, read once. The Punjab areas and the large areas are unscored: no ground truth exists for them.</p>
+
+<section class="db-cards" aria-label="Headline numbers">
+  <div class="db-num"><b id="n-tiles">...</b><span>Test tiles scored</span><small id="n-tiles-sub">France and Austria</small></div>
+  <div class="db-num"><b id="n-parcels">...</b><span>Declared fields checked (France)</span><small>fields drawn by farmers' own declarations</small></div>
+  <div class="db-num"><b id="n-found">...</b><span>Fields found in the large areas</span><small>Beauce, Marchfeld, Sahiwal (unscored)</small></div>
+  <div class="db-num"><b>3</b><span>Regions</span><small>France · Austria · Punjab (unscored)</small></div>
+</section>
+
+<section class="db-row">
+  <div class="db-card db-7">
+    <span class="db-badge">test split, read once</span>
+    <h2>F1 on the France test split (read once, 269 tiles)</h2>
+    <p class="db-sub">F1 is a single score from 0 (nothing right) to 1 (perfect). Whiskers show the 95 % interval. Hover a bar for exact values.</p>
+    <div id="db-scores" class="db-chart"></div>
+  </div>
+  <div class="db-card db-5">
+    <span class="db-badge">test split, read once</span>
+    <h2>Six months vs one month</h2>
+    <p class="db-sub">Gain in F1 from using six months instead of July alone. Right of the line means six months is better.</p>
+    <div id="db-h1" class="db-chart"></div>
+    <p class="db-note">France: 95 % interval. Austria: 97.5 % interval (stricter, set in advance). Austria uses the settings chosen on France, unchanged.</p>
+    <!-- src: read_1/tables.md T4 "Delta F1 [95% CI]"; read_2/tables.md P-T-S "97.5% CI" -->
+  </div>
+</section>
+
+<section class="db-card db-full">
+  <h2>How big are the fields the method found?</h2>
+  <p class="db-sub">Share of all mapped area, edge segments included. From the method's own fields only; no labels used. None of these areas is scored.</p>
+  <div id="db-sizes" class="db-chart"></div>
+</section>
+
+<section class="db-full">
+  <h2>Open on the map</h2>
+  <p class="db-sub">Each link opens the interactive map at that place. Where a comparison exists you can also open it side by side: one month against six months.</p>
+  <div id="db-links" class="db-links"></div>
+</section>
+</main>
+{% endblock %}

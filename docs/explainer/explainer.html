@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field boundaries from time: explainer</title>
+<style>
+:root{--paper:#f5f0e4;--card:#fffdf7;--ink:#2a2822;--mute:#6b6556;--line:#d9cfb8;--soil:#7a5c3a;--wheat:#d9b45a;--navy:#1f3a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(160deg,#16303f,#1f3a4d 60%,#2c4a3c);color:#f3ecd9;padding:44px 0 36px}
+header.hero h1{font-size:clamp(22px,3.2vw,34px)}
+header.hero .wt{color:#d9b45a;font-size:14px;letter-spacing:.04em;margin-top:6px}
+header.hero p{max-width:780px;margin:16px 0 0;font-size:18px;color:#e6dec8}
+section{padding:38px 0 12px}
+section h2{font-size:26px}
+.num{display:inline-block;background:var(--soil);color:#fff;border-radius:50%;width:32px;height:32px;text-align:center;line-height:32px;font:600 16px system-ui;margin-right:10px;vertical-align:3px}
+.lead{color:var(--mute);margin:8px 0 18px;max-width:800px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:0 1px 2px rgba(60,40,10,.06)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.fig{position:relative}
+canvas{display:block;width:100%;height:auto;border-radius:6px;background:#1b2024;touch-action:pan-y}
+.tag{position:absolute;top:8px;left:8px;background:rgba(20,18,12,.72);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;pointer-events:none}
+.stg{position:absolute;right:8px;top:8px;background:rgba(255,253,247,.92);color:#2a2822;font-size:13px;font-weight:600;padding:3px 10px;border-radius:10px;pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+button,select{font:inherit;font-size:14px;border:1px solid #b9ad92;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+button:hover{background:#f1e9d4}
+button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--soil)}
+.cap{font-size:13.5px;color:var(--mute);margin-top:8px}
+.thesis{border-left:4px solid var(--wheat);padding:6px 14px;margin:14px 0 0;font-family:Georgia,serif;font-size:18px;background:#fbf4de}
+.legend{display:inline-flex;flex-wrap:wrap;gap:14px;font-size:13.5px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips span{font-size:12.5px;padding:2px 10px;border-radius:12px;background:#ece3cd;color:#6b6556}
+.chips span.on{background:var(--navy);color:#fff}
+.meter{height:10px;background:#e8dfc8;border-radius:5px;overflow:hidden;flex:1;min-width:120px}
+.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9b45a,#0072B2)}
+.demo{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);border:1px solid #9c917a;border-radius:10px;overflow:hidden;background:#fff}
+@media(max-width:820px){.demo{grid-template-columns:1fr}}
+.demo .top{grid-column:1/-1;background:var(--navy);color:#f3ecd9;padding:8px 14px;display:flex;gap:14px;align-items:center;font-size:14px;flex-wrap:wrap}
+.demo .top b{font-family:Georgia,serif}
+.banner{grid-column:1/-1;background:#fff3c4;color:#4a3b00;border-bottom:1px solid #e0cd7a;padding:7px 14px;font-size:13.5px;min-height:34px}
+.mapwrap{position:relative;background:#222}
+.mapwrap canvas{border-radius:0;cursor:grab}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:1px}
+.zoom button{width:30px;height:30px;padding:0;font-size:18px;border-radius:3px;border:1px solid #888}
+.attr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.8);font-size:10.5px;padding:1px 6px;color:#333}
+.fly{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(20,30,40,.85);color:#fff;font-size:13px;padding:4px 14px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.panel{padding:12px 14px;background:#faf7ee;font-size:14px;border-left:1px solid #d6ccb2}
+.panel h3{margin:10px 0 4px;font:600 13px system-ui;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.panel h3:first-child{margin-top:0}
+.panel label{display:block;margin:3px 0}
+.panel input:disabled+span{color:#999}
+pre{background:#1e2a33;color:#dfe8ee;padding:14px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.5;margin:0}
+.str{color:#f0c987}
+footer{margin:40px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Spatiotemporal Superpixel Clustering for Agricultural Field Boundary Delineation from Multi-Temporal Satellite Imagery</h1>
+<div class="wt">(working title)</div>
+<p>Everything on this page is a synthetic, procedurally generated illustration. It shows the idea, what the boundaries look like, and what the demo page will look like. It contains no real data and no results.</p>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2><span class="num">1</span>A year of satellite pictures</h2>
+<p class="lead">Fields change colour through the season. Move over the picture to see how the greenness (NDVI) of any pixel rises and falls.</p>
+<div class="grid2">
+ <div class="card">
+  <div class="fig"><canvas id="c1" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="s1stg">March</span></div>
+  <div class="ctl">
+   <button id="p1">Pause</button>
+   <input type="range" id="t1" min="0" max="500" value="0" aria-label="Month">
+   <button id="v1a" class="on">True colour</button><button id="v1b">NDVI</button>
+  </div>
+  <div class="cap" id="s1cap"></div>
+ </div>
+ <div class="card">
+  <canvas id="ch1" width="420" height="330"></canvas>
+  <div class="cap" id="ch1cap">Hover or tap the picture to pick a pixel.</div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">2</span>Why one image is not enough</h2>
+<p class="lead">Left: one July picture. Right: the same place as the months go by. Two neighbouring fields look the same in July, but not in every month.</p>
+<div class="card">
+ <div class="grid3">
+  <div class="fig"><canvas id="c2a" width="768" height="512"></canvas><span class="tag">Illustration (synthetic)</span><span class="stg">One image: July</span></div>
+  <div class="fig"><canvas id="c2b" width="768" height="512"></canvas><span class="tag">Illustration (synthetic)</span><span class="stg" id="s2stg">March</span></div>
+ </div>
+ <div class="ctl"><button id="p2">Pause</button><input type="range" id="t2" min="0" max="500" value="0" aria-label="Month"><span style="font-size:13px">Difference between the two fields</span><div class="meter"><b id="gm"></b></div></div>
+ <div class="cap" id="s2cap"></div>
+</div>
+<p class="thesis">A single image cannot resolve a field border; two adjacent fields with different phenology can.</p>
+</section>
+
+<section>
+<h2><span class="num">3</span>From six images to field outlines</h2>
+<p class="lead">One continuous run of the method: stack the months, cut the picture into small similar regions (superpixels), merge the most similar neighbours first, then trace the outlines. No labels are used.</p>
+<div class="card">
+ <div class="fig"><canvas id="cp" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="pstg">Stage 1 of 4</span></div>
+ <div class="ctl"><button id="pp">Pause</button><button id="pr">Restart</button><input type="range" id="pt" min="0" max="1000" value="0" aria-label="Progress"></div>
+ <div class="chips" id="pchips"><span>1 Stack the months</span><span>2 Superpixels (SLIC)</span><span>3 Merge neighbours</span><span>4 Trace outlines</span></div>
+ <div class="cap" id="pcap"></div>
+</div>
+<h3 style="font-family:Georgia,serif;margin:26px 0 8px;font-size:20px">Try the merge threshold</h3>
+<p class="lead" style="margin-top:0">Two regions join when it costs little: the cost is how much the variation inside the merged region grows. A threshold decides where merging stops. Drag it.</p>
+<div class="card">
+ <div class="fig"><canvas id="cm" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="mstg">Close to the true field map</span></div>
+ <div class="ctl"><button id="mp">Play</button><span style="font-size:13px">Merge less</span><input type="range" id="mt" min="0" max="1000" value="500" aria-label="Merge threshold"><span style="font-size:13px">Merge more</span></div>
+ <div class="cap" id="mcap"></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">4</span>Prediction against reference</h2>
+<p class="lead">Drag the divider: picture on the left, boundaries on the right. In "Both", blue lines agree with the reference, orange lines are missed, yellow lines are extra. The mismatches pulse.</p>
+<div class="card">
+ <div class="fig"><canvas id="cc" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span></div>
+ <div class="ctl" id="cmodes">
+  <button id="cpl">Pause sweep</button>
+  <button data-m="pred">Prediction</button><button data-m="ref">Reference</button><button data-m="both" class="on">Both</button><button id="cfill">Field colours</button>
+  <span id="clegend"></span>
+ </div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">5</span>What the output looks like at the endpoint</h2>
+<p class="lead">A mock of the web demo (Django + Leaflet). Switch the region and the map flies there. Layer toggles, month slider, zoom and drag all work.</p>
+<div class="demo">
+ <div class="top"><b>Field boundary demo</b><span>Region</span>
+  <select id="reg"><option>France</option><option>Austria</option><option>Punjab</option></select>
+  <span style="opacity:.75">Arm</span><select id="arm"><option>A6</option><option>A1</option></select>
+ </div>
+ <div class="banner" id="banner"></div>
+ <div class="mapwrap"><canvas id="cd" width="1152" height="768"></canvas>
+  <div class="zoom"><button id="zi">+</button><button id="zo">&minus;</button></div>
+  <span class="tag">Illustration (synthetic), not real data</span>
+  <div class="fly" id="fly"></div>
+  <div class="attr">Leaflet (mock) | synthetic imagery</div></div>
+ <div class="panel">
+  <h3>Layers</h3>
+  <label><input type="checkbox" id="l-pred" checked> <span>Predicted boundaries</span></label>
+  <label><input type="checkbox" id="l-ref"> <span id="l-ref-t">Reference parcels</span></label>
+  <label><input type="checkbox" id="l-ndvi"> <span>NDVI composite</span></label>
+  <div class="ctl" style="margin:2px 0 4px"><input type="range" id="l-m" min="0" max="5" value="0" aria-label="NDVI month"><output id="l-mo">2019-03-01</output></div>
+  <label><input type="checkbox" id="l-cov"> <span>Chip footprints (coverage)</span></label>
+  <h3>Chip-level numbers</h3>
+  <div id="scores" class="cap" style="margin:0">[scores appear here for labelled chips]</div>
+ </div>
+</div>
+<div class="cap">Banner wording is copied from the project's own banner definitions. The France line shown is the validation-split one. With both reference and prediction on, lines are coloured blue (agree), orange (missed), yellow (extra).</div>
+<div class="card" style="margin-top:16px">
+ <b>One feature a boundary layer returns</b> (fake coordinates and values; property names follow the exporter)
+ <pre style="margin-top:8px">{
+  "type": "Feature",
+  "geometry": { "type": "Polygon", "coordinates": [[[73.100, 31.200], [73.103, 31.200], [73.103, 31.203], [73.100, 31.203], [73.100, 31.200]]] },
+  "properties": {
+    "chip_id": <span class="str">"PK_0001"</span>, "split": <span class="str">"unlabelled"</span>, "arm": <span class="str">"A6"</span>, "label": 17,
+    "area_px": 140, "area_ha": 1.4,
+    "touches_frame": false,
+    "status": <span class="str">"none"</span>, "matched_ref": null, "iou": null, "best_for_refs": null, "under_seg": false,
+    "ndvi_mean": [0.31, 0.44, 0.62, 0.55, 0.28, 0.20]   // one value per month
+  }
+}</pre>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+Data: Sentinel-2 monthly composites via AI4Boundaries (France, Austria; 10 m pixels, 256x256 chips); Sentinel-2 for Punjab (no labels). Stack: Python, scikit-image, scikit-learn; Django + Leaflet. All imagery on this page is synthetic illustration.
+</div></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash2(ix,iy,s){let h=Math.imul(ix,374761393)+Math.imul(iy,668265263)+Math.imul(s,1274126177);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function vnoise(x,y,s){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);const a=hash2(ix,iy,s),b=hash2(ix+1,iy,s),c=hash2(ix,iy+1,s),d=hash2(ix+1,iy+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const MONTHS=["March","April","May","June","July","August"],MS=["Mar","Apr","May","Jun","Jul","Aug"];
+const MSTATE=["Mostly bare soil, winter crops starting","Winter crops greening, rapeseed in flower","Winter crops at their peak","Summer crops emerging, cereals ripening","Summer crops at peak, cereals golden or cut","Harvest: stubble, ripe and dying crops"];
+const LUT=(()=>{const st=[[0,[122,92,58]],[.25,[200,178,122]],[.45,[214,210,122]],[.65,[127,176,74]],[.85,[47,122,47]],[1,[20,80,42]]];const L=new Uint8Array(768);for(let i=0;i<256;i++){const v=i/255;let k=0;while(k<st.length-2&&v>st[k+1][0])k++;const a=st[k],b=st[k+1],f=clamp((v-a[0])/(b[0]-a[0]),0,1);for(let c=0;c<3;c++)L[i*3+c]=a[1][c]+(b[1][c]-a[1][c])*f}return L})();
+/* crops: n = NDVI by month (Mar..Aug), c = true colour by month, row = row contrast */
+const CROPS={
+ wheat:{n:[.40,.65,.85,.70,.28,.18],c:[100,104,62,84,120,54,66,128,48,160,156,72,212,182,96,186,160,104],row:.03},
+ rapeseed:{n:[.50,.80,.70,.28,.20,.18],c:[92,118,60,196,184,56,150,150,52,150,130,70,160,140,92,178,150,104],row:.03},
+ grass:{n:[.55,.62,.66,.64,.60,.58],c:[96,118,70,88,128,62,78,132,56,86,130,58,96,124,60,100,118,66],row:0},
+ maize:{n:[.15,.18,.30,.62,.85,.82],c:[122,94,68,118,92,66,110,104,66,76,112,52,38,98,40,44,100,42],row:.12},
+ potato:{n:[.12,.15,.35,.72,.85,.45],c:[120,94,68,116,90,64,88,110,60,58,112,46,38,98,40,128,112,64],row:.12},
+ beet:{n:[.15,.22,.50,.76,.80,.72],c:[118,92,66,112,100,64,84,118,56,60,118,48,52,112,46,60,110,50],row:.10},
+ barley:{n:[.18,.55,.80,.52,.24,.16],c:[112,100,66,84,120,54,70,126,50,190,172,86,208,178,98,184,160,104],row:.03},
+ soy:{n:[.14,.16,.30,.55,.78,.70],c:[122,94,68,120,92,66,112,102,66,92,118,60,56,116,48,70,114,52],row:.09},
+ rice:{n:[.10,.12,.20,.50,.80,.88],c:[148,124,90,150,128,92,140,130,100,110,124,96,74,130,60,58,128,52],row:.02},
+ cotton:{n:[.12,.14,.25,.45,.70,.80],c:[150,126,92,148,124,90,130,120,80,104,126,64,76,124,56,70,120,52],row:.08}};
+const curveAt=(c,t)=>{const i=Math.min(4,Math.floor(t)),f=t-i;return c[i]+(c[i+1]-c[i])*f};
+/* kind codes: 0 field, 1 road, 2 river, 3 wood, 4 farmstead, 5 village, 6 brick kiln */
+
+function genScene(o){
+ const TS=3,W=96,H=64,P=W*H,TW=W*TS,TH=H*TS,N=TW*TH,r=mulberry32(o.seed);
+ const cols=Math.max(2,Math.round(Math.sqrt(o.n*W/H))),rows=Math.max(2,Math.ceil(o.n/cols)),cw=W/cols,ch=H/rows,sd=[];
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=r()*Math.PI;sd.push({x:(i+.5+(r()-.5)*.85)*cw,y:(j+.5+(r()-.5)*.85)*ch,c:Math.cos(a),s:Math.sin(a),k:1+r()*r()*o.aniso,w:.8+r()*.6})}
+ const nS=sd.length,hr=new Int16Array(N);
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const X=x/TS,Y=y/TS,wx=X+(vnoise(X/9,Y/9,o.seed)-.5)*o.warp+(vnoise(X/3.5,Y/3.5,o.seed+4)-.5)*o.warp*.35,wy=Y+(vnoise(X/9+40,Y/9,o.seed+1)-.5)*o.warp+(vnoise(X/3.5,Y/3.5+30,o.seed+5)-.5)*o.warp*.35;let b=1e9,bi=0;for(let s=0;s<nS;s++){const q=sd[s],dx=wx-q.x,dy=wy-q.y,u=(dx*q.c+dy*q.s)/q.k,v=(-dx*q.s+dy*q.c)*q.k,d=(u*u+v*v)/(q.w*q.w);if(d<b){b=d;bi=s}}hr[y*TW+x]=bi}
+ let nid=nS;const special=[];
+ for(const c of(o.roads||[]).concat(o.river?[Object.assign({river:1},o.river)]:[])){const id=nid++;special.push([id,c.river?2:1]);const hz=c.o==="h",L=hz?W:H,M=hz?H:W;
+  for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const X=x/TS,Y=y/TS,a=hz?X:Y,b=hz?Y:X,ph=a/c.l*6.2832+c.p,f=c.c*M+c.A*Math.sin(ph)+c.A2*Math.sin(ph*2.3+1),df=(c.A*6.2832/c.l)*Math.cos(ph),d=Math.abs(b-f)/Math.sqrt(1+df*df)+(vnoise(X/5,Y/5,9)-.5)*.5;if(d<c.w)hr[y*TW+x]=id}}
+ const lab=new Int16Array(P),mp=new Map();
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;lab[p]=hr[(y*TS+1)*TW+x*TS+1];if(!mp.has(lab[p]))mp.set(lab[p],mp.size);}
+ const rlab=new Int16Array(P);for(let p=0;p<P;p++)rlab[p]=mp.get(lab[p]);
+ for(let i=0;i<N;i++){const id=hr[i];hr[i]=mp.has(id)?mp.get(id):rlab[(((i/TW)|0)/TS|0)*W+(((i%TW)/TS)|0)]}
+ const R=mp.size,kc=new Uint8Array(R);for(const[id,k]of special)if(mp.has(id))kc[mp.get(id)]=k;
+ const area=new Int32Array(R),nb=Array.from({length:R},()=>new Map());
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,a=rlab[p];area[a]++;for(const q of[x<W-1?p+1:-1,y<H-1?p+W:-1]){if(q<0)continue;const b=rlab[q];if(a!==b){nb[a].set(b,(nb[a].get(b)||0)+1);nb[b].set(a,(nb[b].get(a)||0)+1)}}}
+ let pair=null,pb=0;for(let a=0;a<R;a++)if(!kc[a]&&area[a]>80)for(const[b,c]of nb[a])if(b>a&&!kc[b]&&area[b]>80&&c>pb){pb=c;pair=[a,b]}
+ const cand=[];for(let f=0;f<R;f++)if(!kc[f]&&!(pair&&(f===pair[0]||f===pair[1])))cand.push(f);for(let i=cand.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
+ const take=(n,cond,code)=>{let c=0;for(const f of cand){if(c>=(n||0))break;if(!kc[f]&&cond(f)){kc[f]=code;c++}}};
+ take(o.wood,f=>area[f]>=50,3);take(o.farm,f=>area[f]>=25&&area[f]<=140,4);take(o.village,f=>area[f]>=45,5);take(o.kiln,f=>area[f]>=14&&area[f]<=50,6);
+ const crop=new Array(R).fill(null),mix=o.mix;if(pair){crop[pair[0]]="maize";crop[pair[1]]="potato"}
+ for(let f=0;f<R;f++){if(kc[f]||crop[f])continue;const bad=new Set();for(const[b]of nb[f])if(crop[b])bad.add(crop[b]);const opts=mix.filter(c=>!bad.has(c)),pool=opts.length?opts:mix;crop[f]=pool[Math.floor(r()*pool.length)]}
+ const isPair=f=>pair&&(f===pair[0]||f===pair[1]),off=new Float32Array(R),shift=new Float32Array(R);
+ for(let f=0;f<R;f++)if(!isPair(f)){off[f]=(r()-.5)*.05;shift[f]=(r()-.5)*.3}
+ const nd=[];for(let m=0;m<6;m++)nd.push(new Float32Array(P));
+ const wn=[.70,.74,.80,.82,.82,.80];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,f=rlab[p],k=kc[f],soil=(vnoise(x/5,y/5,3)-.5)*.05;for(let m=0;m<6;m++){let v;
+  if(k===1)v=.10+(r()-.5)*.03;else if(k===2)v=.05+(r()-.5)*.02;else if(k===3)v=wn[m]+(r()-.5)*.04;else if(k>=4)v=.30+(r()-.5)*.08;
+  else{const t=clamp(m+shift[f],0,5);v=curveAt(CROPS[crop[f]].n,t)+off[f]+soil+(vnoise(x/4,y/4,20+m)-.5)*.03+(r()-.5)*.05}
+  nd[m][p]=clamp(v,0,1)}}
+ const cen=[];for(let f=0;f<R;f++)cen.push([0,0]);for(let p=0;p<P;p++){cen[rlab[p]][0]+=(p%W)+.5;cen[rlab[p]][1]+=Math.floor(p/W)+.5}for(let f=0;f<R;f++){cen[f][0]/=area[f]||1;cen[f][1]/=area[f]||1}
+ function near(f){let b=1e9,bp=0;for(let p=0;p<P;p++)if(rlab[p]===f){const d=(p%W+.5-cen[f][0])**2+(Math.floor(p/W)+.5-cen[f][1])**2;if(d<b){b=d;bp=p}}return bp}
+ /* buildings */
+ const feats=[],roofs=[[140,82,62],[165,160,152],[196,190,178],[120,70,56]];
+ for(let f=0;f<R;f++){const k=kc[f];if(k<4)continue;const cx=cen[f][0]*TS,cy=cen[f][1]*TS,n=k===4?7:k===5?46:1,spread=k===4?26:k===5?Math.sqrt(area[f])*TS*.42:0;
+  for(let i=0;i<n;i++){const w=k===5?4+r()*3:6+r()*5,h=k===5?4+r()*3:5+r()*5,rx=cx+(r()-.5)*2*spread,ry=cy+(r()-.5)*2*spread;if(hr[clamp(Math.round(ry),0,TH-1)*TW+clamp(Math.round(rx),0,TW-1)]!==f)continue;if(k===5&&(Math.floor(rx/9)%3===0))continue;feats.push({k:"b",x:rx,y:ry,w,h,c:roofs[Math.floor(r()*4)]})}
+  if(k===6)feats.push({k:"kiln",x:cx,y:cy})}
+ return{seed:o.seed,TS,W,H,P,TW,TH,hr,ref:rlab,R,kc,crop,nd,pair,cen,area,near,feats,nb,opts:o,tex:null,ndc:null};
+}
+
+function bake(sc){
+ if(sc.tex)return sc.tex;
+ const{TW,TH,hr,R,kc,crop,opts:o}=sc,N=TW*TH,r=mulberry32(sc.seed*13+5),low=new Float32Array(N),mid=new Float32Array(N),grain=new Float32Array(N);
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const p=y*TW+x;low[p]=vnoise(x/24,y/24,sc.seed+1)*.6+vnoise(x/9,y/9,sc.seed+2)*.4;mid[p]=vnoise(x/3.2,y/3.2,sc.seed+3);grain[p]=r()}
+ const fp=[],fc=[],pa=sc.pair;
+ for(let f=0;f<R;f++){const ip=pa&&(f===pa[0]||f===pa[1]),a=ip?.9:r()*Math.PI,per=ip?4.2:3+r()*3,br=ip?1:.95+r()*.1,j=ip?[1,1,1]:[1+(r()-.5)*.06,1+(r()-.5)*.05,1+(r()-.5)*.06];
+  fp.push({c:Math.cos(a),s:Math.sin(a),per});const col=new Float32Array(18);
+  if(kc[f]===0){const c=CROPS[crop[f]].c;for(let m=0;m<6;m++)for(let q=0;q<3;q++)col[m*3+q]=c[m*3+q]*br*j[q]}
+  else{const base=[[0,0,0],[176,168,152],[60,90,108],[34,70,38],[112,118,86],[122,116,96],[150,104,80]][kc[f]];for(let m=0;m<6;m++){const lf=kc[f]===3?Math.min(1,.55+m*.2):1;for(let q=0;q<3;q++)col[m*3+q]=kc[f]===3?lerp([80,78,58][q],base[q],lf):base[q]}}
+  fc.push(col)}
+ /* hedges and headlands */
+ const edg=new Uint8Array(N),ok=f=>kc[f]===0||kc[f]===3,hp=o.hedge||0;
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const p=y*TW+x,a=hr[p];for(const q of[x<TW-1?p+1:-1,y<TH-1?p+TW:-1]){if(q<0)continue;const b=hr[q];if(a===b||!ok(a)||!ok(b))continue;if(pa&&((a===pa[0]&&b===pa[1])||(a===pa[1]&&b===pa[0])))continue;const t=hash2(Math.min(a,b),Math.max(a,b),sc.seed)<hp?1:2;if(t>edg[p])edg[p]=t;if(t>edg[q])edg[q]=t}}
+ if(o.hedgeW)for(let p=0;p<N-TW-1;p++)if(edg[p]===1){if(!edg[p+1]&&ok(hr[p+1]))edg[p+1]=1;if(!edg[p+TW]&&ok(hr[p+TW]))edg[p+TW]=1}
+ const tex={m:[]};
+ for(let m=0;m<6;m++){const cv=document.createElement("canvas");cv.width=TW;cv.height=TH;const cx=cv.getContext("2d"),id=cx.createImageData(TW,TH),d=id.data;
+  for(let p=0;p<N;p++){const f=hr[p],k=kc[f],x=p%TW,y=(p/TW)|0,c=fc[f],o4=p*4;let v,R_=c[m*3],G_=c[m*3+1],B_=c[m*3+2];
+   if(k===0){const q=fp[f],ph=(x*q.c+y*q.s)/q.per*6.2832,g=clamp((curveAt(CROPS[crop[f]].n,m)-.1)/.75,0,1),amp=CROPS[crop[f]].row*(.35+.65*g)+(1-g)*.05*(CROPS[crop[f]].row>0?1:.2);
+    v=1+(low[p]-.5)*.2+(mid[p]-.5)*.1+(grain[p]-.5)*.07+Math.sin(ph)*amp;if(crop[f]==="grass"&&m>=2)v+=((Math.floor((x*q.c+y*q.s)/16)&1)?.045:-.045)}
+   else if(k===3)v=.6+mid[p]*.8+(grain[p]-.5)*.2;
+   else v=1+(mid[p]-.5)*.18+(grain[p]-.5)*.08;
+   if(edg[p]===1){const lf=.5+Math.min(1,m*.25)*.5,hv=.62+mid[p]*.8+(grain[p]-.5)*.3;R_=lerp(84,32,lf);G_=lerp(84,66,lf);B_=lerp(60,34,lf);v=hv}
+   else if(edg[p]===2&&k===0)v*=.9;
+   d[o4]=clamp(R_*v,0,255);d[o4+1]=clamp(G_*v,0,255);d[o4+2]=clamp(B_*v,0,255);d[o4+3]=255}
+  cx.putImageData(id,0,0);
+  for(const ft of sc.feats){if(ft.k==="b"){cx.fillStyle="rgba(20,18,12,.38)";cx.fillRect(ft.x+2,ft.y+2,ft.w,ft.h);cx.fillStyle="rgb("+ft.c.join(",")+")";cx.fillRect(ft.x,ft.y,ft.w,ft.h);cx.fillStyle="rgba(255,255,255,.18)";cx.fillRect(ft.x,ft.y,ft.w,1.5)}else{cx.fillStyle="rgba(20,18,12,.4)";cx.beginPath();cx.arc(ft.x+5,ft.y+3,3,0,7);cx.fill();cx.fillStyle="#6a5a52";cx.beginPath();cx.arc(ft.x,ft.y,3,0,7);cx.fill()}}
+  tex.m.push(cv)}
+ sc.tex=tex;return tex;
+}
+function ndviC(sc){if(sc.ndc)return sc.ndc;sc.ndc=sc.nd.map(a=>imgCanvas(sc.W,sc.H,(p,d,o)=>{const i=clamp(Math.round(a[p]*255),0,255)*3;d[o]=LUT[i];d[o+1]=LUT[i+1];d[o+2]=LUT[i+2]}));return sc.ndc}
+function imgCanvas(W,H,fn){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),id=x.createImageData(W,H),d=id.data;for(let p=0;p<W*H;p++){fn(p,d,p*4);d[p*4+3]=255}x.putImageData(id,0,0);return c}
+function compC(sc){if(sc.cmp)return sc.cmp;return sc.cmp=imgCanvas(sc.W,sc.H,(p,d,o)=>{d[o]=Math.min(255,sc.nd[1][p]*300);d[o+1]=Math.min(255,sc.nd[3][p]*300);d[o+2]=Math.min(255,sc.nd[5][p]*300)})}
+
+/* ---------- SLIC and Ward (real, small) ---------- */
+function slic(feat,D,W,H,K,m,iters,keep){
+ const P=W*H,S=Math.sqrt(P/K),nx=Math.max(1,Math.round(W/S)),ny=Math.max(1,Math.round(H/S)),k=nx*ny,Sx=W/nx,Sy=H/ny,Sm=(Sx+Sy)/2;
+ const cx=new Float32Array(k),cy=new Float32Array(k),cf=new Float32Array(k*D),hist=[];
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const c=j*nx+i;cx[c]=(i+.5)*Sx;cy[c]=(j+.5)*Sy;const p=Math.floor(cy[c])*W+Math.floor(cx[c]);for(let d=0;d<D;d++)cf[c*D+d]=feat[p*D+d]}
+ if(keep)hist.push({cx:cx.slice(),cy:cy.slice(),lab:null});
+ const dist=new Float32Array(P),lab=new Int32Array(P);
+ for(let it=0;it<iters;it++){dist.fill(1e9);lab.fill(0);
+  for(let c=0;c<k;c++){const x0=Math.max(0,Math.floor(cx[c]-1.5*Sx)),x1=Math.min(W-1,Math.ceil(cx[c]+1.5*Sx)),y0=Math.max(0,Math.floor(cy[c]-1.5*Sy)),y1=Math.min(H-1,Math.ceil(cy[c]+1.5*Sy));
+   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const p=y*W+x;let dc=0;for(let d=0;d<D;d++){const e=feat[p*D+d]-cf[c*D+d];dc+=e*e}dc/=D;const dd=dc+m*m*(((x+.5-cx[c])**2+(y+.5-cy[c])**2)/(Sm*Sm));if(dd<dist[p]){dist[p]=dd;lab[p]=c}}}
+  const n=new Float64Array(k),sx=new Float64Array(k),sy=new Float64Array(k),sf=new Float64Array(k*D);
+  for(let p=0;p<P;p++){const c=lab[p];n[c]++;sx[c]+=p%W+.5;sy[c]+=Math.floor(p/W)+.5;for(let d=0;d<D;d++)sf[c*D+d]+=feat[p*D+d]}
+  for(let c=0;c<k;c++)if(n[c]){cx[c]=sx[c]/n[c];cy[c]=sy[c]/n[c];for(let d=0;d<D;d++)cf[c*D+d]=sf[c*D+d]/n[c]}
+  if(keep)hist.push({cx:cx.slice(),cy:cy.slice(),lab:lab.slice()})}
+ const comp=new Int32Array(P).fill(-1),sizes=[];let nc=0;const st=[];
+ for(let s=0;s<P;s++){if(comp[s]>=0)continue;comp[s]=nc;st.push(s);let sz=0;while(st.length){const p=st.pop();sz++;const x=p%W;for(const q of[x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p<P-W?p+W:-1]){if(q>=0&&comp[q]<0&&lab[q]===lab[p]){comp[q]=nc;st.push(q)}}}sizes.push(sz);nc++}
+ const par=Array.from({length:nc},(_,i)=>i),find=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a]}return a};
+ const minSz=Sx*Sy/4,nbr=new Int32Array(nc).fill(-1);
+ for(let p=0;p<P;p++){const x=p%W;for(const q of[x<W-1?p+1:-1,p<P-W?p+W:-1]){if(q<0)continue;const a=comp[p],b=comp[q];if(a!==b){if(nbr[a]<0)nbr[a]=b;if(nbr[b]<0)nbr[b]=a}}}
+ const ord=[...Array(nc).keys()].sort((a,b)=>sizes[a]-sizes[b]);
+ for(const c of ord)if(sizes[c]<minSz&&nbr[c]>=0){const a=find(c),b=find(nbr[c]);if(a!==b){par[a]=b;sizes[b]+=sizes[a]}}
+ const mp=new Map(),out=new Int32Array(P);for(let p=0;p<P;p++){const r=find(comp[p]);if(!mp.has(r))mp.set(r,mp.size);out[p]=mp.get(r)}
+ return{labels:out,nR:mp.size,hist};
+}
+function ward(labels,nR,feat,D,W,H){
+ const P=W*H,n=new Float64Array(nR),mu=new Float64Array(nR*D);
+ for(let p=0;p<P;p++){const l=labels[p];n[l]++;for(let d=0;d<D;d++)mu[l*D+d]+=feat[p*D+d]}
+ for(let l=0;l<nR;l++)for(let d=0;d<D;d++)mu[l*D+d]/=n[l];
+ const adj=Array.from({length:nR},()=>new Set());
+ for(let p=0;p<P;p++){const x=p%W;for(const q of[x<W-1?p+1:-1,p<P-W?p+W:-1]){if(q<0)continue;const a=labels[p],b=labels[q];if(a!==b){adj[a].add(b);adj[b].add(a)}}}
+ const alive=new Uint8Array(nR).fill(1),merges=[];let run=0;
+ for(let s=0;s<nR-1;s++){let best=1e18,ba=-1,bb=-1;
+  for(let a=0;a<nR;a++){if(!alive[a])continue;for(const b of adj[a]){if(b<a)continue;let sq=0;for(let d=0;d<D;d++){const e=mu[a*D+d]-mu[b*D+d];sq+=e*e}const c=n[a]*n[b]/(n[a]+n[b])*sq/D;if(c<best){best=c;ba=a;bb=b}}}
+  if(ba<0)break;run=Math.max(run,best);merges.push([ba,bb,run]);
+  for(let d=0;d<D;d++)mu[ba*D+d]=(mu[ba*D+d]*n[ba]+mu[bb*D+d]*n[bb])/(n[ba]+n[bb]);n[ba]+=n[bb];
+  for(const c of adj[bb])if(c!==ba){adj[c].delete(bb);adj[c].add(ba);adj[ba].add(c)}adj[ba].delete(bb);adj[bb].clear();alive[bb]=0}
+ return merges;
+}
+function mergedLabels(base,nR,merges,k){const par=new Int32Array(nR);for(let i=0;i<nR;i++)par[i]=i;const find=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a]}return a};for(let i=0;i<k;i++)par[merges[i][1]]=merges[i][0];const mp=new Map(),out=new Int16Array(base.length),rm=new Int32Array(nR);for(let i=0;i<nR;i++){const r=find(i);if(!mp.has(r))mp.set(r,mp.size);rm[i]=mp.get(r)}for(let p=0;p<base.length;p++)out[p]=rm[base[p]];return{lab:out,rm,n:mp.size}}
+function pipeline(sc,bands,K,keep){
+ const D=bands.length,feat=new Float32Array(sc.P*D);for(let p=0;p<sc.P;p++)for(let d=0;d<D;d++)feat[p*D+d]=sc.nd[bands[d]][p];
+ const s=slic(feat,D,sc.W,sc.H,K,.10,8,keep);return{slic:s,merges:ward(s.labels,s.nR,feat,D,sc.W,sc.H)};
+}
+const kForCount=(pp,t)=>Math.max(0,pp.slic.nR-t);
+const finalLabels=(pp,k)=>mergedLabels(pp.slic.labels,pp.slic.nR,pp.merges,k).lab;
+
+/* ---------- vector outlines: chain, smooth ---------- */
+function edges(lab,W,H){const E=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,l=lab[p];if(x<W-1&&lab[p+1]!==l)E.push([x+1,y,x+1,y+1,p,p+1]);if(y<H-1&&lab[p+W]!==l)E.push([x,y+1,x+1,y+1,p,p+W])}return E}
+function bmask(E,P){const m=new Uint8Array(P);for(const e of E){m[e[4]]=1;m[e[5]]=1}return m}
+function finChain(pts,closed){
+ if(closed)pts=pts.slice(0,-1);
+ for(let it=0;it<3;it++){const n=pts.length,o=[];for(let i=0;i<n;i++){if(!closed&&(i===0||i===n-1)){o.push(pts[i]);continue}const a=pts[(i-1+n)%n],b=pts[i],c=pts[(i+1)%n];o.push([a[0]*.25+b[0]*.5+c[0]*.25,a[1]*.25+b[1]*.5+c[1]*.25])}pts=o}
+ const n=pts.length,o=[];
+ if(closed){for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(o[0])}
+ else{o.push(pts[0]);for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(pts[n-1])}
+ const f=new Float32Array(o.length*2);let len=0;for(let i=0;i<o.length;i++){f[i*2]=o[i][0];f[i*2+1]=o[i][1];if(i)len+=Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1])}
+ return{p:f,len};
+}
+function chainsOf(E,W){
+ const n=E.length,st=W+1,adj=new Map(),key=(x,y)=>y*st+x;
+ for(let i=0;i<n;i++){const e=E[i];for(const k of[key(e[0],e[1]),key(e[2],e[3])]){let a=adj.get(k);if(!a){a=[];adj.set(k,a)}a.push(i)}}
+ const used=new Uint8Array(n),out=[],other=(e,k)=>{const k1=key(E[e][0],E[e][1]);return k1===k?key(E[e][2],E[e][3]):k1},xy=k=>[k%st,(k/st)|0];
+ function walk(k0,e0){const ks=[k0];let k=k0,e=e0;for(;;){used[e]=1;k=other(e,k);ks.push(k);const a=adj.get(k);if(a.length!==2)break;const ne=a[0]===e?a[1]:a[0];if(used[ne])break;e=ne}return ks}
+ for(const[k,a]of adj)if(a.length!==2)for(const e of a)if(!used[e]){const ks=walk(k,e);out.push(finChain(ks.map(xy),false))}
+ for(let i=0;i<n;i++)if(!used[i]){const ks=walk(key(E[i][0],E[i][1]),i);out.push(finChain(ks.map(xy),ks[0]===ks[ks.length-1]))}
+ out.sort((a,b)=>a.p[0]-b.p[0]);return out;
+}
+const chainsOfLab=(lab,W,H)=>chainsOf(edges(lab,W,H),W);
+function classify(pl,rl,W,H){const Ep=edges(pl,W,H),Er=edges(rl,W,H),mp=bmask(Ep,W*H),mr=bmask(Er,W*H),pm=[],pe=[],rm=[];
+ for(const e of Ep)(mr[e[4]]||mr[e[5]]?pm:pe).push(e);for(const e of Er)if(!(mp[e[4]]||mp[e[5]]))rm.push(e);
+ return{pred:chainsOf(Ep,W),ref:chainsOf(Er,W),pm:chainsOf(pm,W),pe:chainsOf(pe,W),rm:chainsOf(rm,W)}}
+
+/* ---------- drawing ---------- */
+const COL={match:"#56B4E9",miss:"#E69F00",extra:"#F0E442",pred:"#ffffff",ref:"#CC79A7"};
+const trFull=(sc,IW)=>({k:IW/sc.W,ox:0,oy:0});
+function paintIm(ctx,sc,t,view,tr,IW,IH){
+ ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle="#1b2024";ctx.fillRect(0,0,IW,IH);
+ const src=view==="rgb"?bake(sc).m:ndviC(sc),m0=Math.min(4,Math.floor(t)),f=Math.min(1,t-m0),w=sc.W*tr.k,h=sc.H*tr.k;
+ ctx.imageSmoothingEnabled=view==="rgb";ctx.imageSmoothingQuality="high";ctx.drawImage(src[m0],tr.ox,tr.oy,w,h);
+ if(f>.002){ctx.globalAlpha=f;ctx.drawImage(src[m0+1],tr.ox,tr.oy,w,h);ctx.globalAlpha=1}
+}
+function strokeCh(ctx,chs,tr,col,w,alpha,prog){
+ if(!chs||!chs.length)return;if(prog===undefined)prog=1;if(prog<=0)return;
+ ctx.save();ctx.globalAlpha=alpha===undefined?1:alpha;ctx.lineJoin=ctx.lineCap="round";
+ let total=0;if(prog<1)for(const c of chs)total+=c.len;const target=prog*total;let acc=0;
+ ctx.beginPath();
+ for(const c of chs){const p=c.p,n=p.length/2;if(prog>=1){ctx.moveTo(tr.ox+p[0]*tr.k,tr.oy+p[1]*tr.k);for(let i=1;i<n;i++)ctx.lineTo(tr.ox+p[i*2]*tr.k,tr.oy+p[i*2+1]*tr.k)}
+  else{if(acc>=target)break;ctx.moveTo(tr.ox+p[0]*tr.k,tr.oy+p[1]*tr.k);for(let i=1;i<n;i++){const sx=p[i*2-2],sy=p[i*2-1],ex=p[i*2],ey=p[i*2+1],l=Math.hypot(ex-sx,ey-sy);if(acc+l>target){const f=(target-acc)/l;ctx.lineTo(tr.ox+(sx+(ex-sx)*f)*tr.k,tr.oy+(sy+(ey-sy)*f)*tr.k);acc=target;break}acc+=l;ctx.lineTo(tr.ox+ex*tr.k,tr.oy+ey*tr.k)}}}
+ ctx.strokeStyle="rgba(255,255,255,.2)";ctx.lineWidth=w+6;ctx.stroke();ctx.strokeStyle="rgba(8,6,2,.62)";ctx.lineWidth=w+2.4;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.restore();
+}
+function drawB(ctx,cl,tr,mode,w,pulse){const a=pulse===undefined?1:pulse;
+ if(mode==="pred")strokeCh(ctx,cl.pred,tr,COL.pred,w);else if(mode==="ref")strokeCh(ctx,cl.ref,tr,COL.ref,w);
+ else{strokeCh(ctx,cl.pm,tr,COL.match,w);strokeCh(ctx,cl.rm,tr,COL.miss,w,a);strokeCh(ctx,cl.pe,tr,COL.extra,w,a)}}
+function fillLab(ctx,lab,cols,sc,tr,alpha){const c=imgCanvas(sc.W,sc.H,(p,d,o)=>{const q=cols[lab[p]];d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2]});ctx.save();ctx.globalAlpha=alpha;ctx.imageSmoothingEnabled=true;ctx.drawImage(c,tr.ox,tr.oy,sc.W*tr.k,sc.H*tr.k);ctx.restore()}
+function meanCols(lab,n,sc){const s=new Float64Array(n*3),c=new Float64Array(n);for(let p=0;p<sc.P;p++){const l=lab[p];c[l]++;s[l*3]+=Math.min(255,sc.nd[1][p]*300);s[l*3+1]+=Math.min(255,sc.nd[3][p]*300);s[l*3+2]+=Math.min(255,sc.nd[5][p]*300)}const o=[];for(let i=0;i<n;i++)o.push([s[i*3]/c[i],s[i*3+1]/c[i],s[i*3+2]/c[i]]);return o}
+function pill(ctx,txt,x,y,sz,alpha){ctx.save();ctx.globalAlpha=alpha===undefined?1:alpha;ctx.font="600 "+sz+"px system-ui";const w=ctx.measureText(txt).width+sz*1.2;ctx.fillStyle="rgba(15,22,28,.78)";ctx.beginPath();ctx.roundRect(x-w/2,y-sz*.95,w,sz*1.9,sz);ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,x,y);ctx.restore()}
+function pairInfo(sc){const[a,b]=sc.pair,W=sc.W;let sx=0,sy=0,n=0;const ps=[];for(let p=0;p<sc.P;p++){const x=p%W;for(const q of[x<W-1?p+1:-1,p<sc.P-W?p+W:-1]){if(q<0)continue;const u=sc.ref[p],v=sc.ref[q];if((u===a&&v===b)||(u===b&&v===a)){const mx=((p%W)+(q%W))/2+.5+(q===p+1?.5:0),my=(Math.floor(p/W)+Math.floor(q/W))/2+.5+(q===p+W?.5:0);ps.push([mx,my]);sx+=mx;sy+=my;n++}}}sx/=n;sy/=n;return{sx,sy,n}}
+function dpx(c,ev){const r=c.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*c.width,(ev.clientY-r.top)/r.height*c.height]}
+const vis=new Map();let io=null;try{io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{threshold:.05})}catch(e){}
+function watch(el){vis.set(el,true);if(io)io.observe(el)}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const loops=[];function frame(ts){for(const f of loops)f(ts);requestAnimationFrame(frame)}
+
+/* ---------- main scene ---------- */
+const MAIN=genScene({seed:7,n:19,warp:7,aniso:2.2,hedge:.5,hedgeW:0,wood:2,farm:1,roads:[{o:"h",c:.3,A:7,A2:2,l:80,p:1,w:1.5}],river:{o:"v",c:.68,A:5,A2:1.5,l:60,p:2,w:1.1},mix:["wheat","rapeseed","grass","beet","barley","soy","maize","potato"]});
+const pp6=pipeline(MAIN,[0,1,2,3,4,5],170,true);
+const kMain=kForCount(pp6,MAIN.R),predMain=finalLabels(pp6,kMain);
+const clMain=classify(predMain,MAIN.ref,MAIN.W,MAIN.H);
+const PAIR=pairInfo(MAIN),[PA,PB]=MAIN.pair,pxA=MAIN.near(PA),pxB=MAIN.near(PB);
+const pairEdges=chainsOf(edges(MAIN.ref,MAIN.W,MAIN.H).filter(e=>{const u=MAIN.ref[e[4]],v=MAIN.ref[e[5]];return(u===PA&&v===PB)||(u===PB&&v===PA)}),MAIN.W);
+const ndAt=(sc,p,t)=>{const m=Math.min(4,Math.floor(t)),f=t-m;return sc.nd[m][p]+(sc.nd[m+1][p]-sc.nd[m][p])*f};
+window.__expl={};
+
+/* ---------- 1. time-lapse ---------- */
+(function(){
+ const c=$("#c1"),ctx=c.getContext("2d"),ch=$("#ch1"),cx=ch.getContext("2d"),sl=$("#t1"),btn=$("#p1"),IW=c.width,IH=c.height,sc=MAIN,tr=trFull(sc,IW);
+ watch(c);let t=0,playing=!reduced,hold=0,view="rgb",probe=[PAIR.sx-4,PAIR.sy],pp=0;
+ const pxOf=()=>clamp(Math.floor(probe[1]),0,sc.H-1)*sc.W+clamp(Math.floor(probe[0]),0,sc.W-1);
+ function chart(){const w=ch.width,h=ch.height,L=50,R=14,T=22,B=40,X=m=>L+(w-L-R)*m/5,Y=v=>h-B-(h-B-T)*v,p=pxOf(),vals=sc.nd.map(a=>a[p]);
+  cx.fillStyle="#fffdf7";cx.fillRect(0,0,w,h);cx.strokeStyle="#e2d9c2";cx.fillStyle="#6b6556";cx.font="14px system-ui";cx.lineWidth=1;cx.textAlign="center";
+  for(let m=0;m<6;m++){cx.beginPath();cx.moveTo(X(m),T);cx.lineTo(X(m),h-B);cx.stroke();cx.fillText(MS[m],X(m),h-18)}
+  cx.textAlign="right";for(let v=0;v<=1;v+=.25){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(w-R,Y(v));cx.stroke();cx.fillText(v.toFixed(2),L-6,Y(v)+5)}
+  cx.save();cx.translate(13,h/2);cx.rotate(-Math.PI/2);cx.textAlign="center";cx.fillText("NDVI (greenness)",0,0);cx.restore();
+  cx.textAlign="left";cx.fillStyle="#2a2822";cx.font="600 14px system-ui";const f=sc.ref[p],k=sc.kc[f];cx.fillText("Picked pixel: "+(k===0?"crop "+sc.crop[f]:["","road","river","woodland","farmstead","village","brick kiln"][k]),L,15);
+  const reach=pp*5;cx.strokeStyle="#0072B2";cx.lineWidth=3.5;cx.lineJoin="round";cx.beginPath();const N=Math.floor(reach);for(let m=0;m<=N;m++)m?cx.lineTo(X(m),Y(vals[m])):cx.moveTo(X(m),Y(vals[m]));if(reach<5&&N<5){const fr=reach-N;cx.lineTo(X(reach),Y(lerp(vals[N],vals[N+1],fr)))}cx.stroke();
+  cx.fillStyle="#0072B2";for(let m=0;m<=N&&m<6;m++){cx.beginPath();cx.arc(X(m),Y(vals[m]),4,0,7);cx.fill()}
+  cx.strokeStyle="#2a2822";cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(t),T);cx.lineTo(X(t),h-B);cx.stroke();cx.setLineDash([]);const cv=ndAt(sc,p,t);cx.fillStyle="#D55E00";cx.beginPath();cx.arc(X(t),Y(cv),6,0,7);cx.fill()}
+ function draw(){paintIm(ctx,sc,t,view,tr,IW,IH);
+  const px=probe[0]*tr.k,py=probe[1]*tr.k;ctx.lineWidth=5;ctx.strokeStyle="rgba(0,0,0,.6)";ctx.beginPath();ctx.arc(px,py,20,0,7);ctx.stroke();ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();
+  chart();const mi=Math.min(5,Math.round(t));$("#s1stg").textContent=MONTHS[mi];$("#s1cap").textContent=MSTATE[mi]+" (synthetic fields).";sl.value=Math.round(t*100)}
+ function pick(ev){const[x,y]=dpx(c,ev);probe=[x/tr.k,y/tr.k];pp=0;if(!playing)draw()}
+ c.addEventListener("pointermove",pick);c.addEventListener("pointerdown",pick);
+ sl.addEventListener("input",()=>{t=sl.value/100;playing=false;btn.textContent="Play";draw()});
+ btn.addEventListener("click",()=>{playing=!playing;btn.textContent=playing?"Pause":"Play";if(playing&&t>=5)t=0});
+ for(const[id,v]of[["#v1a","rgb"],["#v1b","ndvi"]])$(id).addEventListener("click",()=>{view=v;$("#v1a").classList.toggle("on",v==="rgb");$("#v1b").classList.toggle("on",v==="ndvi");draw()});
+ btn.textContent=playing?"Pause":"Play";draw();let last=0;
+ loops.push(ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!vis.get(c))return;let ch_=pp<1;if(ch_)pp=Math.min(1,pp+dt*1.6);if(playing){if(t>=5){hold+=dt;if(hold>2){t=0;hold=0}}else t=Math.min(5,t+dt*.5);ch_=true}if(ch_)draw()});
+ window.__expl.s1=(tt,v)=>{t=tt;playing=false;if(v)view=v;pp=1;draw()};
+})();
+
+/* ---------- 2. why one image fails ---------- */
+(function(){
+ const a=$("#c2a"),b=$("#c2b"),ca=a.getContext("2d"),cb=b.getContext("2d"),IW=a.width,IH=a.height,sc=MAIN,sl=$("#t2"),btn=$("#p2");watch(a);
+ const ww=44,wh=ww*IH/IW,win={x:clamp(PAIR.sx-ww/2,0,sc.W-ww),y:clamp(PAIR.sy-wh/2,0,sc.H-wh)},k=IW/ww,tr={k,ox:-win.x*k,oy:-win.y*k};
+ let t=0,playing=!reduced,hold=0;
+ const gapAt=tt=>Math.abs(ndAt(sc,pxA,tt)-ndAt(sc,pxB,tt));
+ function draw(){const g=gapAt(t),p=sm((g-.06)/.2);
+  paintIm(ca,sc,4,"rgb",tr,IW,IH);paintIm(cb,sc,t,"rgb",tr,IW,IH);
+  pill(ca,"Where is the border?",IW/2,IH-34,22,1);
+  strokeCh(cb,pairEdges,tr,"#ffffff",3,1,p);
+  const mi=Math.min(5,Math.round(t));$("#s2stg").textContent=MONTHS[mi];sl.value=Math.round(t*100);$("#gm").style.width=Math.round(clamp(g/.5,0,1)*100)+"%";
+  $("#s2cap").textContent=g<.06?"The two fields look the same here. No border can be seen.":g<.2?"The fields start to differ. The border begins to show.":"Clearly different: the border can be drawn."}
+ sl.addEventListener("input",()=>{t=sl.value/100;playing=false;btn.textContent="Play";draw()});
+ btn.addEventListener("click",()=>{playing=!playing;btn.textContent=playing?"Pause":"Play";if(playing&&t>=5)t=0});
+ btn.textContent=playing?"Pause":"Play";draw();let last=0;
+ loops.push(ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!vis.get(a)||!playing)return;if(t>=5){hold+=dt;if(hold>2.2){t=0;hold=0}}else t=Math.min(5,t+dt*.5);draw()});
+ window.__expl.s2=tt=>{t=tt;playing=false;draw()};
+ window.__expl.pairRGB=()=>{const m=bake(sc).m[4].getContext("2d"),o=[];for(const f of[PA,PB]){let s=[0,0,0],n=0;const d=m.getImageData(0,0,sc.TW,sc.TH).data;for(let p=0;p<sc.TW*sc.TH;p++)if(sc.hr[p]===f){s[0]+=d[p*4];s[1]+=d[p*4+1];s[2]+=d[p*4+2];n++}o.push(s.map(v=>Math.round(v/n)))}return o};
+})();
+
+/* ---------- 3a. pipeline ---------- */
+(function(){
+ const c=$("#cp"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,tr=trFull(sc,IW),DUR=[3.6,5,6.4,4.4],TOT=DUR.reduce((a,b)=>a+b),hist=pp6.slic.hist,merges=pp6.merges,nR=pp6.slic.nR,sl=$("#pt"),btn=$("#pp");
+ watch(c);const hc=[];function hch(i){if(!hc[i])hc[i]=chainsOfLab(i>=hist.length-1?pp6.slic.labels:hist[i].lab,sc.W,sc.H);return hc[i]}
+ const mc={};function ml(k){if(mc.k!==k){mc.k=k;const m=mergedLabels(pp6.slic.labels,nR,merges,k);m.ch=chainsOfLab(m.lab,sc.W,sc.H);m.cols=meanCols(m.lab,m.n,sc);mc.v=m}return mc.v}
+ const NAMES=["Stage 1 of 4: stack","Stage 2 of 4: superpixels","Stage 3 of 4: merge","Stage 4 of 4: trace"];
+ const CAPS=["The six monthly images are stacked. Every pixel now has six values: its greenness over time.","SLIC starts from a regular grid of seeds. Each seed claims nearby pixels that look alike over all six months, then moves to the middle of its patch.","The two neighbouring patches that are cheapest to join fuse first. White flashes mark the next pair. Similar neighbours merge; different ones stay apart.","The outlines of the merged regions are traced as smooth field boundaries."];
+ function cube(p){const FW=400,FH=267,iso=[.8,-.22,.55,.62];ctx.setTransform(1,0,0,1,0,0);const g=ctx.createLinearGradient(0,0,0,IH);g.addColorStop(0,"#172733");g.addColorStop(1,"#10181f");ctx.fillStyle=g;ctx.fillRect(0,0,IW,IH);const ep=sm(p);
+  for(let i=0;i<6;i++){const fx=60+i*182,fy=290,s=.42,e=lerp(fx,330,ep),f=lerp(fy,520-i*38,ep),a=lerp(s,iso[0],ep),b2=lerp(0,iso[1],ep),c2=lerp(0,iso[2],ep),d=lerp(s,iso[3],ep);
+   ctx.setTransform(a,b2,c2,d,e,f);ctx.imageSmoothingEnabled=true;ctx.drawImage(bake(sc).m[i],0,0,FW,FH);ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=2/ Math.max(.3,a);ctx.strokeRect(0,0,FW,FH);
+   ctx.setTransform(1,0,0,1,0,0);if(ep<.9)pill(ctx,MS[i],fx+s*FW/2,fy+s*FH+34,22,1-ep)}
+  if(p>.7){const al=sm((p-.7)/.3),u=230,v=120;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=al;ctx.strokeStyle="#ffe14d";ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();for(let i=0;i<6;i++){const x=iso[0]*u+iso[2]*v+330,y=iso[1]*u+iso[3]*v+520-i*38;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#ffe14d";for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(iso[0]*u+iso[2]*v+330,iso[1]*u+iso[3]*v+520-i*38,7,0,7);ctx.fill()}
+   pill(ctx,"Six values for each pixel: its time series",800,130,24,1);ctx.globalAlpha=1}}
+ function render(T){T=clamp(T,0,TOT-.001);let s=0,u=0,acc=0;for(;s<4;s++){if(T<acc+DUR[s]){u=(T-acc)/DUR[s];break}acc+=DUR[s]}
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;const lw=IW/1152*2.4;
+  if(s===0)cube(u);
+  else if(s===1){cube(1);const q=sm(u/.12);ctx.globalAlpha=q;ctx.imageSmoothingEnabled=true;ctx.drawImage(compC(sc),0,0,IW,IH);ctx.globalAlpha=1;
+   const its=clamp((u-.1)/.9,0,1)*8,i=Math.min(7,Math.floor(its)),f=its-i,a=hist[i],b=hist[i+1];
+   const oi=i+(f>.5?1:0);if(oi>=1)strokeCh(ctx,hch(oi),tr,"#ffffff",lw*.8,.95);
+   for(let j=0;j<a.cx.length;j++){const x=lerp(a.cx[j],b.cx[j],sm(f))*tr.k,y=lerp(a.cy[j],b.cy[j],sm(f))*tr.k;ctx.fillStyle="#ffe14d";ctx.strokeStyle="rgba(0,0,0,.7)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.stroke()}
+   pill(ctx,"Iteration "+Math.min(8,Math.floor(its)+1)+" of 8",IW/2,IH-34,22,1);window.__pi=its}
+  else if(s===2){const kk=Math.round(kMain*sm(u)),m=ml(kk);ctx.imageSmoothingEnabled=true;ctx.drawImage(compC(sc),0,0,IW,IH);fillLab(ctx,m.lab,m.cols,sc,tr,.88);strokeCh(ctx,m.ch,tr,"#ffffff",lw*.9,1);
+   if(kk<merges.length&&kk<kMain){const[ba,bb]=merges[kk],A=m.rm[ba],B=m.rm[bb],al=.35+.3*Math.sin(performance.now()/110);const hm=imgCanvas(sc.W,sc.H,(p,d,o)=>{const l=m.lab[p];const on=l===A||l===B;d[o]=255;d[o+1]=255;d[o+2]=255;d[o+3]=on?255:0});/* alpha set below */
+    const x=hm.getContext("2d"),id=x.getImageData(0,0,sc.W,sc.H);for(let p=0;p<sc.P;p++){const l=m.lab[p];id.data[p*4+3]=(l===A||l===B)?255:0}x.putImageData(id,0,0);ctx.save();ctx.globalAlpha=al;ctx.drawImage(hm,0,0,IW,IH);ctx.restore()}
+   pill(ctx,"Regions left: "+m.n,IW/2,IH-34,22,1)}
+  else{const q=sm(u/.3);ctx.imageSmoothingEnabled=true;ctx.drawImage(compC(sc),0,0,IW,IH);fillLab(ctx,mergedLabels(pp6.slic.labels,nR,merges,kMain).lab,ml(kMain).cols,sc,tr,.88*(1-q));paintImAlpha(q);
+   ctx.fillStyle="rgba(10,12,8,"+.3*q+")";ctx.fillRect(0,0,IW,IH);strokeCh(ctx,clMain.pred,tr,"#ffffff",lw*1.3,1,sm(clamp((u-.15)/.7,0,1)))}
+  $("#pstg").textContent=NAMES[s];$("#pcap").textContent=CAPS[s];[...$("#pchips").children].forEach((e,i)=>e.classList.toggle("on",i===s));sl.value=Math.round(T/TOT*1000)}
+ function paintImAlpha(q){ctx.save();ctx.globalAlpha=q;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(bake(sc).m[4],0,0,IW,IH);ctx.restore()}
+ let T=0,playing=!reduced,hold=0,last=0;
+ sl.addEventListener("input",()=>{T=sl.value/1000*TOT;playing=false;btn.textContent="Play";render(T)});
+ btn.addEventListener("click",()=>{playing=!playing;btn.textContent=playing?"Pause":"Play"});
+ $("#pr").addEventListener("click",()=>{T=0;hold=0;playing=true;btn.textContent="Pause"});
+ [...$("#pchips").children].forEach((e,i)=>e.addEventListener("click",()=>{T=DUR.slice(0,i).reduce((a,b)=>a+b,0)+.05;playing=false;btn.textContent="Play";render(T)}));
+ btn.textContent=playing?"Pause":"Play";render(0);
+ loops.push(ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!vis.get(c)||!playing)return;if(T>=TOT-.01){hold+=dt;if(hold>2.2){T=0;hold=0}}else T+=dt;render(T)});
+ window.__expl.pipe=x=>{T=x;playing=false;render(T)};
+})();
+
+/* ---------- 3b. merge threshold ---------- */
+(function(){
+ const c=$("#cm"),ctx=c.getContext("2d"),IW=c.width,sc=MAIN,tr=trFull(sc,IW),sl=$("#mt"),btn=$("#mp"),mg=pp6.merges,nR=pp6.slic.nR,maxC=mg[mg.length-1][2];watch(c);
+ const kOf=tau=>{let lo=0,hi=mg.length;while(lo<hi){const m=(lo+hi)>>1;if(mg[m][2]<=tau)lo=m+1;else hi=m}return lo};
+ const sGood=Math.round(1000*Math.cbrt(mg[Math.max(0,kMain-1)][2]/maxC));sl.value=sGood;
+ let playing=false,dir=1,last=0,cache={k:-1};
+ function draw(){const s=+sl.value,tau=maxC*Math.pow(s/1000,3),k=kOf(tau);
+  if(cache.k!==k){const m=mergedLabels(pp6.slic.labels,nR,mg,k);m.ch=chainsOfLab(m.lab,sc.W,sc.H);m.cols=meanCols(m.lab,m.n,sc);cache=m;cache.k=k}
+  const m=cache;ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(compC(sc),0,0,IW,c.height);fillLab(ctx,m.lab,m.cols,sc,tr,.9);strokeCh(ctx,m.ch,tr,"#ffffff",2.4,1);
+  const dom=f=>{const cnt=new Map();for(let p=0;p<sc.P;p++)if(sc.ref[p]===f)cnt.set(m.lab[p],(cnt.get(m.lab[p])||0)+1);let b=-1,bn=0;for(const[l,n]of cnt)if(n>bn){bn=n;b=l}return b},fused=dom(PA)===dom(PB);
+  const st=m.n>MAIN.R*1.5?"Over-segmented":m.n<MAIN.R*.72?"Under-segmented":"Close to the true field map";$("#mstg").textContent=st;
+  const ring=PAIR;ctx.save();ctx.setLineDash([8,6]);ctx.strokeStyle=fused?"#E69F00":"#56B4E9";ctx.lineWidth=3;ctx.beginPath();ctx.arc(ring.sx*tr.k,ring.sy*tr.k,40,0,7);ctx.stroke();ctx.restore();
+  $("#mcap").textContent=st==="Over-segmented"?"Too little merging: every field is cut into many small pieces. Look-alike fields are kept apart, but so is everything else.":st==="Under-segmented"?"Too much merging: whole areas fuse. Neighbouring fields with similar phenology are joined into one region.":"A good middle: fields are single regions, and the circled neighbours "+(fused?"are still fused here.":"are kept apart.")}
+ sl.addEventListener("input",()=>{playing=false;btn.textContent="Play";draw()});
+ btn.addEventListener("click",()=>{playing=!playing;btn.textContent=playing?"Pause":"Play"});
+ draw();loops.push(ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!vis.get(c)||!playing)return;let v=+sl.value+dir*dt*130;if(v>=1000){v=1000;dir=-1}if(v<=0){v=0;dir=1}sl.value=v;draw()});
+ window.__expl.thr=v=>{sl.value=v;playing=false;draw()};
+})();
+
+/* ---------- 4. compare ---------- */
+(function(){
+ const c=$("#cc"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,tr=trFull(sc,IW);watch(c);
+ let mode="both",fill=false,div=.5,sweep=!reduced,dir=1,drag=false,last=0;
+ const hue=i=>{const h=(i*137.5)%360;return[0,1,2].map(q=>Math.round(128+110*Math.cos((h+q*120)*Math.PI/180)))},cols=[];for(let i=0;i<sc.R;i++)cols.push(hue(i));
+ const L={pred:[["#fff","Prediction"]],ref:[["#CC79A7","Reference"]],both:[["#56B4E9","Match"],["#E69F00","Missed"],["#F0E442","Extra"]]};
+ function draw(){const dx=div*IW;paintIm(ctx,sc,4,"rgb",tr,IW,IH);
+  ctx.save();ctx.beginPath();ctx.rect(dx,0,IW-dx,IH);ctx.clip();
+  if(fill)fillLab(ctx,predMain,cols,sc,tr,.4);ctx.fillStyle="rgba(10,12,8,.18)";ctx.fillRect(0,0,IW,IH);
+  drawB(ctx,clMain,tr,mode,3,.45+.55*(.5+.5*Math.sin(performance.now()/260)));ctx.restore();
+  ctx.fillStyle="#fff";ctx.fillRect(dx-1.5,0,3,IH);ctx.strokeStyle="rgba(0,0,0,.6)";ctx.lineWidth=1;ctx.strokeRect(dx-1.5,0,3,IH);ctx.beginPath();ctx.arc(dx,IH/2,24,0,7);ctx.fillStyle="#fff";ctx.fill();ctx.fillStyle="#1f3a4d";ctx.font="600 22px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("↔",dx,IH/2+1);
+  pill(ctx,"Imagery",80,80,20);pill(ctx,"Boundaries",IW-100,80,20);
+  $("#clegend").innerHTML='<span class="legend">'+L[mode].map(x=>'<span><i style="background:'+x[0]+'"></i>'+x[1]+"</span>").join("")+"</span>"}
+ c.addEventListener("pointerdown",e=>{drag=true;sweep=false;$("#cpl").textContent="Sweep";c.setPointerCapture(e.pointerId);div=clamp(dpx(c,e)[0]/IW,.02,.98)});
+ c.addEventListener("pointermove",e=>{if(drag)div=clamp(dpx(c,e)[0]/IW,.02,.98)});c.addEventListener("pointerup",()=>drag=false);
+ $("#cpl").textContent=sweep?"Pause sweep":"Sweep";$("#cpl").addEventListener("click",()=>{sweep=!sweep;$("#cpl").textContent=sweep?"Pause sweep":"Sweep"});
+ document.querySelectorAll("#cmodes [data-m]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;document.querySelectorAll("#cmodes [data-m]").forEach(x=>x.classList.toggle("on",x===b))}));
+ $("#cfill").addEventListener("click",e=>{fill=!fill;e.target.classList.toggle("on",fill)});
+ draw();loops.push(ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!vis.get(c))return;if(sweep){div+=dir*dt*.16;if(div>.92){div=.92;dir=-1}if(div<.1){div=.1;dir=1}}draw()});
+ window.__expl.cmp=(d,m)=>{sweep=false;div=d;if(m)mode=m;draw()};
+})();
+
+/* ---------- 5. endpoint mock ---------- */
+(function(){
+ const BAN={France:"France validation split. These are selection numbers, not results: parameters were chosen on these same chips.",Austria:"Austria test split: results, read once; transfer and local parameters",Punjab:"Unscored illustration: no ground truth exists for these tiles. Parameters frozen on France; not a result."};
+ const SPEC={
+  France:{seed:11,n:12,warp:6,aniso:2.4,hedge:.35,wood:1,farm:1,mix:["wheat","rapeseed","grass","beet","barley","maize","potato"],roads:[{o:"h",c:.62,A:6,A2:2,l:75,p:.5,w:1.4}],river:{o:"v",c:.3,A:6,A2:2,l:55,p:3,w:1},K:150,labelled:true},
+  Austria:{seed:23,n:26,warp:9,aniso:1.8,hedge:.5,wood:3,farm:2,mix:["wheat","grass","maize","soy","barley","rapeseed"],roads:[{o:"v",c:.55,A:8,A2:2,l:50,p:1,w:1.3}],river:{o:"h",c:.22,A:5,A2:1,l:60,p:2,w:1.1},K:200,labelled:true},
+  Punjab:{seed:5,n:175,warp:3.5,aniso:.7,hedge:.4,wood:0,village:1,kiln:2,mix:["wheat","rice","cotton","maize","grass","beet"],roads:[{o:"h",c:.5,A:2,A2:.5,l:90,p:0,w:1.3}],K:560,labelled:false}};
+ const c=$("#cd"),ctx=c.getContext("2d"),IW=c.width,IH=c.height;watch(c);
+ let reg="France",arm="A6",view={z:1,cx:48,cy:32},cache={},tauF=null,fly=null;
+ function get(name){if(cache[name])return cache[name];const sp=SPEC[name],sc=genScene(sp);bake(sc);ndviC(sc);
+  const p6=pipeline(sc,[0,1,2,3,4,5],sp.K),p1=pipeline(sc,[4],sp.K);let k6,k1;
+  if(name==="Punjab"&&tauF!==null){k6=p6.merges.filter(m=>m[2]<=tauF).length;k1=p1.merges.filter(m=>m[2]<=tauF).length}
+  else{k6=kForCount(p6,sc.R);k1=kForCount(p1,sc.R);if(name==="France"){const m=p6.merges;tauF=Math.sqrt(m[Math.max(0,k6-1)][2]*m[Math.min(m.length-1,k6)][2])}}
+  return cache[name]={sc,sp,cl:{A6:classify(finalLabels(p6,k6),sc.ref,96,64),A1:classify(finalLabels(p1,k1),sc.ref,96,64)}}}
+ const cl_=()=>{if(view.z>=1){const hw=48/view.z,hh=32/view.z;view.cx=clamp(view.cx,hw,96-hw);view.cy=clamp(view.cy,hh,64-hh)}else{view.cx=48;view.cy=32}};
+ function render(){const o=get(reg),sc=o.sc;cl_();const k=IW/96*view.z,tr={k,ox:IW/2-view.cx*k,oy:IH/2-view.cy*k};
+  paintIm(ctx,sc,4,"rgb",tr,IW,IH);
+  if($("#l-ndvi").checked){const m=+$("#l-m").value;ctx.save();ctx.globalAlpha=.82;ctx.imageSmoothingEnabled=false;ctx.drawImage(ndviC(sc)[m],tr.ox,tr.oy,96*k,64*k);ctx.restore()}
+  const p=$("#l-pred").checked,r=$("#l-ref").checked&&o.sp.labelled,cl=o.cl[arm],w=2.6;
+  if(p&&r)drawB(ctx,cl,tr,"both",w);else if(p)drawB(ctx,cl,tr,"pred",w);else if(r)drawB(ctx,cl,tr,"ref",w);
+  if($("#l-cov").checked){ctx.save();ctx.setLineDash([10,6]);ctx.strokeStyle="#7fe0ff";ctx.lineWidth=2.5;for(let i=0;i<3;i++)for(let j=0;j<3;j++)ctx.strokeRect(tr.ox+(i*32+1)*k,tr.oy+(j*21.3+.7)*k,30*k,19.6*k);ctx.restore()}
+  if(fly){ctx.fillStyle="rgba(10,16,22,"+.35*Math.sin(Math.min(1,fly.t)*Math.PI)+")";ctx.fillRect(0,0,IW,IH)}}
+ function setReg(){const lab=SPEC[reg].labelled;$("#banner").textContent=BAN[reg];$("#l-ref").disabled=!lab;if(!lab)$("#l-ref").checked=false;$("#l-ref-t").textContent=lab?"Reference parcels":"Reference parcels (none: unlabelled)";$("#scores").textContent=lab?"[scores appear here for labelled chips]":"No score: no reference data exists for these tiles.";view={z:1,cx:48,cy:32}}
+ function flyTo(name){if(name===reg&&!fly)return;fly={t:0,to:name,sw:false};const f=$("#fly");f.textContent="Flying to "+name+"...";f.style.opacity=1}
+ $("#reg").addEventListener("change",e=>flyTo(e.target.value));$("#arm").addEventListener("change",e=>{arm=e.target.value;render()});
+ for(const id of["l-pred","l-ref","l-ndvi","l-cov"])$("#"+id).addEventListener("change",render);
+ $("#l-m").addEventListener("input",e=>{$("#l-mo").textContent="2019-0"+(3+ +e.target.value)+"-01";$("#l-ndvi").checked=true;render()});
+ const zoom=f=>{view.z=clamp(view.z*f,1,5);render()};$("#zi").onclick=()=>zoom(1.6);$("#zo").onclick=()=>zoom(1/1.6);
+ let drag=null;c.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,view.cx,view.cy];c.setPointerCapture(e.pointerId)});c.addEventListener("pointerup",()=>drag=null);
+ c.addEventListener("pointermove",e=>{if(!drag||fly)return;const r=c.getBoundingClientRect(),k=IW/96*view.z*(r.width/IW);view.cx=drag[2]-(e.clientX-drag[0])/k;view.cy=drag[3]-(e.clientY-drag[1])/k;render()});
+ get("France");setReg();render();
+ setTimeout(()=>get("Austria"),400);setTimeout(()=>get("Punjab"),1200);
+ let last=0;loops.push(ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!fly)return;fly.t+=dt/1.6;const p=fly.t;
+  if(p<.5)view.z=lerp(1,.4,sm(p/.5));else{if(!fly.sw){fly.sw=true;reg=fly.to;setReg();view.z=.4}view.z=lerp(.4,1,sm((p-.5)/.5))}
+  if(p>=1){fly=null;view.z=1;$("#fly").style.opacity=0}render()});
+ window.__expl.fly=n=>{$("#reg").value=n;flyTo(n)};window.__expl.flyp=x=>{};
+})();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

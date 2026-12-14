@@ -1,0 +1,23 @@
+{
+ "arms_shown": [
+  "A6",
+  "C6"
+ ],
+ "attribution": "Contains modified Copernicus Sentinel-2 data (2019), accessed through Element 84 Earth Search (AWS Registry of Open Data).",
+ "banner": "Unscored illustration: no ground truth exists for these tiles. Parameters frozen on France; not a result.",
+ "caption": "Unscored illustration, no ground truth. Punjab, Pakistan, 2019: six monthly Sentinel-2 composites built for this demo by an approximation of the AI4Boundaries recipe. Segments from A6 (and the baseline C6) with parameters frozen on French validation; nothing was tuned here and no score exists. The local survey unit, the killa (0.405 ha, about 40 pixels), is below the parcel size the method resolved in France (2% of parcels under 0.5 ha recalled, France test) and in the Slovenian stress chips (1%). The merge threshold's scale on these composites is not validated. Segments may group several fields or split one; nothing here measures which.",
+ "chips": [
+  "PK_11",
+  "PK_12",
+  "PK_21",
+  "PK_22",
+  "PK_31",
+  "PK_32"
+ ],
+ "crs": "EPSG:32643",
+ "frozen_v3_sha256": "5582f6e8ad5e45f3e000c6d3df8f62ce87b4c1644e9c93ff7291ba46f5cd0dd4",
+ "run_id": "pk-unscored-5582f6e8ad5e",
+ "split": "unlabelled",
+ "status": "none",
+ "tile_rule_sha256": "5dccd49aa47bf86d79024ecc14d8e4726a370618baf032202a66408f5381034f"
+}

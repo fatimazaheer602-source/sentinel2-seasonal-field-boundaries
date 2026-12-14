@@ -1,0 +1,33 @@
+Basemap sources used by the map (checked live; endpoints need no key)
+
+Default (all runs): Esri World Imagery, present-day. See map.js (ESRI_URL, maxNativeZoom 18).
+Street map: OpenStreetMap standard tiles, ODbL, OSMF tile usage policy (light demo use).
+
+1. France aerial photo (IGN Geoplateforme)  -- offered on val runs and block-fr runs only
+   Capabilities: curl -s "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetCapabilities"
+   Layer:        ORTHOIMAGERY.ORTHOPHOTOS  (title "Photographies aeriennes"), style normal, image/jpeg,
+                 tile matrix set PM (PM_0_19 limits in the capabilities: zoom 0 to 19). Tiles at zoom 20 return 404.
+   URL template: https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}
+   maxNativeZoom 19. CORS header access-control-allow-origin: *.
+   Licence:      Licence Ouverte (Etalab), stated in the layer's CSW record
+                 (curl "https://data.geopf.fr/csw?REQUEST=GetRecordById&SERVICE=CSW&VERSION=2.0.2&OUTPUTSCHEMA=http://standards.iso.org/iso/19115/-3/mdb/2.0&elementSetName=full&ID=IGNF_BD-ORTHO").
+   Attribution:  (c) IGN aerial photographs (Licence Ouverte)
+   Date:         present-day mosaic; the capture year varies by area, so it is captioned "recent survey, not 2019".
+   Year-specific layer: the capabilities list ORTHOIMAGERY.ORTHOPHOTOS2019 ("aerial photos available at the end of 2019",
+                 matrix set PM_6_18). It was tested and NOT used: the tile over the Beauce demo area (48.30 N, 1.65 E)
+                 and all 16 block-fr tiles return 404 "No data found", and only 76 of the 281 France validation chips
+                 (tile at zoom 17 over each chip centre) return a tile. The 2019 layer cannot cover the demo.
+
+2. Austria aerial photo (basemap.at)  -- offered on at-test runs and block-at runs only
+   Capabilities: curl -s "https://mapsneu.wien.gv.at/basemapneu/1.0.0/WMTSCapabilities.xml"
+   Layer:        bmaporthofoto30cm ("Geoland Basemap Orthofoto"), style normal, image/jpeg, tile matrix set google3857,
+                 bounding box 8.78 to 17.5 E, 46.36 to 49.04 N.
+   URL template: https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg   (note: z/y/x)
+   maxNativeZoom 19 (zoom 20 returns 404). CORS header access-control-allow-origin: *.
+   Licence:      "Open Government Data Oesterreich Lizenz CC-BY 4.0" (https://basemap.at/), free for private and commercial use.
+   Attribution:  Datenquelle: basemap.at  (basemap.at linked to https://basemap.at/); the site also allows "Grundkarte: basemap.at".
+   Date:         present-day (tiles in the demo area carry a recent survey year); captioned "recent survey, not 2019".
+
+Checks run: a tile at the Beauce demo area (zoom 17 to 19, France) and at the Marchfeld demo area (zoom 16 to 19, Austria)
+returned HTTP 200 image/jpeg; a random sample of 12 at-test chip centres and 12 validation chip centres all returned 200
+at zoom 18; both layers rendered in the browser under the field outlines.

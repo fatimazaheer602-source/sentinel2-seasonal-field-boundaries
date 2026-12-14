@@ -1,0 +1,65 @@
+plan: tile 43RBP EPSG:32643 row0=3328 col0=6912 shift=[-3, 0] ['shifted by (-3, 0) whole chips (rows, cols) because the fixed block left the tile or the Sahiwal district polygon; first fitting shift in size order']
+106 scenes of tile 43RBP in 2019-01-01..2019-10-31
+  scene 1/60 S2A_43RBP_20190126_0_L2A clear=0.000 used=False t=0.0 min
+  scene 2/60 S2B_43RBP_20190121_0_L2A clear=0.000 used=False t=0.0 min
+  scene 3/60 S2B_43RBP_20190131_0_L2A clear=0.000 used=False t=0.1 min
+  scene 4/60 S2A_43RBP_20190116_0_L2A clear=0.896 used=True t=0.2 min
+  scene 5/60 S2B_43RBP_20190111_0_L2A clear=0.861 used=True t=0.3 min
+  scene 6/60 S2B_43RBP_20190101_1_L2A clear=0.015 used=True t=0.3 min
+  scene 7/60 S2B_43RBP_20190220_0_L2A clear=0.000 used=False t=0.3 min
+  scene 8/60 S2A_43RBP_20190205_0_L2A clear=0.990 used=True t=0.3 min
+  scene 9/60 S2B_43RBP_20190210_0_L2A clear=0.018 used=True t=0.3 min
+  scene 10/60 S2B_43RBP_20190302_0_L2A clear=0.000 used=False t=0.3 min
+  scene 11/60 S2A_43RBP_20190106_0_L2A clear=0.990 used=True t=0.3 min
+  scene 12/60 S2A_43RBP_20190215_0_L2A clear=0.991 used=True t=0.5 min
+  scene 13/60 S2A_43RBP_20190307_0_L2A clear=0.995 used=True t=0.5 min
+  scene 14/60 S2A_43RBP_20190225_0_L2A clear=0.985 used=True t=0.5 min
+  scene 15/60 S2B_43RBP_20190322_0_L2A clear=0.955 used=True t=0.5 min
+  scene 16/60 S2B_43RBP_20190411_1_L2A clear=0.000 used=False t=0.5 min
+  scene 17/60 S2A_43RBP_20190317_0_L2A clear=0.993 used=True t=0.6 min
+  scene 18/60 S2B_43RBP_20190312_0_L2A clear=0.948 used=True t=0.6 min
+  scene 19/60 S2A_43RBP_20190327_1_L2A clear=0.797 used=True t=0.7 min
+  scene 20/60 S2B_43RBP_20190401_1_L2A clear=1.000 used=True t=0.7 min
+  scene 21/60 S2A_43RBP_20190416_1_L2A clear=0.614 used=True t=0.7 min
+  scene 22/60 S2B_43RBP_20190511_3_L2A clear=0.000 used=False t=0.8 min
+  scene 23/60 S2A_43RBP_20190406_1_L2A clear=1.000 used=True t=0.8 min
+  scene 24/60 S2B_43RBP_20190501_0_L2A clear=0.999 used=True t=0.8 min
+  scene 25/60 S2A_43RBP_20190506_0_L2A clear=0.992 used=True t=0.9 min
+  scene 26/60 S2B_43RBP_20190421_1_L2A clear=1.000 used=True t=0.9 min
+  scene 27/60 S2A_43RBP_20190516_0_L2A clear=0.978 used=True t=0.9 min
+  scene 28/60 S2A_43RBP_20190426_0_L2A clear=0.994 used=True t=1.0 min
+  scene 29/60 S2B_43RBP_20190531_0_L2A clear=0.982 used=True t=1.0 min
+  scene 30/60 S2A_43RBP_20190605_0_L2A clear=0.995 used=True t=1.0 min
+  scene 31/60 S2B_43RBP_20190630_0_L2A clear=0.876 used=True t=1.2 min
+  scene 32/60 S2A_43RBP_20190615_0_L2A clear=0.958 used=True t=1.2 min
+  scene 33/60 S2A_43RBP_20190625_0_L2A clear=0.954 used=True t=1.2 min
+  scene 34/60 S2B_43RBP_20190710_3_L2A clear=0.000 used=False t=1.2 min
+  scene 35/60 S2A_43RBP_20190715_0_L2A clear=0.000 used=False t=1.2 min
+  scene 36/60 S2B_43RBP_20190610_3_L2A clear=1.000 used=True t=1.2 min
+  scene 37/60 S2A_43RBP_20190526_0_L2A clear=0.990 used=True t=1.2 min
+  scene 38/60 S2B_43RBP_20190620_3_L2A clear=0.981 used=True t=1.2 min
+  scene 39/60 S2A_43RBP_20190725_0_L2A clear=0.000 used=False t=1.2 min
+  scene 40/60 S2A_43RBP_20190705_0_L2A clear=0.895 used=True t=1.4 min
+  scene 41/60 S2B_43RBP_20190809_2_L2A clear=0.657 used=True t=1.4 min
+  scene 42/60 S2B_43RBP_20190730_0_L2A clear=0.679 used=True t=1.4 min
+  scene 43/60 S2A_43RBP_20190814_0_L2A clear=0.156 used=True t=1.5 min
+  scene 44/60 S2B_43RBP_20190819_0_L2A clear=0.968 used=True t=1.5 min
+  scene 45/60 S2B_43RBP_20190829_0_L2A clear=0.904 used=True t=1.6 min
+  scene 46/60 S2A_43RBP_20190903_0_L2A clear=0.868 used=True t=1.6 min
+  scene 47/60 S2A_43RBP_20190824_0_L2A clear=0.997 used=True t=1.7 min
+  scene 48/60 S2B_43RBP_20190720_0_L2A clear=0.572 used=True t=1.7 min
+  scene 49/60 S2A_43RBP_20190804_0_L2A clear=0.505 used=True t=1.7 min
+  scene 50/60 S2B_43RBP_20190918_0_L2A clear=0.995 used=True t=1.8 min
+  scene 51/60 S2A_43RBP_20190923_0_L2A clear=0.998 used=True t=1.9 min
+  scene 52/60 S2B_43RBP_20190908_0_L2A clear=0.984 used=True t=1.9 min
+  scene 53/60 S2A_43RBP_20191003_0_L2A clear=0.997 used=True t=1.9 min
+  scene 54/60 S2A_43RBP_20190913_0_L2A clear=1.000 used=True t=2.0 min
+  scene 55/60 S2B_43RBP_20190928_0_L2A clear=0.998 used=True t=2.0 min
+  scene 56/60 S2B_43RBP_20191018_0_L2A clear=0.985 used=True t=2.1 min
+  scene 57/60 S2A_43RBP_20191013_0_L2A clear=0.994 used=True t=2.1 min
+  scene 58/60 S2B_43RBP_20191008_0_L2A clear=0.993 used=True t=2.1 min
+  scene 59/60 S2A_43RBP_20191023_0_L2A clear=0.994 used=True t=2.2 min
+  scene 60/60 S2B_43RBP_20191028_0_L2A clear=0.965 used=True t=2.2 min
+read done: 50 scenes used, obs (50, 4, 1024, 1024) 0.84 GB, 2.2 min
+composites done in 0.6 min; failures: []
+wall 2.9 min; wrote results/mosaic/PK/block.json

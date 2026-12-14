@@ -1,0 +1,1387 @@
+{
+ "arms": {
+  "A1": {
+   "configs_searched_base": 1998,
+   "configs_searched_effective": 2664,
+   "extension": [
+    {
+     "axis": "N",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      12000
+     ]
+    }
+   ],
+   "flags": [
+    "edge-limited (N)",
+    "control under-searched"
+   ],
+   "free_axes": [
+    "month",
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "N": 12000,
+    "m0": 0.16,
+    "month": 1,
+    "tau": 0.46415888336127775
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.11250522793810121
+  },
+  "A6": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 333,
+   "extension": [],
+   "flags": [],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "N": 3000,
+    "m0": 0.16,
+    "tau": 0.46415888336127775
+   },
+   "params_base": {
+    "N": 3000,
+    "m0": 0.16,
+    "tau": 0.46415888336127775
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.20766204183060674
+  },
+  "A6-LF": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 333,
+   "flags": [],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "espindola",
+   "params": {
+    "N": 6000,
+    "m0": 0.16,
+    "tau": 0.31622776601683794
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.19194100605741374
+  },
+  "A6@base": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 333,
+   "flags": [
+    "choice unchanged by the extension"
+   ],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "N": 3000,
+    "m0": 0.16,
+    "tau": 0.46415888336127775
+   },
+   "tier": 1
+  },
+  "Amean": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 333,
+   "extension": [],
+   "flags": [],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "N": 3000,
+    "m0": 0.16,
+    "tau": 0.1467799267622069
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.08500180088561199
+  },
+  "B": {
+   "configs_searched_base": 63,
+   "configs_searched_effective": 84,
+   "extension": [
+    {
+     "axis": "sigma_g",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    }
+   ],
+   "flags": [],
+   "free_axes": [
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "k": 0.7071067811865476,
+    "sigma_g": 1.0
+   },
+   "tier": 3,
+   "val_F1_masked_chosen": 0.19137855881070912
+  },
+  "C6": {
+   "configs_searched_base": 378,
+   "configs_searched_effective": 1008,
+   "extension": [
+    {
+     "axis": "sigma_c",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    },
+    {
+     "axis": "q_hi",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.8
+     ]
+    },
+    {
+     "axis": "sigma_g",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    }
+   ],
+   "flags": [
+    "edge-limited (sigma_c)",
+    "edge-limited (q_hi)",
+    "baseline under-searched"
+   ],
+   "free_axes": [
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "k": 0.7071067811865476,
+    "q_hi": 0.8,
+    "sigma_c": 0.5,
+    "sigma_g": 1.0
+   },
+   "params_base": {
+    "k": 0.5,
+    "q_hi": 0.85,
+    "sigma_c": 1.0,
+    "sigma_g": 1.0
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.19597498191720206
+  },
+  "C6-LF": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "fixed",
+   "params": {
+    "k": 1.0,
+    "q_hi": 0.9,
+    "sigma_c": 1.0,
+    "sigma_g": 2.0
+   },
+   "tier": 1
+  },
+  "C6-LF-Esp": {
+   "configs_searched_base": 378,
+   "configs_searched_effective": 378,
+   "flags": [],
+   "free_axes": [
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "espindola",
+   "params": {
+    "k": 0.5,
+    "q_hi": 0.85,
+    "sigma_c": 2.0,
+    "sigma_g": 1.0
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.14910902047592695
+  },
+  "C6@base": {
+   "configs_searched_base": 378,
+   "configs_searched_effective": 378,
+   "flags": [],
+   "free_axes": [
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "k": 0.5,
+    "q_hi": 0.85,
+    "sigma_c": 1.0,
+    "sigma_g": 1.0
+   },
+   "tier": 1
+  },
+  "E1": {
+   "configs_searched_base": 2268,
+   "configs_searched_effective": 2268,
+   "extension": [
+    {
+     "axis": "sigma_c",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    },
+    {
+     "axis": "q_hi",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.8
+     ]
+    },
+    {
+     "axis": "k",
+     "bounded": false,
+     "reason": "span",
+     "side": "low",
+     "values": [
+      0.00390625,
+      0.005524271728019903
+     ]
+    }
+   ],
+   "flags": [
+    "extension cut by cost rule (E1 extension)",
+    "edge-limited (sigma_c)",
+    "edge-limited (q_hi)",
+    "span-limited",
+    "control under-searched"
+   ],
+   "free_axes": [
+    "month",
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "k": 0.25,
+    "month": 1,
+    "q_hi": 0.85,
+    "sigma_c": 1.0,
+    "sigma_g": 2.0
+   },
+   "tier": 3,
+   "val_F1_masked_chosen": 0.08470711571222644
+  },
+  "FG": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "derived",
+   "params": {
+    "rule": "square blocks, side from frozen A6's per-chip segment count"
+   },
+   "tier": 1
+  },
+  "FS": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "derived",
+   "params": {
+    "N": 3000,
+    "m0": 0.16
+   },
+   "tier": 1
+  },
+  "GMM": {
+   "configs_searched_base": 66,
+   "configs_searched_effective": 77,
+   "extension": [
+    {
+     "axis": "a",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      100
+     ]
+    }
+   ],
+   "flags": [
+    "span-limited (no k reaches <= 10 segments)"
+   ],
+   "free_axes": [
+    "k",
+    "a"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "a": 49,
+    "k": 11
+   },
+   "params_base": {
+    "a": 1,
+    "k": 4
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.18246186280554505
+  },
+  "GMM-LF": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [
+    "edge-limited (k)"
+   ],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "bic",
+   "params": {
+    "a": 1,
+    "k": 12
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.012784076571802647
+  },
+  "GMM@base": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "a": 1,
+    "k": 4
+   },
+   "tier": 2
+  },
+  "KM": {
+   "configs_searched_base": 66,
+   "configs_searched_effective": 77,
+   "extension": [
+    {
+     "axis": "a",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      100
+     ]
+    }
+   ],
+   "flags": [
+    "span-limited (no k reaches <= 10 segments)"
+   ],
+   "free_axes": [
+    "k",
+    "a"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "a": 49,
+    "k": 10
+   },
+   "params_base": {
+    "a": 1,
+    "k": 4
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.1613505611619353
+  },
+  "KM-LF": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [
+    "edge-limited (k)"
+   ],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "silhouette",
+   "params": {
+    "a": 1,
+    "k": 2
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.012455654533524617
+  },
+  "KM@base": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "a": 1,
+    "k": 4
+   },
+   "tier": 2
+  },
+  "SKW": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "derived",
+   "params": {
+    "N": 3000,
+    "m0": 0.16,
+    "n_clusters": "frozen A6's per-chip segment count"
+   },
+   "tier": 2
+  }
+ },
+ "arms_in_build": {
+  "1": [
+   "A1",
+   "A6",
+   "A6-LF",
+   "A6@base",
+   "Amean",
+   "C6",
+   "C6-LF",
+   "C6-LF-Esp",
+   "C6@base",
+   "FG",
+   "FS"
+  ],
+  "2": [
+   "GMM",
+   "GMM-LF",
+   "GMM@base",
+   "KM",
+   "KM-LF",
+   "KM@base",
+   "SKW"
+  ],
+  "3": [
+   "B",
+   "E1"
+  ]
+ },
+ "arms_not_built": {
+  "stress row (Tier 4)": "stress_set.json was not written before the freeze (T-c)"
+ },
+ "chipsets_sha256": "49f9a915149c46f9e47a4a2295cccc609b2b21e7518bb8479b246bbaa17fcf56",
+ "code_files": {
+  "configs/chipsets.json": "49f9a915149c46f9e47a4a2295cccc609b2b21e7518bb8479b246bbaa17fcf56",
+  "configs/grids-full-ext.json": "3816a6965c550ca73dd693c61ddfe27f9b9344c9efedecf530c0254c9790e2f7",
+  "configs/grids-full.json": "10a2556e1edbc59e87747e37642d44b61e5c8a2b4c4b437963969e632bfb0b43",
+  "configs/grids.json": "a524db131273c6df84fb4ffaf222163fcab3981e5a1c293ceb30fa665e31aa97",
+  "requirements.lock": "3adbef2ba2df8cc7670741e79bc5aae2a18c040ff9f5b789c25110917f1e0e88",
+  "requirements.txt": "200600c9fb37ff11b95c0fc4b8ea614f4efaca6be3457d5ecf2499996814f1f2",
+  "scripts/check_rehearsal.py": "6d85846fe5fe459839678742d051b7fe664a32ec5e1d9e830270970f9a637b27",
+  "scripts/chipsets.py": "cbeb82d6b0a6ffa771ed64924ef221f1de4a737b88ca33915c45570d8d8830de",
+  "scripts/env_check.py": "e48850ebaffbae20dbbd8ee78e8977d7a602852580074cf54a988d4fa715d63a",
+  "scripts/evaluate_stress.py": "b8b6d64a34d4f6293818bd2d1761120293acfca6d7b7057a500f06c2b8c1dfc3",
+  "scripts/evaluate_test.py": "c92d20f53129b29def6ce0358b83cf963daa10468a9fab1166b2c5c3f093efe0",
+  "scripts/evaluate_val.py": "7107d96716e470bd34dcd8e2773a3aef8cf761cd2e161aca14d457da4ce80dae",
+  "scripts/extend_grids.py": "f1613f68fd5de2e972aed90e267b363e5db4bf68056428cde7af8c7751035944",
+  "scripts/make_figures.py": "feeff2e2d5833014867b2e5adb3dc000e583486e17e7877e496b544792ef19ba",
+  "scripts/make_grids_full.py": "a2944827466029b270801f9ace16f52547d6bf8dc0619873a80afd81f3a1a0c3",
+  "scripts/phase0_separability.py": "e4a80e347911e6caeded7fd5c16fe3f57a814f11a88c3e9be66f9a9689e6bf6e",
+  "scripts/predict_test.py": "35ba2b4f4985a4a3a0383abf89fb7f54aa0c8c32e8e3142c981c191aeb094cd3",
+  "scripts/select_lf.py": "4f6c1c57e579e553fb3e1ff43f33de8c0b6b1c7564aa239cc2e7e78dbd3c1078",
+  "scripts/select_params.py": "128058e2d7178d949379815af199de223e5e2564c10862f3c2fb3385481ef8f9",
+  "scripts/stress_screen.py": "56570b3b7b5768295dea4428590d82f78a4271e8b3d02b9fc2aed5cc0755ac6e",
+  "scripts/sweep_val.py": "cbebfe89b8f514321dadb5f7d3ac3d85d11ad2b2c61455cf1b6bc143d20e4121",
+  "src/fieldseg/__init__.py": "8a32b90e536638f8a3435885c467002bfe73c064f5f90b7c9af62ab63f16bb66",
+  "src/fieldseg/aggregate.py": "21a3ecbb74523a12caf41b2a4d4302290aba588156499ce06b06cc3ed8b3ba2f",
+  "src/fieldseg/cews.py": "0f2cc4e84bcea97e8c1c7368022b4deade91de0039abebca8accfdca386e33b7",
+  "src/fieldseg/contrasts.py": "285806485a5c8125611937db02a69b81e5d6a6c20ff02367a52fc7759983c35f",
+  "src/fieldseg/download.py": "32890f9ef3d02483c48809dd852c5034da561a4b30105434b6060b99a886de0b",
+  "src/fieldseg/features.py": "9c5bdbe35811618df4354518b299d126da579e6de24970dfc991045d065654a6",
+  "src/fieldseg/floors.py": "d443c50802172b2e19ad18431671bc1ca87187e574aad65a5ff1ee49a73a2670",
+  "src/fieldseg/frozen_run.py": "18a2b78e0da036b437d1d03aa03b2aa3104e8b9b21ac9d517bc0c1d4cb6beb7e",
+  "src/fieldseg/io.py": "af3a6f29d36db50c6dae809e45fea61c1492d04337ef08d8b590206d6b57cfcf",
+  "src/fieldseg/manifest.py": "f1bae951bbe54f98cd17b3dd2cecc7388ebf94b0d79e2de623f6ff2e7cb9071f",
+  "src/fieldseg/metrics.py": "93004fb567c751792a62d24285bc1fe5a8079226aae5878a8efccf4fae8228f9",
+  "src/fieldseg/protocol.py": "b4a919520769862030facbbb1b93b6bd9d1cb6fe2654c100d0391003f8211865",
+  "src/fieldseg/report.py": "59c5ee49169918d3e42a07b1933547c278ca8716a3b377d8e7e37f94fc5d029a",
+  "src/fieldseg/select.py": "a1bd76f4447cfa380b8a4d5cab847eae19285266368bb67a9707393305154a48",
+  "src/fieldseg/skarms.py": "3e452524c98dd479d06d3d0cbb6e3b9bbac2199d19f63e39b3f555f82644b570",
+  "src/fieldseg/strata.py": "58c6b11b66a581d4bc65f497df8f72fe5ca008a780e4b2ab3a4259bcf7a11ef5",
+  "src/fieldseg/track_a.py": "dac23f2f2b7a299436f1fe0c090f232f66b31ec8677365ece5d1fb3e671e4e84",
+  "src/fieldseg/trackb.py": "c37ca9528da126be89b93c530467efb521a2a7cb5928b892378465a733989aba",
+  "src/fieldseg/xlayer.py": "d2398fe9b287e22a19761d9b2a6b36e353a37234005d52839cca939d638e2541"
+ },
+ "code_sha256": "f014eedaa4d0bb45d437e689bf3899cac2131a13a6ee507b99c68959cc0fa28c",
+ "cost_rule": {
+  "n6000_cut": false,
+  "removals": []
+ },
+ "cost_sha256": "25169ff78ab6e061b4f09989a6daa4407fc204c244e0dffccc50436f73759f9d",
+ "derived_files": {
+  "cost.json": "25169ff78ab6e061b4f09989a6daa4407fc204c244e0dffccc50436f73759f9d",
+  "extension.json": "4cdf5ce1826e866bf6f3dca48a072449f8a935e838cb180293f97cc8c908aa7e",
+  "extension_runs.jsonl": "e9cf937914fc6cb3127c9bd7d5f47a9d46492d83dc01ca2e32febf8c242588cb",
+  "lf_selection.json": "63416bb8476af43b7e776cb72b87c2fac73a4cafeda179a56c8cc55f494aa044",
+  "selection.json": "5bb153a3b011c942c4d7d32d2e841abb006067bc14d12653db94e7bd24e11e3e",
+  "selection_pass1.json": "f8c3ae2da29eacaca23952df7f3584196263e30bc37e1686f54edb32899402a2",
+  "span.json": "0dd8e5aa685d6f9703dd544563b0cd0351362ab498fa3f0b2601fdeba8ef3d1d",
+  "sweep/A1.nc": "4220aae97cecbf553a88d1c9d7f5bba49f5aae7c7f24e44e0586fdb3eadad003",
+  "sweep/A6.nc": "81db4ed236a95d96e262ef18a5390d83b1ee6f0c585b567a063c764ee0162b51",
+  "sweep/Amean.nc": "58edd7406c9bee586454a9a20cba745d091351f1b3edade69c5ea4cd25089541",
+  "sweep/B.nc": "b619388206415199fb1d53b275027881df63efc016b9c34ce402f4fa7496ca53",
+  "sweep/C6.nc": "8f0fc61ad659ae741f50c900abbae3ea03e9aefd14099de163927d37cd8704e0",
+  "sweep/E1.nc": "e8271dab2dc5345dc241e9e3d0a1171b47425196a4dcf27b392d739f225d167b",
+  "sweep/GMM.nc": "53eff7960d4faf0d899379070d10ddd6ac36a2ffee09fa5d841184cf82a61fb9",
+  "sweep/KM.nc": "fea6865820ee14ee7eba3b33c570613159f24afc9be239c6f51409597a0dbcdc",
+  "sweep/LF": "70cb31cc78a4124849a4de1a73526f57af1fcf271f8ca41910fa608e3115f830"
+ },
+ "extension_runs": [
+  {
+   "grids_ext_sha256": "3816a6965c550ca73dd693c61ddfe27f9b9344c9efedecf530c0254c9790e2f7",
+   "triggers": {
+    "A1": {
+     "pass1_argmax": {
+      "N": 6000,
+      "m0": 0.16,
+      "month": 1,
+      "tau": 0.6812920690579608
+     },
+     "span": {
+      "max_median": 4856.5,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "N",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        12000
+       ]
+      }
+     ]
+    },
+    "A6": {
+     "pass1_argmax": {
+      "N": 3000,
+      "m0": 0.16,
+      "tau": 0.46415888336127775
+     },
+     "span": {
+      "max_median": 6384.0,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": []
+    },
+    "Amean": {
+     "pass1_argmax": {
+      "N": 3000,
+      "m0": 0.16,
+      "tau": 0.1467799267622069
+     },
+     "span": {
+      "max_median": 3846.5,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": []
+    },
+    "B": {
+     "pass1_argmax": {
+      "k": 0.7071067811865476,
+      "sigma_g": 1.0
+     },
+     "span": {
+      "max_median": 1711.5,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "sigma_g",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      }
+     ]
+    },
+    "C6": {
+     "pass1_argmax": {
+      "k": 0.5,
+      "q_hi": 0.85,
+      "sigma_c": 1.0,
+      "sigma_g": 1.0
+     },
+     "span": {
+      "max_median": 1432.0,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "sigma_c",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      },
+      {
+       "axis": "q_hi",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.8
+       ]
+      },
+      {
+       "axis": "sigma_g",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      }
+     ]
+    },
+    "E1": {
+     "pass1_argmax": {
+      "k": 0.25,
+      "month": 1,
+      "q_hi": 0.85,
+      "sigma_c": 1.0,
+      "sigma_g": 2.0
+     },
+     "span": {
+      "max_median": 773.5,
+      "min_median": 1.0,
+      "pass": false,
+      "reaches_10": true,
+      "reaches_1000": false
+     },
+     "triggers": [
+      {
+       "axis": "sigma_c",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      },
+      {
+       "axis": "q_hi",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.8
+       ]
+      },
+      {
+       "axis": "k",
+       "bounded": false,
+       "reason": "span",
+       "side": "low",
+       "values": [
+        0.00390625,
+        0.005524271728019903
+       ]
+      }
+     ]
+    },
+    "GMM": {
+     "pass1_argmax": {
+      "a": 49,
+      "k": 11
+     },
+     "span": {
+      "max_median": 9010.0,
+      "min_median": 39.0,
+      "pass": false,
+      "reaches_10": false,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "a",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        100
+       ]
+      }
+     ]
+    },
+    "KM": {
+     "pass1_argmax": {
+      "a": 49,
+      "k": 10
+     },
+     "span": {
+      "max_median": 10054.0,
+      "min_median": 40.0,
+      "pass": false,
+      "reaches_10": false,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "a",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        100
+       ]
+      }
+     ]
+    }
+   },
+   "utc": "2026-12-05T19:06:14Z"
+  }
+ ],
+ "extension_sha256": "4cdf5ce1826e866bf6f3dca48a072449f8a935e838cb180293f97cc8c908aa7e",
+ "grids_ext_sha256": "3816a6965c550ca73dd693c61ddfe27f9b9344c9efedecf530c0254c9790e2f7",
+ "grids_sha256": "10a2556e1edbc59e87747e37642d44b61e5c8a2b4c4b437963969e632bfb0b43",
+ "label_touch": {
+  "n_rows": 45,
+  "sha256": "d5f71bdfd4668549c29419ea1f48a2af0104f5db541d3a8e90e4ac7f550505c7"
+ },
+ "lf_chips": {
+  "ids": [
+   "AT_10032",
+   "AT_10040",
+   "AT_10045",
+   "AT_10053",
+   "AT_10111",
+   "AT_10116",
+   "AT_10117",
+   "AT_10184",
+   "AT_10191",
+   "AT_10253",
+   "AT_10326",
+   "AT_10332",
+   "AT_10400",
+   "AT_1204",
+   "AT_1275",
+   "AT_1418",
+   "AT_1429",
+   "AT_1573",
+   "AT_1581",
+   "AT_1720",
+   "AT_1729",
+   "AT_1796",
+   "AT_2009",
+   "AT_2168",
+   "AT_2318",
+   "AT_239",
+   "AT_2679",
+   "AT_2682",
+   "AT_2684",
+   "AT_2977",
+   "AT_2983",
+   "AT_3124",
+   "AT_313",
+   "AT_3137",
+   "AT_318",
+   "AT_3582",
+   "AT_3646",
+   "AT_3725",
+   "AT_3800",
+   "AT_3869",
+   "AT_3877",
+   "AT_3943",
+   "AT_4150",
+   "AT_4173",
+   "AT_4224",
+   "AT_4596",
+   "AT_4608",
+   "AT_4610",
+   "AT_4684",
+   "AT_4706",
+   "AT_4743",
+   "AT_4898",
+   "AT_4933",
+   "AT_4965",
+   "AT_4975",
+   "AT_4979",
+   "AT_4986",
+   "AT_4998",
+   "AT_5082",
+   "AT_5113",
+   "AT_5121",
+   "AT_5131",
+   "AT_5141",
+   "AT_5147",
+   "AT_5211",
+   "AT_5213",
+   "AT_5230",
+   "AT_5301",
+   "AT_5305",
+   "AT_531",
+   "AT_532",
+   "AT_5332",
+   "AT_540",
+   "AT_5429",
+   "AT_5438",
+   "AT_5494",
+   "AT_5523",
+   "AT_5558",
+   "AT_5580",
+   "AT_5584",
+   "AT_5607",
+   "AT_5631",
+   "AT_5638",
+   "AT_5649",
+   "AT_5659",
+   "AT_5712",
+   "AT_5714",
+   "AT_5732",
+   "AT_5789",
+   "AT_5793",
+   "AT_5808",
+   "AT_5809",
+   "AT_5849",
+   "AT_5867",
+   "AT_5882",
+   "AT_5892",
+   "AT_5894",
+   "AT_5929",
+   "AT_5946",
+   "AT_5966",
+   "AT_5972",
+   "AT_6030",
+   "AT_6047",
+   "AT_6079",
+   "AT_6086",
+   "AT_6099",
+   "AT_6104",
+   "AT_6127",
+   "AT_6149",
+   "AT_6162",
+   "AT_6180",
+   "AT_6235",
+   "AT_6242",
+   "AT_6244",
+   "AT_6253",
+   "AT_6265",
+   "AT_6310",
+   "AT_6313",
+   "AT_6323",
+   "AT_6333",
+   "AT_6344",
+   "AT_6349",
+   "AT_6377",
+   "AT_6385",
+   "AT_6394",
+   "AT_6413",
+   "AT_6444",
+   "AT_6447",
+   "AT_6464",
+   "AT_6489",
+   "AT_6559",
+   "AT_6587",
+   "AT_6618",
+   "AT_6625",
+   "AT_6642",
+   "AT_6687",
+   "AT_6697",
+   "AT_6735",
+   "AT_6823",
+   "AT_6859",
+   "AT_6884",
+   "AT_6885",
+   "AT_6889",
+   "AT_6920",
+   "AT_6931",
+   "AT_6970",
+   "AT_6971",
+   "AT_6979",
+   "AT_6995",
+   "AT_6996",
+   "AT_6999",
+   "AT_7031",
+   "AT_7055",
+   "AT_7078",
+   "AT_7107",
+   "AT_7189",
+   "AT_7201",
+   "AT_7205",
+   "AT_7234",
+   "AT_7241",
+   "AT_7267",
+   "AT_7269",
+   "AT_7273",
+   "AT_7290",
+   "AT_7292",
+   "AT_7329",
+   "AT_7345",
+   "AT_7350",
+   "AT_7353",
+   "AT_7362",
+   "AT_7366",
+   "AT_7387",
+   "AT_7416",
+   "AT_7440",
+   "AT_7443",
+   "AT_7446",
+   "AT_7481",
+   "AT_7506",
+   "AT_7509",
+   "AT_7510",
+   "AT_7584",
+   "AT_7658",
+   "AT_7710",
+   "AT_7712",
+   "AT_7723",
+   "AT_7731",
+   "AT_7750",
+   "AT_7763",
+   "AT_7783",
+   "AT_7792",
+   "AT_7809",
+   "AT_7812",
+   "AT_7822",
+   "AT_7852",
+   "AT_7856",
+   "AT_7875",
+   "AT_7956",
+   "AT_7957",
+   "AT_7958",
+   "AT_7966",
+   "AT_7970",
+   "AT_8032",
+   "AT_8121",
+   "AT_8149",
+   "AT_8302",
+   "AT_8315",
+   "AT_8325",
+   "AT_8339",
+   "AT_8391",
+   "AT_8468",
+   "AT_8490",
+   "AT_8543",
+   "AT_8551",
+   "AT_8615",
+   "AT_8641",
+   "AT_8678",
+   "AT_8688",
+   "AT_8691",
+   "AT_8698",
+   "AT_8701",
+   "AT_8792",
+   "AT_8794",
+   "AT_8796",
+   "AT_8822",
+   "AT_8827",
+   "AT_8839",
+   "AT_8871",
+   "AT_8901",
+   "AT_8912",
+   "AT_8913",
+   "AT_8922",
+   "AT_8943",
+   "AT_8945",
+   "AT_8982",
+   "AT_8993",
+   "AT_9004",
+   "AT_9063",
+   "AT_9091",
+   "AT_9142",
+   "AT_9161",
+   "AT_9168",
+   "AT_9201",
+   "AT_9212",
+   "AT_9236",
+   "AT_9282",
+   "AT_9292",
+   "AT_9373",
+   "AT_9450",
+   "AT_9492",
+   "AT_9519",
+   "AT_9525",
+   "AT_9537",
+   "AT_9567",
+   "AT_9578",
+   "AT_9581",
+   "AT_9587",
+   "AT_9592",
+   "AT_9594",
+   "AT_9612",
+   "AT_9666",
+   "AT_9668",
+   "AT_9670",
+   "AT_9682",
+   "AT_9740",
+   "AT_9746",
+   "AT_9751",
+   "AT_9813",
+   "AT_9822",
+   "AT_9824",
+   "AT_9825",
+   "AT_9833",
+   "AT_9834"
+  ],
+  "n": 272,
+  "sha256": "9e10b3c3e9435f593a5adf724187ef48069f53d17be0f6e778f9811be74b1a16"
+ },
+ "manifest_sha256": "d45d1f2a70a89c0cc7b6b7d6182843c7a4daf49bda3ed60e17c687aff2c30ee4",
+ "requirements_lock_sha256": "3adbef2ba2df8cc7670741e79bc5aae2a18c040ff9f5b789c25110917f1e0e88",
+ "runtime": {
+  "h5netcdf": "1.3.0",
+  "h5py": "3.9.0",
+  "imagecodecs": "2023.3.16",
+  "joblib": "1.6.0",
+  "matplotlib": "3.8.4",
+  "networkx": "3.4.2",
+  "numpy": "1.24.3",
+  "pandas": "2.2.2",
+  "python": "3.10.12",
+  "scikit-image": "0.20.0",
+  "scikit-learn": "1.3.0",
+  "scipy": "1.11.1",
+  "threadpoolctl": "3.5.0",
+  "tifffile": "2023.4.12",
+  "xarray": "2024.6.0"
+ },
+ "scored_val_chips": {
+  "ids": [
+   "AT_10032",
+   "AT_10040",
+   "AT_10045",
+   "AT_10053",
+   "AT_10111",
+   "AT_10116",
+   "AT_10117",
+   "AT_10184",
+   "AT_10191",
+   "AT_10253",
+   "AT_10326",
+   "AT_10332",
+   "AT_10400",
+   "AT_1204",
+   "AT_1275",
+   "AT_1418",
+   "AT_1429",
+   "AT_1573",
+   "AT_1581",
+   "AT_1720",
+   "AT_1796",
+   "AT_2009",
+   "AT_2168",
+   "AT_2318",
+   "AT_239",
+   "AT_2679",
+   "AT_2682",
+   "AT_2684",
+   "AT_2977",
+   "AT_2983",
+   "AT_3124",
+   "AT_313",
+   "AT_3137",
+   "AT_318",
+   "AT_3582",
+   "AT_3646",
+   "AT_3725",
+   "AT_3800",
+   "AT_3869",
+   "AT_3877",
+   "AT_3943",
+   "AT_4150",
+   "AT_4173",
+   "AT_4224",
+   "AT_4596",
+   "AT_4608",
+   "AT_4610",
+   "AT_4684",
+   "AT_4706",
+   "AT_4743",
+   "AT_4898",
+   "AT_4933",
+   "AT_4965",
+   "AT_4975",
+   "AT_4979",
+   "AT_4986",
+   "AT_4998",
+   "AT_5082",
+   "AT_5113",
+   "AT_5121",
+   "AT_5131",
+   "AT_5141",
+   "AT_5147",
+   "AT_5211",
+   "AT_5213",
+   "AT_5230",
+   "AT_5301",
+   "AT_5305",
+   "AT_531",
+   "AT_532",
+   "AT_5332",
+   "AT_540",
+   "AT_5429",
+   "AT_5438",
+   "AT_5494",
+   "AT_5523",
+   "AT_5558",
+   "AT_5580",
+   "AT_5584",
+   "AT_5607",
+   "AT_5631",
+   "AT_5638",
+   "AT_5649",
+   "AT_5659",
+   "AT_5712",
+   "AT_5714",
+   "AT_5732",
+   "AT_5789",
+   "AT_5793",
+   "AT_5808",
+   "AT_5809",
+   "AT_5849",
+   "AT_5867",
+   "AT_5882",
+   "AT_5892",
+   "AT_5894",
+   "AT_5929",
+   "AT_5946",
+   "AT_5966",
+   "AT_5972",
+   "AT_6047",
+   "AT_6079",
+   "AT_6086",
+   "AT_6099",
+   "AT_6127",
+   "AT_6149",
+   "AT_6162",
+   "AT_6180",
+   "AT_6235",
+   "AT_6242",
+   "AT_6244",
+   "AT_6253",
+   "AT_6265",
+   "AT_6310",
+   "AT_6313",
+   "AT_6323",
+   "AT_6333",
+   "AT_6344",
+   "AT_6349",
+   "AT_6377",
+   "AT_6385",
+   "AT_6394",
+   "AT_6413",
+   "AT_6444",
+   "AT_6447",
+   "AT_6464",
+   "AT_6489",
+   "AT_6559",
+   "AT_6587",
+   "AT_6618",
+   "AT_6625",
+   "AT_6642",
+   "AT_6687",
+   "AT_6697",
+   "AT_6735",
+   "AT_6823",
+   "AT_6859",
+   "AT_6884",
+   "AT_6885",
+   "AT_6889",
+   "AT_6920",
+   "AT_6931",
+   "AT_6970",
+   "AT_6971",
+   "AT_6979",
+   "AT_6995",
+   "AT_6996",
+   "AT_6999",
+   "AT_7031",
+   "AT_7055",
+   "AT_7078",
+   "AT_7107",
+   "AT_7189",
+   "AT_7201",
+   "AT_7205",
+   "AT_7234",
+   "AT_7241",
+   "AT_7267",
+   "AT_7269",
+   "AT_7273",
+   "AT_7290",
+   "AT_7292",
+   "AT_7329",
+   "AT_7345",
+   "AT_7350",
+   "AT_7353",
+   "AT_7362",
+   "AT_7366",
+   "AT_7387",
+   "AT_7416",
+   "AT_7440",
+   "AT_7443",
+   "AT_7446",
+   "AT_7481",
+   "AT_7509",
+   "AT_7510",
+   "AT_7584",
+   "AT_7710",
+   "AT_7712",
+   "AT_7723",
+   "AT_7750",
+   "AT_7763",
+   "AT_7783",
+   "AT_7792",
+   "AT_7809",
+   "AT_7812",
+   "AT_7822",
+   "AT_7852",
+   "AT_7856",
+   "AT_7875",
+   "AT_7956",
+   "AT_7957",
+   "AT_7958",
+   "AT_7966",
+   "AT_7970",
+   "AT_8032",
+   "AT_8121",
+   "AT_8149",
+   "AT_8302",
+   "AT_8315",
+   "AT_8325",
+   "AT_8339",
+   "AT_8391",
+   "AT_8468",
+   "AT_8490",
+   "AT_8543",
+   "AT_8551",
+   "AT_8615",
+   "AT_8641",
+   "AT_8678",
+   "AT_8688",
+   "AT_8691",
+   "AT_8698",
+   "AT_8701",
+   "AT_8792",
+   "AT_8794",
+   "AT_8796",
+   "AT_8822",
+   "AT_8827",
+   "AT_8839",
+   "AT_8871",
+   "AT_8901",
+   "AT_8912",
+   "AT_8913",
+   "AT_8922",
+   "AT_8943",
+   "AT_8945",
+   "AT_8982",
+   "AT_8993",
+   "AT_9004",
+   "AT_9063",
+   "AT_9091",
+   "AT_9142",
+   "AT_9161",
+   "AT_9168",
+   "AT_9201",
+   "AT_9212",
+   "AT_9236",
+   "AT_9282",
+   "AT_9292",
+   "AT_9373",
+   "AT_9492",
+   "AT_9519",
+   "AT_9525",
+   "AT_9537",
+   "AT_9567",
+   "AT_9581",
+   "AT_9587",
+   "AT_9592",
+   "AT_9594",
+   "AT_9612",
+   "AT_9666",
+   "AT_9668",
+   "AT_9670",
+   "AT_9682",
+   "AT_9740",
+   "AT_9746",
+   "AT_9751",
+   "AT_9813",
+   "AT_9822",
+   "AT_9824",
+   "AT_9825",
+   "AT_9833",
+   "AT_9834"
+  ],
+  "n": 264,
+  "sha256": "0e3c4ac1445554d958b87c79b094b5b1fc8c72a46d6983dbfd6cb84aaa79eb47"
+ },
+ "seeds": {
+  "B": 10000,
+  "block": 20261202,
+  "bootstrap": 20261201,
+  "examples": 20261201,
+  "pca": 20261201,
+  "silhouette": 20261201
+ },
+ "spec_sha256": "fcf2f6e7fef45b14c306eb94ee19869374f1cf316f578c0a450895a0d874b552",
+ "stress_chips": null
+}

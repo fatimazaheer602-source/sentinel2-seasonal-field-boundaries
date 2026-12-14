@@ -1,0 +1,60 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local settings, databases and secrets
+.env
+local_settings.py
+db.sqlite3
+*.sqlite3
+
+# Large or downloaded data: not tracked. The small files already in data/ are kept below.
+data/raw/**
+data/interim/**
+data/processed/**
+# Directories must be re-included so that the files below can be re-included
+!data/raw/**/
+!data/interim/**/
+!data/processed/**/
+# Kept: the README in every data folder
+!data/**/README.md
+# Kept: the small reference files already in data/
+!data/raw/ai4boundaries/ai4boundaries_ftp_urls_sentinel2_split.csv
+!data/raw/geoboundaries/PAK_ADM2/api_metadata.json
+!data/raw/geoboundaries/PAK_ADM2/geoBoundaries-PAK-ADM2.geojson
+!data/raw/naturalearth/ne_50m_admin_0_countries.geojson
+!data/interim/mosaic/_test_extents_AT.json
+!data/interim/mosaic/_test_extents_FR.json
+
+# Node and the poster build
+node_modules/
+
+# Generated results that are not tracked (rebuilt by the pipeline) and sealed or scratch folders
+results/val/
+results/val-full/
+results/dryrun/
+results/review-*/
+ref_rasters/
+object_tables/
+tuples/
+sealed/
+
+# Raster data
+*.nc
+*.tif
+
+# Archives
+*.zip
+
+# Operating system, editor and tool folders
+.DS_Store
+.idea/
+.vscode/
+
+# never commit validation/test working outputs
+results/at/val/
+results/at/rehearsal/
+results/test/read_1/figures/

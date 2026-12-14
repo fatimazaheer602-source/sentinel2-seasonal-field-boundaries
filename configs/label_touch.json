@@ -1,0 +1,472 @@
+[
+  {
+    "id": "R01",
+    "date": "2026-12-01",
+    "what": "FR_52612 test mask parsed (63 fields, extent 0.296)",
+    "labels_read": "test",
+    "split": "test",
+    "used_for": "nothing; chip excluded (Fatimah 2026-12-01)",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: research sweep finished"
+  },
+  {
+    "id": "R02",
+    "date": "2026-12-01",
+    "what": "FR_10130 test mask bytes pulled, not parsed",
+    "labels_read": "test",
+    "split": "test",
+    "used_for": "nothing; excluded",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: research sweep finished"
+  },
+  {
+    "id": "R03",
+    "date": "2026-12-01",
+    "what": "FR_39382 test imagery opened",
+    "labels_read": "test (image)",
+    "split": "test",
+    "used_for": "nothing; excluded",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: research sweep finished"
+  },
+  {
+    "id": "R04",
+    "date": "2026-12-01",
+    "what": "every test mask classified empty or non-empty by file size (44 empty)",
+    "labels_read": "test",
+    "split": "test",
+    "used_for": "nothing chosen; known when the empty-chip rule was fixed; disclosed",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: research sweep finished"
+  },
+  {
+    "id": "R05",
+    "date": "2026-12-01",
+    "what": "test.csv read in full, including the label-derived pixel counts",
+    "labels_read": "test",
+    "split": "test",
+    "used_for": "nothing chosen; known to the authors of the LD Appendix B constants; disclosed",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: research sweep finished"
+  },
+  {
+    "id": "R06",
+    "date": "2026-12-01",
+    "what": "SI_1696 test mask parsed (research sweep)",
+    "labels_read": "test",
+    "split": "test",
+    "used_for": "nothing; SI_1696 excluded",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: Phase 0 built"
+  },
+  {
+    "id": "R07",
+    "date": "2026-12-01",
+    "what": "size-only reads of the FR_30411, SE_18562 and ES_2180 test images",
+    "labels_read": "test (file size)",
+    "split": "test",
+    "used_for": "nothing; disclosed",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: Phase 0 built"
+  },
+  {
+    "id": "R08",
+    "date": "2026-12-01",
+    "what": "Phase 0 review: one ls -la of /tmp/ai4b_verify/data2, its output cut before SI_1696; one find -name printed the name; nothing opened",
+    "labels_read": "test (file name)",
+    "split": "test",
+    "used_for": "nothing",
+    "revisited_after_score": "n/a",
+    "evidence": "worklog: Phase 0 built"
+  },
+  {
+    "id": "R09",
+    "date": "2026-12-01",
+    "what": "grid, bin and span constants (LD Appendix B; WS 6.3)",
+    "labels_read": "train, val and test size statistics known to the authors",
+    "split": "train+val+test",
+    "used_for": "N grid, size bins, span bounds, empty rule",
+    "revisited_after_score": "no",
+    "evidence": "design docs"
+  },
+  {
+    "id": "R10",
+    "date": "2026-12-01",
+    "what": "pilot segment counts and NDVI s.d. on FR_11390 and FR_12063",
+    "labels_read": "none (imagery only)",
+    "split": "none",
+    "used_for": "τ, m0 and k ranges",
+    "revisited_after_score": "no",
+    "evidence": "WS 6.3"
+  },
+  {
+    "id": "R11",
+    "date": "2026-12-01",
+    "what": "Phase 0 mask preflight: guards M1–M7, 15 empty, FR_16124 waiver",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "scored set; halt or continue",
+    "revisited_after_score": "no",
+    "evidence": "results/phase0/mask_preflight_v2.json"
+  },
+  {
+    "id": "R12",
+    "date": "2026-12-01",
+    "what": "Phase 0 separability gate, NDVI (v1 and v2 runs)",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "building Track A; choosing NDVI over 24 bands (ADR 0009); the gate caveat C1 wording; cutting (week) and restoring (full) the Amean row, and with it the Holm contrasts A6 − Amean and Amean − A1",
+    "revisited_after_score": "no",
+    "evidence": "results/phase0/separability_v2.json"
+  },
+  {
+    "id": "R13",
+    "date": "2026-12-01",
+    "what": "week build: the driver probe of the FR_11390 mask; two 9-chip dry runs (/tmp/drv_dry, /tmp/drv_dry2)",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "nothing; quarantined",
+    "revisited_after_score": "no",
+    "evidence": "worklog: week-scale build"
+  },
+  {
+    "id": "R14",
+    "date": "2026-12-01",
+    "what": "week sweep runs 1–3: counts on 255 scored chips (pre-fix code)",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "nothing; superseded and never read",
+    "revisited_after_score": "no",
+    "evidence": "worklog: week-scale build"
+  },
+  {
+    "id": "R15",
+    "date": "2026-12-01",
+    "what": "255-chip rehearsal in /tmp/drv_full (selection, freeze, tables, figures); the reviewer's read of its parameters and flags; the 43- and 255-chip floors checks; the agreement numbers on 43 chips, which the project lead read and reported to Fatimah",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "no parameter chosen; quarantined",
+    "revisited_after_score": "yes: the chip rule (R18) and the decision to allow one grid extension (R23) were made after a reviewer had read the rehearsal's selected parameters and edge flags; the extension values are LD 5.3.c's, fixed before any score. Authorship disclosure: Section 0",
+    "evidence": "worklog: Fatimah's rulings on the halted sweep"
+  },
+  {
+    "id": "R16",
+    "date": "2026-12-01",
+    "what": "fix engineer: a three-mask smoke run (FR_11390, FR_12063, FR_12606) with placeholder parameters, output deleted",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "nothing",
+    "revisited_after_score": "no",
+    "evidence": "worklog: week-scale build"
+  },
+  {
+    "id": "R17",
+    "date": "2026-12-01",
+    "what": "integrity review: an audit-hook trace confirming the LF selection opened no mask",
+    "labels_read": "none",
+    "split": "none",
+    "used_for": "confirmation only",
+    "revisited_after_score": "no",
+    "evidence": "worklog: week-scale build"
+  },
+  {
+    "id": "R18",
+    "date": "2026-12-01",
+    "what": "chip rule: the 12 chips excluded (Section 3.2)",
+    "labels_read": "none (image only)",
+    "split": "none",
+    "used_for": "every chip set, every split",
+    "revisited_after_score": "decided after R15's scores existed; its stated reasons do not depend on them",
+    "evidence": "worklog: Fatimah's rulings on the halted sweep"
+  },
+  {
+    "id": "R19",
+    "date": "2026-12-01",
+    "what": "week French stress-chip rule (kept as val-stress.png)",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "figure only",
+    "revisited_after_score": "no",
+    "evidence": "WS 8.2"
+  },
+  {
+    "id": "R20",
+    "date": "2026-12-01",
+    "what": "env_check.py, the real-file check in the venv",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "environment gate only (must equal R11)",
+    "revisited_after_score": "no",
+    "evidence": "results/val-full/env_check.json"
+  },
+  {
+    "id": "R21",
+    "date": "2026-12-01",
+    "what": "full sweep: the validation objective's counts on the 255 scored chips",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "every val-tuned parameter (A6, A1, Amean, C6, E1, B, KM, GMM)",
+    "revisited_after_score": "no",
+    "evidence": "results/val-full/sweep/"
+  },
+  {
+    "id": "R22",
+    "date": "2026-12-01",
+    "what": "label-free selections A6-LF, C6-LF-Esp, KM-LF, GMM-LF, from sweep/LF/ only; C6-LF fixed",
+    "labels_read": "none",
+    "split": "none",
+    "used_for": "those rows' parameters",
+    "revisited_after_score": "no",
+    "evidence": "results/val-full/lf_selection.json"
+  },
+  {
+    "id": "R23",
+    "date": "2026-12-01",
+    "what": "the one logged grid extension (the edge trigger reads val F1; the span trigger reads counts over the label-derived scored set)",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "which axes extend, once",
+    "revisited_after_score": "once, by rule; the decision to allow it came after R15 (see R15)",
+    "evidence": "results/val-full/extension.json"
+  },
+  {
+    "id": "R24",
+    "date": "2026-12-01",
+    "what": "SI stress-set screening (≥ 20 non-frame parcels; figure chip)",
+    "labels_read": "SI train masks",
+    "split": "train",
+    "used_for": "which chips form the OOD set",
+    "revisited_after_score": "no",
+    "evidence": "results/stress/stress_set.json"
+  },
+  {
+    "id": "R25",
+    "date": "2026-12-01",
+    "what": "validation evaluation after the freeze: tables, Holm, stratified analysis, sensitivity rows, block bootstrap, figures including the hero pair from the R12 pair table and the F10 crops",
+    "labels_read": "FR val masks; gate pair table",
+    "split": "val",
+    "used_for": "reporting only",
+    "revisited_after_score": "never",
+    "evidence": "results/val-full/tables.json"
+  },
+  {
+    "id": "R26",
+    "date": "2026-12-01",
+    "what": "rehearsal of the test scripts on validation",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "reproducing the tables exactly; nothing chosen",
+    "revisited_after_score": "never",
+    "evidence": "results/rehearsal/check.json"
+  },
+  {
+    "id": "R27",
+    "date": "2026-12-01",
+    "what": "SI stress-row scoring",
+    "labels_read": "SI train masks",
+    "split": "train",
+    "used_for": "reporting only (OOD row)",
+    "revisited_after_score": "never",
+    "evidence": "results/stress/tables.json"
+  },
+  {
+    "id": "R28",
+    "date": "2026-12-01",
+    "what": "demo export: reference layers, per-object statuses, chip numbers",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "display only",
+    "revisited_after_score": "never",
+    "evidence": "data/processed/demo/val/demo_manifest.json"
+  },
+  {
+    "id": "R29",
+    "date": "2026-12-01",
+    "what": "test read 1 (after the GO)",
+    "labels_read": "FR test masks",
+    "split": "test",
+    "used_for": "reporting only",
+    "revisited_after_score": "never",
+    "evidence": "results/test/test_reads.jsonl"
+  },
+  {
+    "id": "R30",
+    "date": "2026-12-01",
+    "what": "demo export of test chips from read-1 artefacts (read_1/tuples, object_tables, ref_rasters); no mask opened",
+    "labels_read": "FR test reference data, as already read by R29",
+    "split": "test",
+    "used_for": "display only",
+    "revisited_after_score": "never",
+    "evidence": "data/processed/demo/test/demo_manifest.json"
+  },
+  {
+    "id": "R31",
+    "date": "2026-12-01",
+    "what": "DRIVER dry run: 10 France validation chips (FR_16124, the lowest-id empty-mask LF chip, and the first 8 other LF chips by sorted id) end to end into the scratch root results/dryrun/: sweep on the original grids, selection, extension step, freeze, validation tables, figures, then predict and score through the test-read scripts in rehearsal mode (never configs/frozen.json)",
+    "labels_read": "FR val masks (the 8 scored dry-run chips; the empty chip and FR_16124 are opened by the rehearsal's guards)",
+    "split": "val",
+    "used_for": "nothing chosen: wiring, timing and the cost projection only; scratch outputs, quarantined from every real root",
+    "revisited_after_score": "no",
+    "evidence": "results/dryrun/val-full/tables.json"
+  },
+  {
+    "id": "R32",
+    "date": "2026-12-01",
+    "what": "full-build correctness review: 30 France validation masks (scored[::8][:30]) opened to check the agreement of metrics.py with an independent scorer at index-rule mid-grid configurations; a first run crashed in segment_track_a before any io.load_mask call and opened no mask, the rerun opened the 30 masks",
+    "labels_read": "FR val masks (30 scored chips)",
+    "split": "val",
+    "used_for": "nothing chosen: agreement of two scorers only; no score read or reported",
+    "revisited_after_score": "no",
+    "evidence": "results/review-full/correctness/label_reads.log"
+  },
+  {
+    "id": "R33",
+    "date": "2026-12-01",
+    "what": "exposure of the R31 dry run's outcomes: the dry-run selected parameters, masked F1 and edge flags (8 scored France validation chips) were relayed by DRIVER to the project lead and read by the full-build integrity review (tables.md T1, T6, Holm rows; selection re-run). They were also read by the engineer run that applied the review findings (dry-run frozen.json parameters, chosen masked F1 and flags; tables.json T8 macro F1, unweighted OS/US, unmasked-objective, Spearman and k-curve values; one tables.md render, since deleted), used for nothing. This row does not edit R31. The G2 tier decision, the lead fixture review and ADR 0013 come after this exposure",
+    "labels_read": "outcomes computed from FR val masks (8 scored dry-run chips); no further mask opened",
+    "split": "val",
+    "used_for": "nothing chosen: disclosure of exposure only; scratch outputs, quarantined from every real root",
+    "revisited_after_score": "yes: read after the dry-run scores existed; no choice depends on it",
+    "evidence": "results/dryrun/val-full/selection.json"
+  },
+  {
+    "id": "R34",
+    "date": "2026-12-01",
+    "what": "engineer re-run of the R31 10-chip dry run after the review fixes (same 10 France validation chips) into the fresh scratch root results/dryrun/rerun-fixes/: sweep, selection, extension step, freeze, validation tables, figures, then predict and score through the test-read scripts in rehearsal mode (never configs/frozen.json), to confirm the rehearsal still reproduces its tables exactly",
+    "labels_read": "FR val masks (the 8 scored dry-run chips; the empty chip and FR_16124 are opened by the rehearsal's guards)",
+    "split": "val",
+    "used_for": "nothing chosen: wiring and exact-reproduction check only; scratch outputs quarantined from every real root; no output read for any choice",
+    "revisited_after_score": "no",
+    "evidence": "results/dryrun/rerun-fixes/val-full/tables.json"
+  },
+  {
+    "id": "R35",
+    "date": "2026-12-02",
+    "what": "sweep audit (lead review): 3 FR validation masks re-scored for a determinism check of the sweep, ids by fixed rule (sorted scored ids at positions len//4, len//2, 3*len//4: FR_26564, FR_40956, FR_51956); the sweep's own per-chip worker re-run into a scratch directory under results/review-full/sweep-audit/ and its npz compared bitwise with the sweep's",
+    "labels_read": "FR val masks (3 scored chips)",
+    "split": "val",
+    "used_for": "nothing chosen",
+    "revisited_after_score": "no",
+    "evidence": "results/review-full/sweep-audit/determinism.log"
+  },
+  {
+    "id": "R36",
+    "date": "2026-12-04",
+    "what": "F6 test panels drawn after French test read 1 by post_read/make_f6_panels.py from read-1 ref_rasters (4 chips), before those rasters were sealed outside the project on 2026-12-03; no mask file opened",
+    "labels_read": "FR test reference rasters (read-1 artefacts)",
+    "split": "test",
+    "used_for": "figure only",
+    "revisited_after_score": "drawn after read 1; display only",
+    "evidence": "results/test/read_1/figures/f6-test-panels.png"
+  },
+  {
+    "id": "R37",
+    "date": "2026-12-04",
+    "what": "decision to add Austria and to propose one A6 variant (A6-px with matched C6x), taken after reading the full French read-1 READINGS, including A6 - C6 (masked -0.0210, unmasked +0.0186), A6's under-segmentation (US 0.805, count ratio 0.587) and its XS recall (0.0197)",
+    "labels_read": "FR test results (read-1 tables and READINGS)",
+    "split": "test",
+    "used_for": "scope of the extension; the A6-px proposal and its direction",
+    "revisited_after_score": "yes: decided after FR test read 1",
+    "evidence": "docs/design/extension-AT-PK-design.md"
+  },
+  {
+    "id": "R38",
+    "date": "2026-12-04",
+    "what": "AT validation mask preflight: guards M1-M6, alignment, empty detection",
+    "labels_read": "AT val masks",
+    "split": "val",
+    "used_for": "AT scored set",
+    "revisited_after_score": "no",
+    "evidence": "results/at/val/mask_preflight_at.json"
+  },
+  {
+    "id": "R39",
+    "date": "2026-12-04",
+    "what": "AT local sweep: the validation objective's counts on the AT scored validation chips (scripts/sweep_val.py with --cfg-root configs/at; its built-in check names R21)",
+    "labels_read": "AT val masks",
+    "split": "val",
+    "used_for": "every AT-local val-tuned parameter",
+    "revisited_after_score": "no",
+    "evidence": "results/at/val/sweep/"
+  },
+  {
+    "id": "R40",
+    "date": "2026-12-04",
+    "what": "AT label-free selections (A6-LF, C6-LF-Esp, KM-LF, GMM-LF) from results/at/val/sweep/LF only",
+    "labels_read": "none",
+    "split": "val",
+    "used_for": "those rows' AT-local parameters",
+    "revisited_after_score": "no",
+    "evidence": "results/at/val/lf_selection.json"
+  },
+  {
+    "id": "R41",
+    "date": "2026-12-04",
+    "what": "AT single logged grid extension (edge trigger reads AT val F1; span trigger reads counts over the AT scored set)",
+    "labels_read": "AT val masks",
+    "split": "val",
+    "used_for": "which axes extend, once, for AT",
+    "revisited_after_score": "once, by rule",
+    "evidence": "results/at/val/extension.json"
+  },
+  {
+    "id": "R44",
+    "date": "2026-12-04",
+    "what": "AT validation evaluation after the AT freeze (scripts/evaluate_val.py with --cfg-root configs/at; its built-in check names R25) and the rehearsal of the AT read code: local path on AT val, transfer path on FR val (reproduces results/rehearsal/tables.json)",
+    "labels_read": "AT val masks; FR val masks",
+    "split": "val",
+    "used_for": "reproducing tables exactly; val-test drop row; nothing chosen",
+    "revisited_after_score": "never",
+    "evidence": "results/at/rehearsal/check.json"
+  },
+  {
+    "id": "R45",
+    "date": "2026-12-04",
+    "what": "Austrian test read 1 (after GO AT-test-read): transfer and local freezes scored on the same chips",
+    "labels_read": "AT test masks",
+    "split": "test",
+    "used_for": "reporting only",
+    "revisited_after_score": "never",
+    "evidence": "results/at/test/test_reads.jsonl"
+  },
+  {
+    "id": "R46",
+    "date": "2026-12-04",
+    "what": "demo export of AT test chips from AT read-1 artefacts (tuples, object tables, ref rasters); no mask opened",
+    "labels_read": "AT test reference data, as already read by R45",
+    "split": "test",
+    "used_for": "display only",
+    "revisited_after_score": "never",
+    "evidence": "data/processed/demo/at-test/demo_manifest.json"
+  },
+  {
+    "id": "R48",
+    "date": "2026-12-05",
+    "what": "AT sweep audit: 3 AT val masks re-scored for a determinism check of the AT sweep, ids by fixed rule (sorted scored ids at positions len//4, len//2, 3*len//4: AT_5301, AT_6687, AT_8302); the sweep's own per-chip worker re-run into a scratch directory under results/review-full/at-sweep-audit/ and its npz compared bitwise with the sweep's",
+    "labels_read": "AT val masks (3 scored chips)",
+    "split": "val",
+    "used_for": "nothing chosen",
+    "revisited_after_score": "no",
+    "evidence": "results/review-full/at-sweep-audit/determinism.log"
+  },
+  {
+    "id": "R42",
+    "date": "2026-12-06",
+    "what": "A6-px tau selection only (single extension) on the 255 scored French validation chips; transfer freeze of A6-px; the algorithm was fixed before any A6-px score",
+    "labels_read": "FR val masks",
+    "split": "val",
+    "used_for": "A6-px French-selected tau",
+    "revisited_after_score": "yes: the variant was proposed after FR test read 1 (R37)",
+    "evidence": "results/fr-a6px/selection.json"
+  },
+  {
+    "id": "R43",
+    "date": "2026-12-06",
+    "what": "A6-px and C6x selection on the AT scored validation chips",
+    "labels_read": "AT val masks",
+    "split": "val",
+    "used_for": "A6-px and C6x AT-local parameters",
+    "revisited_after_score": "yes: the variant was proposed after FR test read 1 (R37)",
+    "evidence": "results/at/a6px/selection.json"
+  }
+]

@@ -1,0 +1,56 @@
+@page { size: 841mm 1189mm; margin: 0; }
+:root { --navy:#1B2A4A; --teal:#1F7A7A; --purple:#5B3F8C; --grey:#F2F4F7; --body:15pt; --k:1; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:#fff; }
+body { font-family: "Liberation Sans", Arial, "DejaVu Sans", sans-serif; color:#111; font-size:var(--body); line-height:1.18; }
+.page { width:841mm; height:1189mm; padding:15mm; display:flex; flex-direction:column; gap:6mm; overflow:hidden; position:relative; }
+.ph { background:#ffe45c; color:#000; font-weight:700; padding:0 1mm; border-radius:1mm; }
+/* header */
+.header { background:var(--navy); color:#fff; display:flex; align-items:center; gap:10mm; padding:8mm 12mm; }
+.logo { width:70mm; flex:none; font-size:14pt; text-align:center; }
+.htext { flex:1; text-align:center; }
+.title { font-size:calc(72pt*var(--k)); font-weight:700; text-transform:uppercase; line-height:1.08; margin:0 0 4mm; }
+.subtitle { font-size:calc(30pt*var(--k)); margin:0 0 4mm; }
+.names { font-size:calc(30pt*var(--k)); font-weight:700; color:#f2c14e; margin:0 0 2mm; }
+.hline { font-size:calc(24pt*var(--k)); margin:0 0 1.5mm; }
+.hline.b { font-weight:700; }
+/* abstract */
+.abstract { background:var(--grey); border:0.6mm solid var(--navy); padding:6mm 9mm; font-size:calc(17pt*var(--k)); line-height:1.3; }
+.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:6mm; }
+.tile { background:var(--grey); border:0.6mm solid var(--navy); padding:4mm 6mm; text-align:center; }
+.tile .big { font-size:calc(54pt*var(--k)); font-weight:700; color:var(--navy); line-height:1.05; }
+.tile .l1 { font-size:calc(13pt*var(--k)); font-weight:700; margin:1mm 0; }
+.tile .l2 { font-size:calc(13pt*var(--k)); text-align:left; line-height:1.18; }
+.tilenote { text-align:right; font-size:calc(11pt*var(--k)); margin-top:-3mm; }
+/* main */
+.main { flex:1; min-height:0; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:auto 1fr; column-gap:12mm; }
+.col { min-height:0; overflow:hidden; }
+.c1 { grid-column:1; grid-row:1 / 3; } .c2 { grid-column:2; grid-row:1 / 3; }
+.span { grid-column:3 / 5; grid-row:1; display:flex; flex-direction:column; align-items:center; margin-bottom:4mm; }
+.span .bar { width:100%; }
+.c3 { grid-column:3; grid-row:2; } .c4 { grid-column:4; grid-row:2; }
+.bar { color:#fff; font-size:calc(26pt*var(--k)); font-weight:700; padding:2mm 4mm; margin:3.5mm 0 2mm; line-height:1.15; }
+.col > .bar:first-child, .span .bar { margin-top:0; }
+.bar.t { background:var(--teal); } .bar.p { background:var(--purple); }
+p { margin:0 0 1.6mm; } ul { margin:0 0 1.6mm; padding-left:6mm; } li { margin-bottom:0.8mm; }
+.notice { font-size:calc(11pt*var(--k)); font-style:italic; margin-bottom:2mm; }
+.box { background:var(--grey); border:0.4mm solid #9aa3b5; padding:2mm 3.5mm; font-size:calc(11pt*var(--k)); margin:1.5mm 0 2mm; }
+.small { font-size:calc(11pt*var(--k)); }
+.cap { font-size:calc(12.5pt*var(--k)); margin:1.5mm 0 3mm; }
+.capv { font-size:calc(11pt*var(--k)); margin:1.5mm 0 3mm; }
+.fig { display:block; margin:2mm auto 0; max-width:100%; }
+table { border-collapse:collapse; width:100%; font-size:calc(12pt*var(--k)); margin:1mm 0 1.5mm; line-height:1.15; }
+th { background:var(--navy); color:#fff; padding:1mm 1.2mm; text-align:left; font-weight:700; vertical-align:bottom; }
+td { border-bottom:0.25mm solid #b8bfcc; padding:0.8mm 1.2mm; vertical-align:top; }
+td small { font-size:calc(10.5pt*var(--k)); display:block; color:#333; }
+td.n, th.n { text-align:right; }
+.katex { font-size:1.02em; }
+.katex-display { margin:1.5mm 0 !important; }
+.eqn { margin:0; }
+.footer { background:var(--navy); color:#fff; height:20mm; flex:none; display:flex; align-items:center; justify-content:center; font-size:20pt; text-align:center; }
+.refs { font-size:calc(11pt*var(--k)); }
+.refs ol { margin:0; padding-left:7mm; } .refs li { margin-bottom:0.8mm; }
+.refs h3 { font-size:calc(15pt*var(--k)); margin:3mm 0 1.5mm; }
+.crop4 { width:var(--w4,300mm); height:calc(var(--w4,300mm)*0.675); overflow:hidden; position:relative; margin:0 auto; }
+.crop4 img { position:absolute; width:calc(var(--w4,300mm)*1.2793); left:calc(var(--w4,300mm)*-0.1513); top:calc(var(--w4,300mm)*-0.0913); max-width:none; }
+.punjab { border:0.4mm dashed #888; padding:3mm; font-size:11pt; color:#555; text-align:center; margin:2mm 0; }

@@ -1,0 +1,1425 @@
+{
+ "arms": {
+  "A1": {
+   "configs_searched_base": 1998,
+   "configs_searched_effective": 1998,
+   "extension": [],
+   "flags": [],
+   "free_axes": [
+    "month",
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "N": 3000,
+    "m0": 0.16,
+    "month": 4,
+    "tau": 0.46415888336127775
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.13871040328024603
+  },
+  "A6": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 444,
+   "extension": [
+    {
+     "axis": "N",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      12000
+     ]
+    }
+   ],
+   "flags": [
+    "edge-limited (N)"
+   ],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "N": 12000,
+    "m0": 0.16,
+    "tau": 0.6812920690579608
+   },
+   "params_base": {
+    "N": 6000,
+    "m0": 0.16,
+    "tau": 0.6812920690579608
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.2722403003754693
+  },
+  "A6-LF": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 333,
+   "flags": [],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "espindola",
+   "params": {
+    "N": 3000,
+    "m0": 0.16,
+    "tau": 1.0
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.2588307623518891
+  },
+  "A6@base": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 333,
+   "flags": [],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "N": 6000,
+    "m0": 0.16,
+    "tau": 0.6812920690579608
+   },
+   "tier": 1
+  },
+  "Amean": {
+   "configs_searched_base": 333,
+   "configs_searched_effective": 333,
+   "extension": [],
+   "flags": [],
+   "free_axes": [
+    "N",
+    "m0",
+    "tau"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "N": 3000,
+    "m0": 0.16,
+    "tau": 0.21544346900318823
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.13266114131869292
+  },
+  "B": {
+   "configs_searched_base": 63,
+   "configs_searched_effective": 84,
+   "extension": [
+    {
+     "axis": "sigma_g",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    }
+   ],
+   "flags": [],
+   "free_axes": [
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "k": 0.7071067811865476,
+    "sigma_g": 1.0
+   },
+   "tier": 3,
+   "val_F1_masked_chosen": 0.26638374673788445
+  },
+  "C6": {
+   "configs_searched_base": 378,
+   "configs_searched_effective": 1008,
+   "extension": [
+    {
+     "axis": "sigma_c",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    },
+    {
+     "axis": "q_hi",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.8
+     ]
+    },
+    {
+     "axis": "sigma_g",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    }
+   ],
+   "flags": [
+    "edge-limited (sigma_c)",
+    "edge-limited (q_hi)",
+    "baseline under-searched"
+   ],
+   "free_axes": [
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "k": 0.7071067811865476,
+    "q_hi": 0.8,
+    "sigma_c": 0.5,
+    "sigma_g": 1.0
+   },
+   "params_base": {
+    "k": 0.5,
+    "q_hi": 0.85,
+    "sigma_c": 1.0,
+    "sigma_g": 1.0
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.28700906344410876
+  },
+  "C6-LF": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "fixed",
+   "params": {
+    "k": 1.0,
+    "q_hi": 0.9,
+    "sigma_c": 1.0,
+    "sigma_g": 2.0
+   },
+   "tier": 1
+  },
+  "C6-LF-Esp": {
+   "configs_searched_base": 378,
+   "configs_searched_effective": 378,
+   "flags": [],
+   "free_axes": [
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "espindola",
+   "params": {
+    "k": 0.7071067811865476,
+    "q_hi": 0.85,
+    "sigma_c": 2.0,
+    "sigma_g": 1.0
+   },
+   "tier": 1,
+   "val_F1_masked_chosen": 0.2126129094253631
+  },
+  "C6@base": {
+   "configs_searched_base": 378,
+   "configs_searched_effective": 378,
+   "flags": [],
+   "free_axes": [
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "k": 0.5,
+    "q_hi": 0.85,
+    "sigma_c": 1.0,
+    "sigma_g": 1.0
+   },
+   "tier": 1
+  },
+  "E1": {
+   "configs_searched_base": 2268,
+   "configs_searched_effective": 2268,
+   "extension": [
+    {
+     "axis": "sigma_c",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.5
+     ]
+    },
+    {
+     "axis": "q_hi",
+     "bounded": false,
+     "reason": "edge",
+     "side": "low",
+     "values": [
+      0.8
+     ]
+    },
+    {
+     "axis": "k",
+     "bounded": false,
+     "reason": "span",
+     "side": "low",
+     "values": [
+      0.00390625,
+      0.005524271728019903
+     ]
+    }
+   ],
+   "flags": [
+    "extension cut by cost rule (E1 extension)",
+    "edge-limited (sigma_c)",
+    "edge-limited (q_hi)",
+    "span-limited",
+    "control under-searched"
+   ],
+   "free_axes": [
+    "month",
+    "sigma_c",
+    "q_hi",
+    "sigma_g",
+    "k"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "k": 0.1767766952966369,
+    "month": 4,
+    "q_hi": 0.85,
+    "sigma_c": 1.0,
+    "sigma_g": 2.0
+   },
+   "tier": 3,
+   "val_F1_masked_chosen": 0.13565912700586014
+  },
+  "FG": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "derived",
+   "params": {
+    "rule": "square blocks, side from frozen A6's per-chip segment count"
+   },
+   "tier": 1
+  },
+  "FS": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "derived",
+   "params": {
+    "N": 12000,
+    "m0": 0.16
+   },
+   "tier": 1
+  },
+  "GMM": {
+   "configs_searched_base": 66,
+   "configs_searched_effective": 91,
+   "extension": [
+    {
+     "axis": "k",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      13,
+      14
+     ]
+    },
+    {
+     "axis": "a",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      100
+     ]
+    }
+   ],
+   "flags": [
+    "span-limited (no k reaches <= 10 segments)"
+   ],
+   "free_axes": [
+    "k",
+    "a"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "a": 49,
+    "k": 12
+   },
+   "params_base": {
+    "a": 1,
+    "k": 4
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.24476186378694662
+  },
+  "GMM-LF": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [
+    "edge-limited (k)"
+   ],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "bic",
+   "params": {
+    "a": 1,
+    "k": 12
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.016725590875240073
+  },
+  "GMM@base": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "a": 1,
+    "k": 4
+   },
+   "tier": 2
+  },
+  "KM": {
+   "configs_searched_base": 66,
+   "configs_searched_effective": 91,
+   "extension": [
+    {
+     "axis": "k",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      13,
+      14
+     ]
+    },
+    {
+     "axis": "a",
+     "bounded": false,
+     "reason": "edge",
+     "side": "high",
+     "values": [
+      100
+     ]
+    }
+   ],
+   "flags": [
+    "span-limited (no k reaches <= 10 segments)"
+   ],
+   "free_axes": [
+    "k",
+    "a"
+   ],
+   "mechanism": "val-F1",
+   "params": {
+    "a": 49,
+    "k": 12
+   },
+   "params_base": {
+    "a": 1,
+    "k": 3
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.22168854291747753
+  },
+  "KM-LF": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [
+    "edge-limited (k)"
+   ],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "silhouette",
+   "params": {
+    "a": 1,
+    "k": 2
+   },
+   "tier": 2,
+   "val_F1_masked_chosen": 0.02811436463180047
+  },
+  "KM@base": {
+   "configs_searched_base": 11,
+   "configs_searched_effective": 11,
+   "flags": [],
+   "free_axes": [
+    "k"
+   ],
+   "mechanism": "derived",
+   "params": {
+    "a": 1,
+    "k": 3
+   },
+   "tier": 2
+  },
+  "SKW": {
+   "configs_searched_base": 0,
+   "configs_searched_effective": 0,
+   "flags": [],
+   "free_axes": [],
+   "mechanism": "derived",
+   "params": {
+    "N": 12000,
+    "m0": 0.16,
+    "n_clusters": "frozen A6's per-chip segment count"
+   },
+   "tier": 2
+  }
+ },
+ "arms_in_build": {
+  "1": [
+   "A1",
+   "A6",
+   "A6-LF",
+   "A6@base",
+   "Amean",
+   "C6",
+   "C6-LF",
+   "C6-LF-Esp",
+   "C6@base",
+   "FG",
+   "FS"
+  ],
+  "2": [
+   "GMM",
+   "GMM-LF",
+   "GMM@base",
+   "KM",
+   "KM-LF",
+   "KM@base",
+   "SKW"
+  ],
+  "3": [
+   "B",
+   "E1"
+  ]
+ },
+ "arms_not_built": {},
+ "chipsets_sha256": "fcda3478ccc47c60f44aed3ddfd63b3bd204a664c722dd5558b990285433bc9c",
+ "code_files": {
+  "configs/chipsets.json": "fcda3478ccc47c60f44aed3ddfd63b3bd204a664c722dd5558b990285433bc9c",
+  "configs/grids-full-ext.json": "023260654dcdedd228913390ee444d0d4d7e75ebe641657248a754a8d19ca32f",
+  "configs/grids-full.json": "aeed36d71fc924ea53ab3de8bb59bb8bcaa7e7ce5728c23400b679344ed9feee",
+  "configs/grids.json": "a524db131273c6df84fb4ffaf222163fcab3981e5a1c293ceb30fa665e31aa97",
+  "requirements.lock": "3adbef2ba2df8cc7670741e79bc5aae2a18c040ff9f5b789c25110917f1e0e88",
+  "requirements.txt": "200600c9fb37ff11b95c0fc4b8ea614f4efaca6be3457d5ecf2499996814f1f2",
+  "scripts/check_rehearsal.py": "6d85846fe5fe459839678742d051b7fe664a32ec5e1d9e830270970f9a637b27",
+  "scripts/chipsets.py": "cbeb82d6b0a6ffa771ed64924ef221f1de4a737b88ca33915c45570d8d8830de",
+  "scripts/env_check.py": "e48850ebaffbae20dbbd8ee78e8977d7a602852580074cf54a988d4fa715d63a",
+  "scripts/evaluate_stress.py": "b8b6d64a34d4f6293818bd2d1761120293acfca6d7b7057a500f06c2b8c1dfc3",
+  "scripts/evaluate_test.py": "c92d20f53129b29def6ce0358b83cf963daa10468a9fab1166b2c5c3f093efe0",
+  "scripts/evaluate_val.py": "7107d96716e470bd34dcd8e2773a3aef8cf761cd2e161aca14d457da4ce80dae",
+  "scripts/extend_grids.py": "f1613f68fd5de2e972aed90e267b363e5db4bf68056428cde7af8c7751035944",
+  "scripts/make_figures.py": "c79057ece317cded8d524d50336cc1b2aecd1d8bd2d10d6c11754ac0d6696e69",
+  "scripts/make_grids_full.py": "a2944827466029b270801f9ace16f52547d6bf8dc0619873a80afd81f3a1a0c3",
+  "scripts/phase0_separability.py": "e4a80e347911e6caeded7fd5c16fe3f57a814f11a88c3e9be66f9a9689e6bf6e",
+  "scripts/predict_test.py": "35ba2b4f4985a4a3a0383abf89fb7f54aa0c8c32e8e3142c981c191aeb094cd3",
+  "scripts/select_lf.py": "4f6c1c57e579e553fb3e1ff43f33de8c0b6b1c7564aa239cc2e7e78dbd3c1078",
+  "scripts/select_params.py": "128058e2d7178d949379815af199de223e5e2564c10862f3c2fb3385481ef8f9",
+  "scripts/stress_screen.py": "56570b3b7b5768295dea4428590d82f78a4271e8b3d02b9fc2aed5cc0755ac6e",
+  "scripts/sweep_val.py": "cbebfe89b8f514321dadb5f7d3ac3d85d11ad2b2c61455cf1b6bc143d20e4121",
+  "src/fieldseg/__init__.py": "8a32b90e536638f8a3435885c467002bfe73c064f5f90b7c9af62ab63f16bb66",
+  "src/fieldseg/aggregate.py": "21a3ecbb74523a12caf41b2a4d4302290aba588156499ce06b06cc3ed8b3ba2f",
+  "src/fieldseg/cews.py": "0f2cc4e84bcea97e8c1c7368022b4deade91de0039abebca8accfdca386e33b7",
+  "src/fieldseg/contrasts.py": "285806485a5c8125611937db02a69b81e5d6a6c20ff02367a52fc7759983c35f",
+  "src/fieldseg/download.py": "32890f9ef3d02483c48809dd852c5034da561a4b30105434b6060b99a886de0b",
+  "src/fieldseg/features.py": "9c5bdbe35811618df4354518b299d126da579e6de24970dfc991045d065654a6",
+  "src/fieldseg/floors.py": "d443c50802172b2e19ad18431671bc1ca87187e574aad65a5ff1ee49a73a2670",
+  "src/fieldseg/frozen_run.py": "18a2b78e0da036b437d1d03aa03b2aa3104e8b9b21ac9d517bc0c1d4cb6beb7e",
+  "src/fieldseg/io.py": "af3a6f29d36db50c6dae809e45fea61c1492d04337ef08d8b590206d6b57cfcf",
+  "src/fieldseg/manifest.py": "f1bae951bbe54f98cd17b3dd2cecc7388ebf94b0d79e2de623f6ff2e7cb9071f",
+  "src/fieldseg/metrics.py": "93004fb567c751792a62d24285bc1fe5a8079226aae5878a8efccf4fae8228f9",
+  "src/fieldseg/protocol.py": "9910b9fac5864fbe1c33ff8c68dcc332c9962dc7af4bdc8c9f47ca600292bcd4",
+  "src/fieldseg/report.py": "9268606c2334f2de957b5eba1057599997f388468cc27f336d3e47c9ce191df5",
+  "src/fieldseg/select.py": "a1bd76f4447cfa380b8a4d5cab847eae19285266368bb67a9707393305154a48",
+  "src/fieldseg/skarms.py": "3e452524c98dd479d06d3d0cbb6e3b9bbac2199d19f63e39b3f555f82644b570",
+  "src/fieldseg/strata.py": "58c6b11b66a581d4bc65f497df8f72fe5ca008a780e4b2ab3a4259bcf7a11ef5",
+  "src/fieldseg/track_a.py": "dac23f2f2b7a299436f1fe0c090f232f66b31ec8677365ece5d1fb3e671e4e84",
+  "src/fieldseg/trackb.py": "c37ca9528da126be89b93c530467efb521a2a7cb5928b892378465a733989aba",
+  "src/fieldseg/xlayer.py": "d2398fe9b287e22a19761d9b2a6b36e353a37234005d52839cca939d638e2541"
+ },
+ "code_sha256": "5887bec2e825d7c6a120ee6868ddb19c004f63f589396aa208d5eddfa0729bc0",
+ "cost_rule": {
+  "n6000_cut": false,
+  "removals": []
+ },
+ "cost_sha256": "5fb4f63c968ae9d5ad1843cf8a3d9f919409695fbd4d5d429d9abfff3fe486f2",
+ "derived_files": {
+  "cost.json": "5fb4f63c968ae9d5ad1843cf8a3d9f919409695fbd4d5d429d9abfff3fe486f2",
+  "extension.json": "b2558638fdad19183f41240c1a257ee8aa0111d1aa6cb85a62bac5c490b61bba",
+  "extension_runs.jsonl": "60f25c29d96accf949633c49b6ceafa8ab714d88e9443f9555be7aad7783a11b",
+  "lf_selection.json": "665c536c6b3e9ae26995fc8d9dd02b95f210cdc269d304105122cbede6045f0c",
+  "selection.json": "ebb6063070e894af89ea090c72e643e2ce8b698a8af9742163ee6358a4ada0aa",
+  "selection_pass1.json": "b193740969f0975bd1f8f20e0e21c80c3a0a1d75a7e55ed6014b2f15a7303470",
+  "span.json": "da9a14e785314f5926f7a228da5710a693ec54acd497e82f315b2f8666c55522",
+  "sweep/A1.nc": "c5f516b550577f1823626f5a03dd0285652b21f2a00a205795d659b55d476904",
+  "sweep/A6.nc": "eefa1534f244ae3106c26f7d7a78f9cf7b305ffa7d43a3e5f6b33cc469460174",
+  "sweep/Amean.nc": "6a9d12c6760311cea76ae891483c291e967dd9b8a7e8b9d1049e452ca52dd0dc",
+  "sweep/B.nc": "266b43c939d3bfb21624bc3bab13b60afe0795ce8ffb85c1419f99dda2d72dc0",
+  "sweep/C6.nc": "af7c3c5cafe989430cb2e545c92dfc0610f09cc944970568dbb0ab2dacdd82ab",
+  "sweep/E1.nc": "31e0742246756d03768d19a865783ca097966676880626fb88195601dffac353",
+  "sweep/GMM.nc": "f7a71734801a6499ed10df14aeff01479f190c1571009e7251ff45449b4febab",
+  "sweep/KM.nc": "03b9684527b5a8aea3c3a17a9565846ac797618c2ac578f3d4036f6ecec6cff5",
+  "sweep/LF": "25d7cfef9d912f45ee41eacb5d0dde889df26a2ecbeb6762a4066e56aa3023f6"
+ },
+ "extension_runs": [
+  {
+   "grids_ext_sha256": "023260654dcdedd228913390ee444d0d4d7e75ebe641657248a754a8d19ca32f",
+   "triggers": {
+    "A1": {
+     "pass1_argmax": {
+      "N": 3000,
+      "m0": 0.16,
+      "month": 4,
+      "tau": 0.46415888336127775
+     },
+     "span": {
+      "max_median": 4407.0,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": []
+    },
+    "A6": {
+     "pass1_argmax": {
+      "N": 6000,
+      "m0": 0.16,
+      "tau": 0.6812920690579608
+     },
+     "span": {
+      "max_median": 6294.0,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "N",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        12000
+       ]
+      }
+     ]
+    },
+    "Amean": {
+     "pass1_argmax": {
+      "N": 3000,
+      "m0": 0.16,
+      "tau": 0.21544346900318823
+     },
+     "span": {
+      "max_median": 3610.0,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": []
+    },
+    "B": {
+     "pass1_argmax": {
+      "k": 0.7071067811865476,
+      "sigma_g": 1.0
+     },
+     "span": {
+      "max_median": 1624.0,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "sigma_g",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      }
+     ]
+    },
+    "C6": {
+     "pass1_argmax": {
+      "k": 0.5,
+      "q_hi": 0.85,
+      "sigma_c": 1.0,
+      "sigma_g": 1.0
+     },
+     "span": {
+      "max_median": 1332.0,
+      "min_median": 1.0,
+      "pass": true,
+      "reaches_10": true,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "sigma_c",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      },
+      {
+       "axis": "q_hi",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.8
+       ]
+      },
+      {
+       "axis": "sigma_g",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      }
+     ]
+    },
+    "E1": {
+     "pass1_argmax": {
+      "k": 0.1767766952966369,
+      "month": 4,
+      "q_hi": 0.85,
+      "sigma_c": 1.0,
+      "sigma_g": 2.0
+     },
+     "span": {
+      "max_median": 679.0,
+      "min_median": 1.0,
+      "pass": false,
+      "reaches_10": true,
+      "reaches_1000": false
+     },
+     "triggers": [
+      {
+       "axis": "sigma_c",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.5
+       ]
+      },
+      {
+       "axis": "q_hi",
+       "bounded": false,
+       "reason": "edge",
+       "side": "low",
+       "values": [
+        0.8
+       ]
+      },
+      {
+       "axis": "k",
+       "bounded": false,
+       "reason": "span",
+       "side": "low",
+       "values": [
+        0.00390625,
+        0.005524271728019903
+       ]
+      }
+     ]
+    },
+    "GMM": {
+     "pass1_argmax": {
+      "a": 49,
+      "k": 12
+     },
+     "span": {
+      "max_median": 7300.0,
+      "min_median": 33.0,
+      "pass": false,
+      "reaches_10": false,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "k",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        13,
+        14
+       ]
+      },
+      {
+       "axis": "a",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        100
+       ]
+      }
+     ]
+    },
+    "KM": {
+     "pass1_argmax": {
+      "a": 49,
+      "k": 12
+     },
+     "span": {
+      "max_median": 6870.0,
+      "min_median": 32.0,
+      "pass": false,
+      "reaches_10": false,
+      "reaches_1000": true
+     },
+     "triggers": [
+      {
+       "axis": "k",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        13,
+        14
+       ]
+      },
+      {
+       "axis": "a",
+       "bounded": false,
+       "reason": "edge",
+       "side": "high",
+       "values": [
+        100
+       ]
+      }
+     ]
+    }
+   },
+   "utc": "2026-12-01T22:55:59Z"
+  }
+ ],
+ "extension_sha256": "b2558638fdad19183f41240c1a257ee8aa0111d1aa6cb85a62bac5c490b61bba",
+ "grids_ext_sha256": "023260654dcdedd228913390ee444d0d4d7e75ebe641657248a754a8d19ca32f",
+ "grids_sha256": "aeed36d71fc924ea53ab3de8bb59bb8bcaa7e7ce5728c23400b679344ed9feee",
+ "label_touch": {
+  "n_rows": 35,
+  "sha256": "82285a4ce4dc49b232156e78f0d49758729617600d7f2bfa33fd0e18400b3566"
+ },
+ "lf_chips": {
+  "ids": [
+   "FR_11390",
+   "FR_12063",
+   "FR_12606",
+   "FR_12764",
+   "FR_12780",
+   "FR_13145",
+   "FR_13604",
+   "FR_14174",
+   "FR_14265",
+   "FR_14282",
+   "FR_14992",
+   "FR_15346",
+   "FR_15550",
+   "FR_15580",
+   "FR_15673",
+   "FR_15922",
+   "FR_15936",
+   "FR_16100",
+   "FR_16111",
+   "FR_16116",
+   "FR_16124",
+   "FR_16176",
+   "FR_16770",
+   "FR_16921",
+   "FR_16943",
+   "FR_16945",
+   "FR_17475",
+   "FR_18014",
+   "FR_18330",
+   "FR_18554",
+   "FR_18584",
+   "FR_18585",
+   "FR_18587",
+   "FR_18592",
+   "FR_18596",
+   "FR_18599",
+   "FR_18621",
+   "FR_18717",
+   "FR_18824",
+   "FR_19106",
+   "FR_19248",
+   "FR_19289",
+   "FR_19524",
+   "FR_19543",
+   "FR_19991",
+   "FR_20001",
+   "FR_20278",
+   "FR_20628",
+   "FR_20763",
+   "FR_20909",
+   "FR_21071",
+   "FR_21164",
+   "FR_21437",
+   "FR_21881",
+   "FR_22151",
+   "FR_22419",
+   "FR_22540",
+   "FR_22733",
+   "FR_22807",
+   "FR_23810",
+   "FR_24066",
+   "FR_24413",
+   "FR_24486",
+   "FR_24686",
+   "FR_24709",
+   "FR_24719",
+   "FR_25295",
+   "FR_25508",
+   "FR_26042",
+   "FR_26451",
+   "FR_26564",
+   "FR_26616",
+   "FR_27184",
+   "FR_27687",
+   "FR_27799",
+   "FR_27978",
+   "FR_28887",
+   "FR_29149",
+   "FR_29204",
+   "FR_29301",
+   "FR_29665",
+   "FR_2968",
+   "FR_29989",
+   "FR_30028",
+   "FR_30168",
+   "FR_30284",
+   "FR_30495",
+   "FR_30523",
+   "FR_30816",
+   "FR_31294",
+   "FR_31620",
+   "FR_31856",
+   "FR_32108",
+   "FR_32741",
+   "FR_33168",
+   "FR_33220",
+   "FR_33495",
+   "FR_33549",
+   "FR_33781",
+   "FR_33847",
+   "FR_33990",
+   "FR_34024",
+   "FR_34134",
+   "FR_34261",
+   "FR_34393",
+   "FR_34433",
+   "FR_34892",
+   "FR_34913",
+   "FR_34987",
+   "FR_35945",
+   "FR_36291",
+   "FR_36386",
+   "FR_36423",
+   "FR_36786",
+   "FR_37040",
+   "FR_37049",
+   "FR_37119",
+   "FR_37326",
+   "FR_37445",
+   "FR_37531",
+   "FR_37883",
+   "FR_38192",
+   "FR_38201",
+   "FR_38269",
+   "FR_38549",
+   "FR_39082",
+   "FR_39289",
+   "FR_39549",
+   "FR_39561",
+   "FR_39914",
+   "FR_40113",
+   "FR_40125",
+   "FR_40250",
+   "FR_40461",
+   "FR_40798",
+   "FR_40956",
+   "FR_41198",
+   "FR_41372",
+   "FR_41382",
+   "FR_41479",
+   "FR_41509",
+   "FR_41517",
+   "FR_41623",
+   "FR_42038",
+   "FR_42050",
+   "FR_42054",
+   "FR_42335",
+   "FR_42412",
+   "FR_42736",
+   "FR_42879",
+   "FR_43145",
+   "FR_43156",
+   "FR_43177",
+   "FR_43274",
+   "FR_43480",
+   "FR_43495",
+   "FR_44011",
+   "FR_44294",
+   "FR_44547",
+   "FR_44603",
+   "FR_44818",
+   "FR_44929",
+   "FR_45203",
+   "FR_45239",
+   "FR_45343",
+   "FR_45370",
+   "FR_45387",
+   "FR_45649",
+   "FR_45661",
+   "FR_45987",
+   "FR_46160",
+   "FR_46195",
+   "FR_46215",
+   "FR_46517",
+   "FR_46750",
+   "FR_46766",
+   "FR_47843",
+   "FR_48358",
+   "FR_48536",
+   "FR_48643",
+   "FR_48949",
+   "FR_48963",
+   "FR_49092",
+   "FR_49311",
+   "FR_49595",
+   "FR_49622",
+   "FR_49760",
+   "FR_49780",
+   "FR_49857",
+   "FR_49861",
+   "FR_49877",
+   "FR_49917",
+   "FR_50429",
+   "FR_50889",
+   "FR_50928",
+   "FR_51250",
+   "FR_51498",
+   "FR_51505",
+   "FR_51707",
+   "FR_5171",
+   "FR_51950",
+   "FR_51956",
+   "FR_51962",
+   "FR_51996",
+   "FR_52229",
+   "FR_52641",
+   "FR_52771",
+   "FR_52850",
+   "FR_53318",
+   "FR_53332",
+   "FR_53368",
+   "FR_53372",
+   "FR_53374",
+   "FR_53640",
+   "FR_54027",
+   "FR_54161",
+   "FR_54183",
+   "FR_54308",
+   "FR_54498",
+   "FR_54720",
+   "FR_54985",
+   "FR_54992",
+   "FR_55295",
+   "FR_55384",
+   "FR_55387",
+   "FR_55678",
+   "FR_56120",
+   "FR_56138",
+   "FR_56438",
+   "FR_56487",
+   "FR_56672",
+   "FR_56698",
+   "FR_56802",
+   "FR_57190",
+   "FR_57196",
+   "FR_57222",
+   "FR_57758",
+   "FR_57890",
+   "FR_58310",
+   "FR_58311",
+   "FR_58587",
+   "FR_58915",
+   "FR_58979",
+   "FR_59193",
+   "FR_59413",
+   "FR_59536",
+   "FR_59961",
+   "FR_59969",
+   "FR_59970",
+   "FR_60624",
+   "FR_60786",
+   "FR_61171",
+   "FR_61454",
+   "FR_62564",
+   "FR_62588",
+   "FR_62829",
+   "FR_62846",
+   "FR_69029",
+   "FR_69300",
+   "FR_69306",
+   "FR_69573",
+   "FR_70121",
+   "FR_70387",
+   "FR_70409",
+   "FR_70663",
+   "FR_70672",
+   "FR_70674",
+   "FR_72337",
+   "FR_72350"
+  ],
+  "n": 269,
+  "sha256": "3d78441e64fe4102bd09f2b8108d1ef6e0eab0c81b55f8dd0ab1f4a50153b2d6"
+ },
+ "manifest_sha256": "d45d1f2a70a89c0cc7b6b7d6182843c7a4daf49bda3ed60e17c687aff2c30ee4",
+ "requirements_lock_sha256": "3adbef2ba2df8cc7670741e79bc5aae2a18c040ff9f5b789c25110917f1e0e88",
+ "runtime": {
+  "h5netcdf": "1.3.0",
+  "h5py": "3.9.0",
+  "imagecodecs": "2023.3.16",
+  "joblib": "1.6.0",
+  "matplotlib": "3.8.4",
+  "networkx": "3.4.2",
+  "numpy": "1.24.3",
+  "pandas": "2.2.2",
+  "python": "3.10.12",
+  "scikit-image": "0.20.0",
+  "scikit-learn": "1.3.0",
+  "scipy": "1.11.1",
+  "threadpoolctl": "3.5.0",
+  "tifffile": "2023.4.12",
+  "xarray": "2024.6.0"
+ },
+ "scored_val_chips": {
+  "ids": [
+   "FR_11390",
+   "FR_12063",
+   "FR_12606",
+   "FR_12764",
+   "FR_12780",
+   "FR_13145",
+   "FR_13604",
+   "FR_14265",
+   "FR_14282",
+   "FR_14992",
+   "FR_15346",
+   "FR_15550",
+   "FR_15673",
+   "FR_15922",
+   "FR_15936",
+   "FR_16100",
+   "FR_16116",
+   "FR_16176",
+   "FR_16770",
+   "FR_16921",
+   "FR_16943",
+   "FR_16945",
+   "FR_17475",
+   "FR_18014",
+   "FR_18330",
+   "FR_18554",
+   "FR_18584",
+   "FR_18596",
+   "FR_18599",
+   "FR_18621",
+   "FR_18717",
+   "FR_18824",
+   "FR_19106",
+   "FR_19248",
+   "FR_19289",
+   "FR_19524",
+   "FR_19543",
+   "FR_19991",
+   "FR_20001",
+   "FR_20278",
+   "FR_20628",
+   "FR_20763",
+   "FR_20909",
+   "FR_21071",
+   "FR_21164",
+   "FR_21437",
+   "FR_21881",
+   "FR_22151",
+   "FR_22419",
+   "FR_22540",
+   "FR_22733",
+   "FR_22807",
+   "FR_23810",
+   "FR_24066",
+   "FR_24413",
+   "FR_24486",
+   "FR_24686",
+   "FR_24709",
+   "FR_24719",
+   "FR_25295",
+   "FR_25508",
+   "FR_26042",
+   "FR_26451",
+   "FR_26564",
+   "FR_26616",
+   "FR_27184",
+   "FR_27687",
+   "FR_27799",
+   "FR_27978",
+   "FR_28887",
+   "FR_29149",
+   "FR_29204",
+   "FR_29301",
+   "FR_29665",
+   "FR_2968",
+   "FR_29989",
+   "FR_30028",
+   "FR_30168",
+   "FR_30284",
+   "FR_30495",
+   "FR_30523",
+   "FR_31294",
+   "FR_31620",
+   "FR_31856",
+   "FR_32108",
+   "FR_32741",
+   "FR_33168",
+   "FR_33220",
+   "FR_33495",
+   "FR_33549",
+   "FR_33781",
+   "FR_33847",
+   "FR_33990",
+   "FR_34024",
+   "FR_34134",
+   "FR_34261",
+   "FR_34393",
+   "FR_34433",
+   "FR_34892",
+   "FR_34913",
+   "FR_34987",
+   "FR_35945",
+   "FR_36291",
+   "FR_36386",
+   "FR_36423",
+   "FR_36786",
+   "FR_37040",
+   "FR_37049",
+   "FR_37119",
+   "FR_37326",
+   "FR_37445",
+   "FR_37531",
+   "FR_37883",
+   "FR_38192",
+   "FR_38201",
+   "FR_38269",
+   "FR_38549",
+   "FR_39082",
+   "FR_39289",
+   "FR_39549",
+   "FR_39561",
+   "FR_39914",
+   "FR_40113",
+   "FR_40125",
+   "FR_40250",
+   "FR_40461",
+   "FR_40798",
+   "FR_40956",
+   "FR_41198",
+   "FR_41372",
+   "FR_41382",
+   "FR_41479",
+   "FR_41509",
+   "FR_41517",
+   "FR_41623",
+   "FR_42038",
+   "FR_42050",
+   "FR_42054",
+   "FR_42335",
+   "FR_42412",
+   "FR_42736",
+   "FR_42879",
+   "FR_43145",
+   "FR_43156",
+   "FR_43177",
+   "FR_43274",
+   "FR_43480",
+   "FR_43495",
+   "FR_44011",
+   "FR_44294",
+   "FR_44547",
+   "FR_44603",
+   "FR_44818",
+   "FR_44929",
+   "FR_45203",
+   "FR_45239",
+   "FR_45343",
+   "FR_45370",
+   "FR_45387",
+   "FR_45649",
+   "FR_45661",
+   "FR_45987",
+   "FR_46160",
+   "FR_46195",
+   "FR_46215",
+   "FR_46517",
+   "FR_46750",
+   "FR_46766",
+   "FR_47843",
+   "FR_48358",
+   "FR_48536",
+   "FR_48643",
+   "FR_48949",
+   "FR_48963",
+   "FR_49311",
+   "FR_49595",
+   "FR_49622",
+   "FR_49760",
+   "FR_49780",
+   "FR_49857",
+   "FR_49861",
+   "FR_49877",
+   "FR_50429",
+   "FR_50889",
+   "FR_50928",
+   "FR_51250",
+   "FR_51498",
+   "FR_51505",
+   "FR_51707",
+   "FR_5171",
+   "FR_51950",
+   "FR_51956",
+   "FR_51962",
+   "FR_51996",
+   "FR_52229",
+   "FR_52641",
+   "FR_52771",
+   "FR_52850",
+   "FR_53318",
+   "FR_53332",
+   "FR_53368",
+   "FR_53372",
+   "FR_53374",
+   "FR_53640",
+   "FR_54027",
+   "FR_54161",
+   "FR_54183",
+   "FR_54308",
+   "FR_54498",
+   "FR_54720",
+   "FR_54985",
+   "FR_54992",
+   "FR_55295",
+   "FR_55384",
+   "FR_55387",
+   "FR_55678",
+   "FR_56120",
+   "FR_56138",
+   "FR_56438",
+   "FR_56487",
+   "FR_56672",
+   "FR_56698",
+   "FR_56802",
+   "FR_57190",
+   "FR_57196",
+   "FR_57222",
+   "FR_57758",
+   "FR_57890",
+   "FR_58310",
+   "FR_58587",
+   "FR_58915",
+   "FR_58979",
+   "FR_59193",
+   "FR_59413",
+   "FR_59536",
+   "FR_59961",
+   "FR_59969",
+   "FR_59970",
+   "FR_60624",
+   "FR_60786",
+   "FR_61171",
+   "FR_61454",
+   "FR_62564",
+   "FR_62588",
+   "FR_62829",
+   "FR_62846",
+   "FR_69300",
+   "FR_69573",
+   "FR_70121",
+   "FR_70387",
+   "FR_70409",
+   "FR_70672",
+   "FR_70674",
+   "FR_72337",
+   "FR_72350"
+  ],
+  "n": 255,
+  "sha256": "a47d8a3c9ed2489ceedcc38b02757b32a699d89e9910407398bd84299a9f7045"
+ },
+ "seeds": {
+  "B": 10000,
+  "block": 20261202,
+  "bootstrap": 20261201,
+  "examples": 20261201,
+  "pca": 20261201,
+  "silhouette": 20261201
+ },
+ "spec_sha256": "fcf2f6e7fef45b14c306eb94ee19869374f1cf316f578c0a450895a0d874b552",
+ "stress_chips": {
+  "ids": [
+   "SI_1432",
+   "SI_1606",
+   "SI_1442",
+   "SI_896",
+   "SI_2370",
+   "SI_795",
+   "SI_1775",
+   "SI_989",
+   "SI_1737",
+   "SI_2236"
+  ],
+  "n": 10,
+  "sha256": "9df0459f3a7478f78a9db29b58b598098cb5338fb254f215e3207fa9eebb0d46"
+ }
+}

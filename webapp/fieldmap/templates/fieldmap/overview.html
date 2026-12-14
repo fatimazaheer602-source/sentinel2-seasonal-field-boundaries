@@ -1,0 +1,125 @@
+{% extends "fieldmap/base.html" %}
+{% load static %}
+{% block title %}Overview · Field boundaries from time{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'fieldmap/viz.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'fieldmap/overview.css' %}?v=ux3">
+<script defer src="{% static 'fieldmap/vizkit.js' %}"></script>
+<script defer src="{% static 'fieldmap/overview.js' %}?v=ux3"></script>
+{% endblock %}
+{% block banners %}{% endblock %}
+{% block content %}
+<div id="ov-cfg" hidden data-results="{% static 'fieldmap/viz/method/results.json' %}"></div>
+<nav class="ov-toc" aria-label="On this page">
+  <a href="#problem">The problem</a><a href="#did">What we did</a><a href="#notrain">No training</a><a href="#results">Results</a><a href="#limits">Where it struggles</a>
+</nav>
+<main class="ov-main">
+
+<section class="ov" id="problem">
+  <div class="ov-text">
+    <h1>One photo is not enough</h1>
+    <ul>
+      <li>From space, two neighbouring fields often look the same on any single day.</li>
+      <li>Over a season they change differently: one is sown, greens up, is harvested; the other on another schedule.</li>
+      <li>So we look at the whole season, not one photo.</li>
+    </ul>
+  </div>
+  <figure class="ov-fig">
+    <div class="ov-pair">
+      <div><img src="{% static 'fieldmap/viz/method/strip_ndvi_m4.png' %}" alt="Greenness of one square in July only: neighbouring fields blur together" width="384" height="384"><p>July alone: neighbours blur together</p></div>
+      <div><img src="{% static 'fieldmap/viz/method/strip_outlines.png' %}" alt="The same square with the field outlines found from six months" width="384" height="384"><p>Six months: the border appears</p></div>
+    </div>
+    <figcaption>Same 1.28 km square, France, 2019. Example image for illustration, not a score.</figcaption>
+  </figure>
+</section>
+
+<section class="ov" id="did">
+  <div class="ov-text">
+    <h2>What we did</h2>
+    <ul>
+      <li>Six free satellite images of the same place, one per month, March to August 2019 (Sentinel-2, 10 m pixels).</li>
+      <li>For every pixel we compute greenness (NDVI): how much living plant is there.</li>
+      <li>Each pixel now has six numbers, its "season story".</li>
+      <li>Three steps turn those stories into fields:</li>
+    </ul>
+  </div>
+  <div class="ov-cards">
+    <div class="ov-card"><span class="ov-n">1</span><img src="{% static 'fieldmap/viz/method/strip_ndvi_m2.png' %}" alt="Greenness map for one month" width="384" height="384"><h3>Six months of greenness</h3><p>Six snapshots, one per month.</p></div>
+    <div class="ov-card"><span class="ov-n">2</span><img src="{% static 'fieldmap/viz/method/strip_superpixels.png' %}" alt="Tiny patches of look-alike pixels" width="384" height="384"><h3>Group look-alike pixels</h3><p>Neighbouring pixels with the same season story are grouped into tiny patches (SLIC).</p></div>
+    <div class="ov-card"><span class="ov-n">3</span><img src="{% static 'fieldmap/viz/method/strip_segments.png' %}" alt="Patches merged into larger segments" width="384" height="384"><h3>Merge similar neighbours</h3><p>Patches that are still alike are merged, most-alike pair first, until the next pair is too different (above one fixed threshold) (Ward).</p></div>
+  </div>
+  <figure class="ov-fig ov-wide">
+    <img src="{% static 'fieldmap/viz/method/strip_outlines.png' %}" alt="Final outlines, one per field found" width="384" height="384">
+    <figcaption>Result: each outline is one field the method found.</figcaption>
+  </figure>
+</section>
+
+<section class="ov" id="notrain">
+  <div class="ov-text ov-full">
+    <h2>No training, no model</h2>
+  </div>
+  <div class="ov-diagram" role="group" aria-label="Usual machine learning compared with our method">
+    <div class="ov-row"><span class="ov-rowlabel">Usual machine learning</span>
+      <span class="ov-box">Thousands of labelled examples</span><span class="ov-arrow" aria-hidden="true">&rarr;</span><span class="ov-box">Train a model</span><span class="ov-arrow" aria-hidden="true">&rarr;</span><span class="ov-box">Model predicts fields</span></div>
+    <div class="ov-row ov-ours"><span class="ov-rowlabel">Our method</span>
+      <span class="ov-box">Satellite images</span><span class="ov-arrow" aria-hidden="true">&rarr;</span><span class="ov-box">Group pixels that look alike</span><span class="ov-arrow" aria-hidden="true">&rarr;</span><span class="ov-box">Merge similar neighbours</span><span class="ov-arrow" aria-hidden="true">&rarr;</span><span class="ov-box ov-final">Fields</span></div>
+    <p class="ov-tag">No examples. No model. Nothing learned.</p>
+  </div>
+  <div class="ov-text ov-full">
+    <ul>
+      <li>Like sorting a pile of holiday photos into groups by colour, without anyone telling you what the groups are.</li>
+      <li>The grouping uses simple rules (k-means-style SLIC and Ward merging). They run fresh on every image.</li>
+      <li>Labels never enter the method. They were used to check the idea was feasible and to choose three settings on a separate validation set (the feature and search grids were set with that knowledge), and to score the result once on the test set.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ov" id="results">
+  <div class="ov-text">
+    <h2>Results (France and Austria, test split, read once)</h2>
+    <ul>
+      <li>Six months beat one month: F1 0.284 vs 0.141 inside declared farmland. <!-- src: results/test/read_1/tables.md T1, A6 0.2840, A1 0.1408 masked --></li>
+      <li>The gain holds: +0.1432 F1 [0.1320, 0.1540] (95 % interval) over 269 French test tiles. <!-- src: results.json fr.h1.tile_masked = tables.md H1 0.1432 [0.1320, 0.1540], n=269 --></li>
+      <li>Same settings, new country: Austria gains +0.1035 F1 [0.0905, 0.1163] (97.5 % interval) over 280 tiles. <!-- src: results/at/test/read_2/tables.md P-T-S 0.1035 [0.0905, 0.1163], n=280 --></li>
+      <li>The edge baseline (CEWS-inspired) is level with us: slightly ahead inside farmland (0.305 vs 0.284), behind on the whole tile (0.180 vs 0.199). <!-- src: tables.md T1 C6 0.3050/0.1802, A6 0.2840/0.1988 --></li>
+    </ul>
+    <p class="ov-link"><a href="{% url 'method' %}#s11">See every number &rarr; Full details</a></p>
+  </div>
+  <figure class="ov-fig ov-chartfig">
+    <figcaption class="ov-ct">France test split, read once (269 tiles)</figcaption>
+    <div id="ov-chart" class="viz-chart" aria-label="Bar chart of F1 scores with confidence intervals"><p class="viz-fallback">The chart needs scripts. The numbers are in the table below.</p></div>
+    <details class="viz-table" id="ov-details"><summary>Show the numbers</summary><div class="table-scroll" id="ov-table"></div></details>
+    <p class="ov-note">F1 counts a field as found when it overlaps a declared field by more than half. Bars: 95 % confidence interval.</p>
+  </figure>
+  <figure class="ov-fig ov-wide">
+    <div class="ov-pair">
+      <div><div class="ov-crop"><img src="{% static 'fieldmap/viz/method/a1_full.png' %}" alt="Farmland crop with outlines found from July only; one dashed outline covers two fields" width="512" height="512"></div><p>One month only (July): the dashed outline joins two fields into one</p></div>
+      <div><div class="ov-crop"><img src="{% static 'fieldmap/viz/method/a6_full.png' %}" alt="The same crop with outlines found from six months; the two fields are kept apart" width="512" height="512"></div><p>Six months (our method): the two fields stay apart</p></div>
+    </div>
+    <figcaption>Same crop, same drawing style, outlines only. Illustration, not a score.</figcaption>
+  </figure>
+</section>
+
+<section class="ov" id="limits">
+  <div class="ov-text">
+    <h2>Where it struggles</h2>
+    <ul>
+      <li>Small farms. In Sahiwal (Punjab) 23.7 % of the mapped area is in fields under 2 ha; in Beauce (France) only 6.3 %. <!-- src: regions.json block-pk area_share XS+S = 0.0247+0.2123; block-fr 0.0063+0.0567 (prediction properties) --></li>
+      <li>Fields of a few pixels are close to the 10 m limit of the images.</li>
+      <li>Punjab has no farmer declarations, so its results are <strong>not scored</strong>: we can show them, not grade them.</li>
+      <li>Even in France it often joins two fields into one (under-segmentation).</li>
+    </ul>
+  </div>
+  <div class="ov-fig">
+    <div class="ov-open">
+      <a class="ov-btn" href="{% url 'map' %}?run=block-pk-5582f6e8ad5e">Open Sahiwal on the map</a>
+      <a class="ov-btn" href="{% url 'map' %}?run=block-fr-5582f6e8ad5e">Open Beauce on the map</a>
+    </div>
+    <p class="ov-note">Unscored: no ground truth for these areas.</p>
+    <div id="ov-size" class="viz-chart" aria-label="Share of area in fields under 2 ha"></div>
+    <p class="ov-note">Share of all mapped area, edge segments included. From the method's own fields; no labels used.</p>
+  </div>
+</section>
+
+</main>
+{% endblock %}

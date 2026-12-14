@@ -1,0 +1,13 @@
+<div class="guide" id="guide" role="region" aria-labelledby="guide-title">
+  <h2 id="guide-title">How to read this map</h2>
+  <ol>
+    <li>{% if run_kind == 'block' %}<strong>Look at the whole area.</strong> All 16 tiles are already open.{% elif run_kind == 'unlabelled' %}<strong>Pick a tile.</strong> Each yellow dot is one satellite image, 2.56 km across. Click one, or a tile button on the right.{% else %}<strong>Pick a tile.</strong> Each yellow dot is one satellite image, 2.56 km across. Click one, or use an example button on the right.{% endif %}</li>
+    <li><strong>Read the outlines.</strong> Yellow outlines are the fields our method found. The background is a recent aerial photo; the method used 2019 satellite images at 10 m. Turn on &ldquo;Show what the satellite saw&rdquo; to see them.{% if run_kind == 'unlabelled' or run_kind == 'block' %} No declared fields exist here.{% endif %}</li>
+    <li><strong>Compare.</strong> Use &ldquo;Side by side&rdquo; to compare two methods on linked maps, then click any field for its size and details.</li>
+  </ol>
+  <p class="guide-more">Want the whole method, the maths and the scores? <a href="{% url 'method' %}" target="_blank" rel="noopener">Full details</a>.</p>
+  <div class="guide-actions">
+    <button type="button" class="btn primary" id="guide-done">Got it</button>
+    <button type="button" class="btn text" id="guide-later">Show again later</button>
+  </div>
+</div>

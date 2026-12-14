@@ -1,0 +1,33 @@
+{
+ "adr0014": {
+  "docs/decisions/0014-austria-transfer-and-local-tuning-punjab-unscored-tiles.md": "ddbf9895e99cbf89ed0ac52af5c2fc8234919393d2d8b2fa0a15e5a664a9a10e"
+ },
+ "atpk_files": {
+  "atpk/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "atpk/a6px.py": "5f2fbfcdb54e022f5c1e6f3cdf346532287a2bbb92845b43ce385d6f6f37bd82",
+  "atpk/at_chipsets.py": "3eee76c230df1fef115228c47f893ba7ad514c535804ced4684fbbe858b35fd7",
+  "atpk/at_download.py": "c37a88b44161e4129a8bd4f31515d6420fe808118ebdc1e2af8584440fecac02",
+  "atpk/at_grids.py": "971ce0edfdaceaab7b391d8a39d15c8d5dd435e61946ae479b0d7c6882c5e403",
+  "atpk/at_pins.py": "4bc3a906111b5139e2215688be22b4090ed966bd44de1116913ea7aaf88a97a9",
+  "atpk/at_predict.py": "9b7357f3dcf2cd61b7cec42f0fe01c96bf1604ccf642f7126041100a7ad61194",
+  "atpk/at_protocol.py": "6cdffd5600479e5fe8c5e1bc663a73ddb9f3578a0b057bf02fd1a2740c3920c2",
+  "atpk/at_read.py": "665532c2d9b68f7e7aa0775f4fa8d24dc758001394e96c724a6bb2d086986512",
+  "atpk/at_run.py": "f125130e81c65ab21ea412c204665579cc25ee4df29c6c732294ffaecc3c9c14",
+  "atpk/at_tables.py": "7f5d559583caa33606ba3c38f25726e4cac6aa326ed94fba483ec84703f552d2",
+  "atpk/common.py": "0a7a14abbf9a075370d3ed508669f8a834c913454b818a43b4da8424687dbe95",
+  "atpk/fr_coverage.py": "aa7b575c6c9b68a7a7ca8a00784d23796ebab89e6f17a9d06d2ce53658e753f8",
+  "atpk/pk_composite.py": "ae52019ac407005a7fe1124fe2331cf0d7ababc6695dffd1aa24fbf89ee62997",
+  "atpk/pk_predict.py": "2b887c1483f69d643d9ed854bab1d33d6c93b105499cfcec49176952fc83bf23",
+  "atpk/pk_stac.py": "676cde717a7148b9105cd7f60a6c4c682a0f4ea4388ad4c9891d68b078301556",
+  "atpk/pk_tiles.py": "86e96f59e933359b976fed2064556e8b9470ddb0b4f0120efa872a4522e047b6"
+ },
+ "design": {
+  "docs/design/extension-AT-PK-design.md": "f62ca216cd696b84d8c721bfc1cfa18a71f3502868a5504def29f650c71e9c21"
+ },
+ "freezes": {
+  "configs/at/a6px_frozen.json": "c3f458a8648e7cd099ae03eb2e5ce30374a8aa2837927bab80b004b3e25e0814",
+  "configs/at/frozen.json": "8f8935e1746d3632a199fed77aaae79f4b67a7861b9fe5b94f60fb0ff1d51108",
+  "configs/frozen_v3.json": "5582f6e8ad5e45f3e000c6d3df8f62ce87b4c1644e9c93ff7291ba46f5cd0dd4"
+ },
+ "version": 1
+}

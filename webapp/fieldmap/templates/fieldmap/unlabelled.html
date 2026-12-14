@@ -1,0 +1,36 @@
+{% extends "fieldmap/base.html" %}
+{% load static %}
+{% block title %}Unlabelled view · Field boundaries from time{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'fieldmap/vendor/leaflet/leaflet.css' %}"><link rel="stylesheet" href="{% static 'fieldmap/map.css' %}?v=ux4"><link rel="stylesheet" href="{% static 'fieldmap/viz.css' %}?v=ux4">{% endblock %}
+{% block banners %}{% endblock %}
+{% block content %}
+{% if not run %}
+<main class="empty"><h1>No export loaded</h1><p>Index one with <code>python -I webapp/manage.py load_demo &lt;path/to/demo_manifest.json&gt;</code>.</p></main>
+{% else %}
+<main class="workspace">
+  <div class="map-col">
+    <div class="banners"><div class="banner banner-{{ mode }} split-{{ run.split }}" role="note">{{ banner }}</div></div>
+    <div class="map-wrap cmp-outline" id="map-wrap">
+      <div class="cmp-pane cmp-left">
+        <div class="cmp-title" id="cmp-title-left">Photo only</div>
+        <div id="map2" aria-label="Left map for comparison"></div>
+        <div class="cmp-legend map-legend" id="cmp-legend-left"><i class="lg-line"></i> Recent aerial photo, no fields drawn</div>
+      </div>
+      <div class="cmp-pane cmp-right">
+        <div class="cmp-title" id="cmp-title-right">Our method (six months)</div>
+        <div id="map" role="application" aria-label="Map of satellite image tiles and fields"></div>
+        <div class="cmp-legend map-legend" id="cmp-legend-right"><i class="lg-line"></i> Each outlined shape = one area this method grouped (a field, forest or town)</div>
+      </div>
+      <div class="basemap-note" id="basemap-note">Background: aerial photo, recent, not 2019</div>
+      {% include "fieldmap/_guide.html" %}
+    </div>
+  </div>
+  {% include "fieldmap/_panel.html" %}
+</main>
+{% include "fieldmap/_start.html" %}
+{{ config|json_script:"page-config" }}
+<script src="{% static 'fieldmap/vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'fieldmap/vizkit.js' %}?v=ux4"></script>
+<script src="{% static 'fieldmap/map.js' %}?v=ux5"></script>
+{% endif %}
+{% endblock %}

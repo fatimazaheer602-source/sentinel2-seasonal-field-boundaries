@@ -1,0 +1,42 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Field boundaries from time{% endblock %}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{% static 'fieldmap/map.css' %}?v=ux4">
+{% block head %}{% endblock %}
+</head>
+<body class="page-{{ mode }} kind-{{ run_kind }}">
+<header class="top">
+  <a class="brand" href="{% url 'map' %}{% if run %}?run={{ run.run_id }}{% endif %}">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">Field boundaries from time</span>
+  </a>
+  {% if crumb and mode != 'about' and mode != 'method' and mode != 'overview' and mode != 'dashboard' %}<span class="crumb">{{ crumb }}</span>{% endif %}
+  {% if mode == 'about' or mode == 'method' or mode == 'overview' or mode == 'dashboard' %}<a class="btn-head" href="{% url 'map' %}">Change region</a>{% else %}<button type="button" class="btn-head" id="open-start">Change region</button>{% endif %}
+  <nav aria-label="Pages">
+    <a href="{% url 'overview' %}{% if run %}?run={{ run.run_id }}{% endif %}"{% if mode == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+    {% if mode != 'about' and mode != 'method' and mode != 'overview' and mode != 'dashboard' %}<button type="button" class="nav-btn" id="open-guide">How to read this map</button>{% endif %}
+    {% for r in nav_regions %}<a href="{{ r.entries.0.url }}"{% if r.key == region_key and mode != 'about' and mode != 'method' and mode != 'overview' and mode != 'dashboard' %} aria-current="page"{% endif %}>{% if r.key == 'blocks' %}Large areas{% else %}{{ r.title }}{% endif %}</a>{% endfor %}
+    {% url 'dashboard' as dash_url %}{% if dash_url %}<a href="{{ dash_url }}"{% if mode == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>{% endif %}
+    <a href="{% url 'method' %}{% if run %}?run={{ run.run_id }}{% endif %}"{% if mode == 'method' %} aria-current="page"{% endif %}>Full details</a>
+    <a href="{% url 'about' %}{% if run %}?run={{ run.run_id }}{% endif %}"{% if mode == 'about' %} aria-current="page"{% endif %}>About</a>
+  </nav>
+</header>
+{% block banners %}<div class="banners">
+<div class="banner banner-{{ mode }}{% if run %} split-{{ run.split }}{% endif %}" role="note">{{ banner }}</div>
+{% if run and run.caption %}<div class="banner banner-caption" role="note">{{ run.caption }}</div>
+{% endif %}
+</div>{% endblock %}
+{% block content %}{% endblock %}
+<footer class="attribution">
+  {% if footer_source == 's2-earth-search' %}<p>Contains modified Copernicus Sentinel-2 data (2019), accessed through Element 84 Earth Search (AWS Registry of Open Data).{% if footer_districts %} District boundaries: geoBoundaries (gbOpen, public domain).{% endif %}</p>
+  {% elif mode != 'about' %}<p>Imagery and reference parcels: AI4Boundaries dataset. Contains modified Copernicus Sentinel-2 data (2019). Reference parcels are farmer declarations. Dataset licence: CC BY 4.0, as recorded by the dataset paper.</p>{% endif %}
+  <p>Satellite basemap: Esri World Imagery, present-day, not 2019 (Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community).</p>
+  <p>Aerial photo basemaps (offered where they cover the run, present-day, not 2019): France, &copy; <a href="https://www.ign.fr/">IGN</a> aerial photographs, Licence Ouverte; Austria, Datenquelle: <a href="https://basemap.at/">basemap.at</a>, CC BY 4.0.</p>
+  <p>Basemap: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), tiles used under the OSMF tile usage policy for light local demo use.</p>
+</footer>
+</body>
+</html>

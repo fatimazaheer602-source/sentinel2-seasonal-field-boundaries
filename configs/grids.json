@@ -1,0 +1,200 @@
+{
+ "version": 1,
+ "purpose": "Grids and rules for the France validation sweep (build-spec-week.md Sections 6.1-6.3, 7). Fixed before any sweep. All grid values are [a priori, set from imagery-only pilot counts].",
+ "grid": {
+  "N": [
+   1500,
+   3000,
+   6000
+  ],
+  "m0": [
+   0.05,
+   0.16,
+   0.5
+  ],
+  "tau": [
+   0.001,
+   0.0014677992676220691,
+   0.0021544346900318843,
+   0.0031622776601683794,
+   0.004641588833612777,
+   0.006812920690579608,
+   0.01,
+   0.01467799267622069,
+   0.021544346900318832,
+   0.03162277660168379,
+   0.046415888336127774,
+   0.06812920690579612,
+   0.1,
+   0.1467799267622069,
+   0.21544346900318823,
+   0.31622776601683794,
+   0.46415888336127775,
+   0.6812920690579608,
+   1.0,
+   1.467799267622069,
+   2.154434690031882,
+   3.1622776601683795,
+   4.6415888336127775,
+   6.812920690579608,
+   10.0,
+   14.677992676220676,
+   21.54434690031882,
+   31.622776601683793,
+   46.41588833612773,
+   68.12920690579608,
+   100.0,
+   146.77992676220674,
+   215.44346900318823,
+   316.22776601683796,
+   464.1588833612773,
+   681.2920690579608,
+   1000.0
+  ],
+  "month": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "c6": {
+   "sigma_c": [
+    1.0,
+    2.0
+   ],
+   "q_hi": [
+    0.85,
+    0.9,
+    0.95
+   ],
+   "sigma_g": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "k_exponent_i": [
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "k": [
+    0.0078125,
+    0.011048543456039806,
+    0.015625,
+    0.02209708691207961,
+    0.03125,
+    0.04419417382415922,
+    0.0625,
+    0.08838834764831845,
+    0.125,
+    0.1767766952966369,
+    0.25,
+    0.3535533905932738,
+    0.5,
+    0.7071067811865476,
+    1.0,
+    1.4142135623730951,
+    2.0,
+    2.8284271247461903,
+    4.0,
+    5.656854249492381,
+    8.0
+   ]
+  }
+ },
+ "enumeration_order": {
+  "A6": [
+   "N",
+   "m0",
+   "tau"
+  ],
+  "A1": [
+   "month",
+   "N",
+   "m0",
+   "tau"
+  ],
+  "C6": [
+   "sigma_c",
+   "q_hi",
+   "sigma_g",
+   "k"
+  ],
+  "note": "outermost axis first; the last axis varies fastest"
+ },
+ "objective": "pooled masked micro object F1 at IoU > 0.5 over the 265 scored chips (one scalar for A6, A1, C6)",
+ "tie_rule": {
+  "decimals": 4,
+  "then": [
+   "smaller median n_pred_total over scored chips"
+  ],
+  "track_a_keys": [
+   "N descending",
+   "tau descending",
+   "m0 descending",
+   "month ascending (A1 only)"
+  ],
+  "c6_keys": [
+   "k descending",
+   "sigma_c descending",
+   "sigma_g descending",
+   "q_hi descending"
+  ]
+ },
+ "plateau_width": 0.01,
+ "span": {
+  "pass_if": "some g has median segment count >= 1000 over the scored chips and some g has a median <= 10",
+  "min_count_at_least": 1000,
+  "max_count_at_most": 10
+ },
+ "cost_rule": {
+  "probe_chips": 6,
+  "probe_set": "first 6 LF chips by sorted file_id, serial, no mask opened",
+  "metric_seconds_per_labelling": 0.0031,
+  "pool_speedup": 3.4,
+  "n_scored": 265,
+  "n_lf_only": 16,
+  "threshold_minutes": 85,
+  "action": "drop N = 6000 from A6, A1 and A6-LF"
+ },
+ "espindola": {
+  "name": "espindola_F",
+  "maximise": true,
+  "terms": "V = mean over D dims of sum_s n_s var_s / sum n (ddof 0); I = mean over dims of Moran's I of segment means, unweighted, 4-neighbour pair adjacency",
+  "F": "F_V + F_I, each (max - x)/(max - min) over the non-degenerate g of one chip, 0 if max == min; n_seg < 2 degenerate (F = 0, out of min/max)",
+  "aggregate": "mean over all 281 LF chips",
+  "tie": "round(F, 4); then smaller median n_seg over the LF set; then A6 track keys"
+ },
+ "vi_fallback": {
+  "name": "vi_stability",
+  "when": "chosen tau is the first or last grid value",
+  "keep": "N and m0",
+  "choose": "interior tau_i with the smallest mean over LF chips of sum(variation_of_information(L(tau_{i-1}), L(tau_{i+1}), ignore_labels=()))",
+  "ties": "larger tau"
+ },
+ "seeds": {
+  "bootstrap": 20261201,
+  "examples": 20261201
+ },
+ "B": 10000
+}

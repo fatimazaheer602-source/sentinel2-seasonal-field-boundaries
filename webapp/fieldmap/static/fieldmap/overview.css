@@ -1,0 +1,54 @@
+/* Overview page. Nav tightening lives here, not in map.css. */
+.top nav { gap: 2px; flex-wrap: wrap; }
+.top nav a { padding: 6px 8px; }
+.ov-toc { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 8px 24px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 14px; }
+.ov-toc a { color: var(--accent); text-decoration: none; font-weight: 700; }
+.ov-toc a:hover { text-decoration: underline; }
+.ov-main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 8px 24px 40px; box-sizing: border-box; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.ov { display: grid; grid-template-columns: minmax(0, 46ch) minmax(0, 1fr); gap: 20px 40px; align-items: start; padding: 30px 0 34px; border-bottom: 1px solid var(--line); scroll-margin-top: 44px; }
+.ov:last-child { border-bottom: 0; }
+.ov h1, .ov h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+.ov h3 { font-size: 16px; margin: 6px 0 2px; }
+.ov ul { margin: 0; padding-left: 20px; }
+.ov li { margin: 0 0 9px; }
+.ov-text { min-width: 0; }
+.ov-full, .ov-wide, .ov-cards, .ov-diagram { grid-column: 1 / -1; }
+.ov-fig { margin: 0; min-width: 0; }
+.ov-fig img, .ov-card img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.ov-fig figcaption, .ov-note { font-size: 14px; line-height: 1.4; color: var(--muted); margin: 8px 0 0; }
+.ov-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ov-pair p { margin: 6px 0 0; font-size: 15px; font-weight: 700; }
+.ov-wide { max-width: 560px; }
+.ov-wide > img { max-width: 300px; }
+.ov-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ov-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.ov-card img { max-width: 220px; margin: 0 auto; }
+.ov-card p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.ov-n { position: absolute; top: 8px; left: 8px; z-index: 1; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; text-align: center; line-height: 26px; font-size: 14px; }
+.ov-diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.ov-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.ov-rowlabel { flex: 0 0 100%; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.ov-box { padding: 9px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--canvas); font-size: 15px; }
+.ov-ours .ov-box { background: #E4F3EA; border-color: #8CC4A2; }
+.ov-ours .ov-final { background: #CDEBD8; font-weight: 700; }
+.ov-arrow { font-size: 20px; color: var(--ink-2); }
+.ov-tag { display: inline-block; margin: 6px 0 0; padding: 3px 12px; border-radius: 12px; background: #CDEBD8; color: #14502C; font-weight: 700; font-size: 15px; }
+.ov-link { margin: 14px 0 0; font-weight: 700; }
+.ov-link a { color: var(--accent); }
+.ov-chartfig { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.ov-ct { font-size: 15px !important; font-weight: 700; color: var(--ink) !important; margin: 0 0 6px !important; }
+.ov-open { display: flex; flex-wrap: wrap; gap: 10px; }
+.ov-btn { display: inline-block; padding: 9px 16px; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
+.ov-btn:hover { background: #1b447e; }
+#ov-size { margin-top: 10px; }
+@media (max-width: 900px) {
+  .ov { grid-template-columns: minmax(0, 1fr); }
+  .ov-cards { grid-template-columns: minmax(0, 1fr); }
+  .ov-main { padding: 8px 14px 30px; }
+  .ov-toc { padding: 8px 14px; gap: 4px 12px; }
+  .ov-row .ov-arrow { transform: rotate(90deg); }
+  .top nav a { padding: 5px 6px; font-size: 13px; }
+}
+
+.ov-crop { width: 100%; max-width: 384px; aspect-ratio: 1; overflow: hidden; position: relative; margin: 0 auto; }
+.ov-crop img { position: absolute; width: 200%; max-width: none; height: auto; left: -100%; top: -17.6%; }

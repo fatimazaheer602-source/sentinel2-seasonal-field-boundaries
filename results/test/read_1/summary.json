@@ -1,0 +1,12 @@
+{
+ "code_sha256": "5bf9a9ed3bf3596a3b9ea5f06f30974206c63f8243364698566f72c2afa38ea4",
+ "frozen_sha256": "5582f6e8ad5e45f3e000c6d3df8f62ce87b4c1644e9c93ff7291ba46f5cd0dd4",
+ "guard_failed": {
+  "FR_39672": "MaskIntegrityError: [M6] FR_39672: distance band has at most 2 distinct values (looks binary)"
+ },
+ "h_pred": "c185d32ff67d50b399625f17b1803db21482a5c5e7c3d20d0886e5705eea47b9",
+ "n_empty": 12,
+ "n_scored": 269,
+ "read": 1,
+ "verdict": "SUPPORTED"
+}

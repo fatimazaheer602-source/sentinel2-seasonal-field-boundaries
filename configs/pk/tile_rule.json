@@ -1,0 +1,79 @@
+{
+ "api": "https://earth-search.aws.element84.com/v1",
+ "asset_keys": {
+  "B2": "blue",
+  "B3": "green",
+  "B4": "red",
+  "B8": "nir",
+  "SCL": "scl"
+ },
+ "boundaries": {
+  "file": "data/raw/geoboundaries/PAK_ADM2/geoBoundaries-PAK-ADM2.geojson",
+  "licence": "geoBoundaries gbOpen (check the licence field of the download)",
+  "sha256": "fb910d85daf6eef60cc67fb32a1a568174067dcf6cc5654629c8a06b7328bbb0"
+ },
+ "chip_metres": 2560.0,
+ "chip_pixels": 256,
+ "clear_scl": [
+  2,
+  4,
+  5,
+  6,
+  7
+ ],
+ "collection": "sentinel-2-l2a",
+ "crs": "EPSG:32643",
+ "districts": [
+  "Faisalabad",
+  "Sahiwal",
+  "Okara"
+ ],
+ "green_screen": {
+  "min_clear_fraction": 0.9,
+  "min_ndvi_share": 0.6,
+  "ndvi_min": 0.4,
+  "window": [
+   "2019-02-01",
+   "2019-03-15"
+  ]
+ },
+ "hampel": {
+  "half_window_days": 20,
+  "k_nir": 2.0,
+  "k_red": 3.0
+ },
+ "max_candidates": 30,
+ "min_clear_item": 0.01,
+ "per_district": 2,
+ "pilot": {
+  "asset_check": {
+   "expected": {
+    "B2": "blue",
+    "B3": "green",
+    "B4": "red",
+    "B8": "nir",
+    "SCL": "scl"
+   },
+   "missing": {},
+   "n_items": 104
+  },
+  "collection": "sentinel-2-l2a",
+  "collection_item_counts": {
+   "sentinel-2-c1-l2a": 43,
+   "sentinel-2-l2a": 104
+  },
+  "offset_property": "earthsearch:boa_offset_applied"
+ },
+ "savgol": {
+  "bin_days": 5,
+  "order": 2,
+  "window_bins": 15
+ },
+ "scene_window": [
+  "2019-01-01",
+  "2019-10-31"
+ ],
+ "seed_base": 20261301,
+ "source": "earth-search",
+ "version": 1
+}

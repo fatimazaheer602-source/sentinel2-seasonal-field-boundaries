@@ -1,0 +1,77 @@
+{% extends "fieldmap/base.html" %}
+{% load static %}
+{% block title %}About · Field boundaries from time{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'fieldmap/method.css' %}">
+<script defer src="{% static 'fieldmap/method.js' %}"></script>{% endblock %}
+{% block banners %}{% endblock %}
+{% block content %}
+<div class="m-wrap m-single">
+<main class="m-main prose" id="about">
+  <header class="m-head"><h1>About this demo</h1>
+  <p class="muted">{% if frozen_name %}Settings below are those of the frozen configuration this run was built from (<code>configs/{{ frozen_name }}</code>).{% else %}This run's settings file was not found among the frozen configurations.{% endif %}</p></header>
+<section class="sec">
+  <h2>The method in five lines</h2>
+  <ol>
+    <li>A single satellite image cannot resolve a field border; two adjacent fields with different phenology can.</li>
+    <li>Each pixel carries six NDVI values, recomputed from B8 and B4 of six monthly Sentinel-2 composites (March to August 2019).</li>
+    <li>Segmentation uses those six values as one trajectory, with no labelled training data and no trained model.</li>
+    <li>Parameters are chosen on a validation split (a selection step, never a result) and then frozen before any test read.</li>
+    <li>The pipeline runs offline and writes files; this site only serves them. No image is processed in a request.</li>
+  </ol>
+</section>
+
+<section class="sec">
+  <h2>What each region shows</h2>
+  <h3>France</h3>
+  <p>Parameters were chosen on the French validation split and then frozen. The French test split was read once, after the freeze. Validation layers shown in this demo are selection numbers, never results: the parameters were chosen on those same chips. If a French test layer is loaded, it is labelled as a result, read once.</p>
+  <h3>Austria (transfer and local)</h3>
+  <p>Two parameter sets are shown side by side. The transfer set (arms ending <code>^T</code>) uses the French-frozen settings unchanged. The local set (arms ending <code>^L</code>) re-selects the settings on the Austrian validation split by the same rules as in France. The Austrian test labels were scored once. A first read attempt crashed before any label was fetched, so the read was run again (read 2); only read 2 produced numbers.</p>
+  <p>France and Austria hold mostly large, regular parcels: their numbers validate the pipeline; they do not settle the small-field case the project is about (see Punjab).</p>
+  <h3>Punjab (unscored illustration)</h3>
+  <p>No ground truth exists for the Punjab tiles, so nothing is scored and nothing is a result. The fixed caption is:</p>
+  <blockquote>Unscored illustration, no ground truth. Punjab, Pakistan, 2019: six monthly Sentinel-2 composites built for this demo by an approximation of the AI4Boundaries recipe. Segments from A6 (and the baseline C6) with parameters frozen on French validation; nothing was tuned here and no score exists. The local survey unit, the killa (0.405 ha, about 40 pixels), is below the parcel size the method resolved in France (2% of parcels under 0.5 ha recalled, France test) and in the Slovenian stress chips (1%). The merge threshold's scale on these composites is not validated. Segments may group several fields or split one; nothing here measures which.</blockquote>
+  <p>Validation numbers are selection numbers and test numbers are single reads; neither says how the method performs on fields of a different size or region.</p>
+</section>
+
+<section class="sec">
+  <h2 id="t6">How the settings were chosen</h2>
+  <p class="param-note">Nothing is trained. The only thing chosen with labels is a handful of numeric settings per method, picked on the French validation tiles by one fixed rule (highest pooled field F1 on those tiles, <code>val-F1</code>), then frozen before any test tile was read. The selection scores themselves are not shown here: they are optimistic by construction and are given, clearly labelled, on <a href="{% url 'method' %}{% if run %}?run={{ run.run_id }}{% endif %}#s11a">How it works</a>.</p>
+  {% if param_rows %}<p class="param-note">Settings of the freeze this run was built from (<code>configs/{{ frozen_name }}</code>; its checksum is this run's <code>frozen_sha256</code>). The month is the single month used by the one-date comparison; "configurations searched" is before / after the one allowed grid extension.</p>
+  <p class="param-note"><strong>Key.</strong> N: requested number of superpixels. m0: compactness of the superpixels. &tau;: merge threshold. k: number of clusters (k-means, mixture) or the marker-height factor (watershed). a: smallest piece kept, in pixels. &sigma;: width of a smoothing step.</p>
+  <figure class="tbl"><div class="table-scroll"><table class="data">
+    <thead><tr><th>Arm</th><th>What it is</th><th>N</th><th>m0</th><th>tau</th><th>Month</th><th>Other settings</th><th>How chosen</th><th>Configurations searched</th></tr></thead>
+    <tbody>{% for r in param_rows %}{% if r.header %}<tr class="grp"><td colspan="9">{{ r.header }}</td></tr>{% else %}<tr><td><a href="{% url 'method' %}{% if run %}?run={{ run.run_id }}{% endif %}#s5-4">{{ r.arm }}</a></td><td>{{ r.what }}</td><td class="n">{{ r.N }}</td><td class="n">{{ r.m0 }}</td><td class="n">{{ r.tau }}</td><td>{{ r.month }}</td><td>{{ r.other }}</td><td>{{ r.mechanism }}</td><td class="n">{{ r.searched }}</td></tr>{% endif %}{% endfor %}</tbody>
+  </table></div></figure>
+  {% elif is_austria %}<p class="muted">Austria has two sets of settings. Transfer (T) arms reuse the French settings unchanged: they are the table shown on the French run's About page. Local (L) arms had their settings re-chosen on the Austrian validation tiles by the same fixed rule; those selection scores are not reported.</p>
+  {% else %}<p class="muted">The freeze for this run was not found among the French freeze files, so no settings table is shown. For Austria, the local (L) arms were re-chosen on the Austrian validation tiles by the same rule; those selection scores are not reported.</p>{% endif %}
+
+</section>
+
+<section class="sec">
+  <h2 id="t7">Every label read is logged</h2>
+  {% if touch %}
+  <p class="param-note">The labels (declared field outlines) are read only to choose settings and to score. Every read is recorded in <code>configs/label_touch.json</code> in the submission. This page shows only the totals: {{ touch.total }} recorded label reads.</p>
+  <figure class="tbl"><figcaption>Label reads by split</figcaption><div class="table-scroll"><table class="data">
+    <thead><tr><th>Split</th><th>Label reads</th></tr></thead>
+    <tbody>{% for name, n in touch.by_split %}<tr><td>{{ name }}</td><td class="n">{{ n }}</td></tr>{% endfor %}</tbody>
+  </table></div></figure>
+  <figure class="tbl"><figcaption>Label reads by purpose</figcaption><div class="table-scroll"><table class="data">
+    <thead><tr><th>Purpose</th><th>Label reads</th></tr></thead>
+    <tbody>
+      <tr><td>Informed a choice (a setting, a grid, a rule or a decision to continue)</td><td class="n">{{ touch.chose }}</td></tr>
+      <tr><td>Nothing chosen (exclusion, disclosure, checking, display or reporting only)</td><td class="n">{{ touch.none }}</td></tr>
+    </tbody>
+  </table></div></figure>
+  {% else %}<p class="muted"><code>configs/label_touch.json</code> is missing or empty.</p>{% endif %}
+
+</section>
+
+<section class="sec">
+  <h2>Attribution and licences</h2>
+  <p>Imagery and reference parcels: AI4Boundaries (d'Andrimont et al., 2023, Earth Syst. Sci. Data 15, 317–329). Contains modified Copernicus Sentinel-2 data (2019). Reference parcels are farmer declarations. Dataset licence: CC BY 4.0, as recorded by the dataset paper.</p>
+  <p>Satellite basemap: Esri World Imagery (present-day imagery, not 2019), Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community. Aerial photo basemaps, offered only on runs they cover and present-day, not 2019: France, &copy; <a href="https://www.ign.fr/">IGN</a> aerial photographs (Licence Ouverte); Austria, Datenquelle: <a href="https://basemap.at/">basemap.at</a> (CC BY 4.0). Street basemap: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. OSM data is ODbL; the tiles are used under the OSMF tile usage policy (light, local demo use). Map library: Leaflet 1.9.4, BSD 2-Clause (licence file shipped in <code>static/fieldmap/vendor/leaflet/</code>).</p>
+  <p>Training code and pretrained models: N/A by design.</p>
+</section>
+</main>
+</div>
+{% endblock %}

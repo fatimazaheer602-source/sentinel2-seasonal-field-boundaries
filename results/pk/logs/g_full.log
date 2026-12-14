@@ -1,0 +1,19 @@
+{
+ "bytes": 233553615,
+ "minutes": 47.05,
+ "tiles": {
+  "Faisalabad": [
+   "PK_11",
+   "PK_12"
+  ],
+  "Sahiwal": [
+   "PK_21",
+   "PK_22"
+  ],
+  "Okara": [
+   "PK_31",
+   "PK_32"
+  ]
+ }
+}
+exit 0

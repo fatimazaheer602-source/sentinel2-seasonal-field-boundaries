@@ -1,0 +1,50 @@
+<div id="start" class="start" data-open="{% if show_start %}1{% else %}0{% endif %}" role="dialog" aria-modal="true" aria-labelledby="start-title">
+  <div class="start-sheet">
+    <button type="button" class="start-close" id="start-close" aria-label="Close region chooser">&times;</button>
+    <div class="start-left">
+      <h1 id="start-title">Field boundaries from time</h1>
+      <p class="lede">One satellite image often cannot show where one field ends and the next begins. A season of images can: neighbouring crops green up and are harvested at different times. This map shows fields found from six monthly Sentinel-2 images of 2019, with no labelled training data and no trained model.</p>
+      <div class="scores-box">
+        <h2>What the scores say</h2>
+        <p>Test tiles, each set scored once, after the settings were frozen.</p>
+        <ul>
+          <li>France: six months found fields better than the single month selected on validation (July): field F1 +0.1432 (unmasked +0.1030), 269 test tiles.</li>
+          <li>Austria, with the French settings: the same gain held, +0.1035 (unmasked +0.0682), 280 test tiles.</li>
+          <li>Overall the method finds few fields: field F1 0.2840 (unmasked 0.1988) on the French test tiles; 6,508 of 28,888 scored declared fields were found.</li>
+          <li>Fields under 0.5 ha were almost never found: recall 0.0197 (France test).</li>
+        </ul>
+        <p class="foot">F1 runs from 0 to 1: 1 means every declared field was found and nothing extra was drawn. A predicted field counts as found when it overlaps a declared field by more than half. The unmasked score also counts predicted fields outside declared farmland as errors. The large, regular French and Austrian fields validate the pipeline; they do not settle the small-field case (see Punjab).</p>
+      </div>
+      <h2 class="how">How to use it</h2>
+      <ol class="how-list">
+        <li>Choose a region <span class="wide-only">on the right</span><span class="narrow-only">below</span>.</li>
+        <li>Click a yellow dot to open one satellite tile.</li>
+        <li>Choose &ldquo;Side by side&rdquo; to compare two layers on linked maps; click any field for details.</li>
+      </ol>
+      <p class="how-more"><a class="btn" href="{% url 'method' %}">How it works: the data, the maths, the scores and what could be improved</a></p>
+    </div>
+    <div class="start-right">
+      {% for r in regions %}
+      <section class="entry{% if not r.available %} off{% elif r.entries|length == 1 %} single{% endif %}" aria-label="{{ r.title }}">
+        <div class="thumb-col">
+          <div class="thumb">{% if r.available and r.entries.0.thumb %}<img src="{{ r.entries.0.thumb }}" alt="Satellite image of tile {{ r.entries.0.thumb_id }}, July 2019" loading="lazy">{% endif %}</div>
+          {% if r.available and r.entries.0.thumb %}<div class="thumb-cap">Tile {{ r.entries.0.thumb_id }}, the first tile with map layers, by id (not chosen by score)</div>{% endif %}
+        </div>
+        <div class="entry-text">
+          <h3>{{ r.title }}</h3>
+          {% if r.key == 'fr' %}<p>Satellite tiles of 2.56 km from farmland across France, where farmers declare their fields. Compare the fields our method found with the declared ones.</p>
+          {% elif r.key == 'at' %}<p>Satellite tiles of 2.56 km from Austrian farmland, scored once. Switch between the settings chosen in France and settings re-chosen in Austria.</p>
+          {% elif r.key == 'pk' %}<p>{% if r.available %}{{ r.entries.0.n_tiles }} tiles{% else %}Tiles{% endif %} of 2.56 km in Punjab, Pakistan, where many fields are under half a hectare: smaller than the method could resolve in France.</p>
+          {% else %}<p>{% if r.available %}{{ r.entries|length }} area{{ r.entries|length|pluralize }}{% else %}Areas{% endif %} of 10.24 km, each 16 tiles side by side{% if r.available %}: {{ block_labels }}{% endif %}. The method ran tile by tile, so fields are cut at straight seams every 2.56 km, and neighbours with similar greenness merge.</p>{% endif %}
+          {% if r.available %}
+            {% if r.outlines %}<p class="fact">Declared fields to compare: yes. {{ r.entries.0.n_layers }} of {{ r.entries.0.n_tiles }} tiles have map layers.</p>
+            {% elif r.key == 'pk' %}<p class="fact">Declared fields to compare: no. No ground truth exists, so nothing is scored.</p>
+            {% else %}<p class="fact">Declared fields to compare: no. Nothing is scored.</p>{% endif %}
+            <div class="entry-links">{% for e in r.entries %}<a class="btn primary" href="{{ e.url }}">{{ e.label }}</a>{% endfor %}</div>
+          {% else %}<p class="fact">Not loaded yet.</p>{% endif %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</div>

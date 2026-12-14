@@ -1,0 +1,12 @@
+{
+ "area_km2": 3611.0,
+ "at_most_percent": 1.4,
+ "matches_decision_15": true,
+ "n_test": 282,
+ "n_tiles": 551,
+ "n_val": 269,
+ "percent": 1.3524470411985021,
+ "rounding": "at_most_percent = ceiling of percent to one decimal (1.3524 -> 1.4); percent is printed to 2 dp",
+ "tile_km2": 6.5536,
+ "uaa_km2": 267000.0
+}

@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field boundaries from time: detailed explainer</title>
+<style>
+:root{--paper:#f5f0e4;--card:#fffdf7;--ink:#2a2822;--mute:#6b6556;--line:#d9cfb8;--soil:#7a5c3a;--wheat:#d9b45a;--navy:#1f3a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(160deg,#16303f,#1f3a4d 60%,#2c4a3c);color:#f3ecd9;padding:44px 0 36px}
+header.hero h1{font-size:clamp(22px,3.2vw,34px)}
+header.hero .wt{color:#d9b45a;font-size:14px;letter-spacing:.04em;margin-top:6px}
+header.hero p{max-width:780px;margin:16px 0 0;font-size:18px;color:#e6dec8}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(245,240,228,.95);border-bottom:1px solid var(--line);padding:6px 0;font-size:13px}
+nav.toc .wrap{display:flex;gap:4px 12px;flex-wrap:wrap}
+nav.toc a{color:var(--soil);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{padding:38px 0 8px}
+section h2{font-size:26px}
+.num{display:inline-block;background:var(--soil);color:#fff;border-radius:50%;width:32px;height:32px;text-align:center;line-height:32px;font:600 16px system-ui;margin-right:10px;vertical-align:3px}
+.lead{color:var(--mute);margin:8px 0 18px;max-width:820px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:0 1px 2px rgba(60,40,10,.06);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.gridh{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.grid2,.gridh,.grid3{grid-template-columns:1fr}}
+.fig{position:relative}
+canvas{scroll-margin-top:60px;display:block;width:100%;height:auto;border-radius:6px;background:#1b2024;touch-action:pan-y}
+.tag{position:absolute;top:8px;left:8px;background:rgba(20,18,12,.72);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;pointer-events:none}
+.stg{position:absolute;right:8px;top:8px;background:rgba(255,253,247,.92);color:#2a2822;font-size:13px;font-weight:600;padding:3px 10px;border-radius:10px;pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+button,select{font:inherit;font-size:14px;border:1px solid #b9ad92;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+button:hover{background:#f1e9d4}
+button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--soil)}
+.cap{font-size:13.5px;color:var(--mute);margin-top:8px}
+.thesis{border-left:4px solid var(--wheat);padding:6px 14px;margin:14px 0 0;font-family:Georgia,serif;font-size:18px;background:#fbf4de}
+.legend{display:inline-flex;flex-wrap:wrap;gap:14px;font-size:13.5px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips span,.chips button{font-size:12.5px;padding:2px 10px;border-radius:12px;background:#ece3cd;color:#6b6556;border:0}
+.chips span.on,.chips button.on{background:var(--navy);color:#fff}
+.meter{height:10px;background:#e8dfc8;border-radius:5px;overflow:hidden;flex:1;min-width:120px}
+.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9b45a,#0072B2)}
+.demo{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);border:1px solid #9c917a;border-radius:10px;overflow:hidden;background:#fff}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.demo .top{grid-column:1/-1;background:var(--navy);color:#f3ecd9;padding:8px 14px;display:flex;gap:14px;align-items:center;font-size:14px;flex-wrap:wrap}
+.demo .top b{font-family:Georgia,serif}
+.banner{grid-column:1/-1;background:#fff3c4;color:#4a3b00;border-bottom:1px solid #e0cd7a;padding:7px 14px;font-size:13.5px;min-height:34px}
+.mapwrap{position:relative;background:#222}
+.mapwrap canvas{border-radius:0;cursor:grab}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:1px}
+.zoom button{width:30px;height:30px;padding:0;font-size:18px;border-radius:3px;border:1px solid #888}
+.attr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.8);font-size:10.5px;padding:1px 6px;color:#333}
+.fly{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(20,30,40,.85);color:#fff;font-size:13px;padding:4px 14px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.panel{padding:12px 14px;background:#faf7ee;font-size:14px;border-left:1px solid #d6ccb2}
+.panel h3{margin:10px 0 4px;font:600 13px system-ui;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.panel h3:first-child{margin-top:0}
+.panel label{display:block;margin:3px 0}
+.panel input:disabled+span{color:#999}
+pre{background:#1e2a33;color:#dfe8ee;padding:14px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.5;margin:0}
+.str{color:#f0c987}
+.rtag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:10px;background:#e6efe0;color:#35592d;margin-bottom:6px}
+.rtag.u{background:#f6e6cf;color:#7a4a12}
+/* flow */
+svg text{font:14px system-ui;fill:#2a2822}
+.nd rect{fill:#fffdf7;stroke:#b9ad92;stroke-width:1.5;transition:all .3s}
+.nd.lit rect{fill:#dcebf5;stroke:#1f3a4d;stroke-width:3}
+.nd.warn rect{fill:#fbe9c9;stroke:#a76a14;stroke-width:3}
+.nd.lit text,.nd.warn text{font-weight:600}
+.ar{stroke:#9c917a;stroke-width:2.5;fill:none;marker-end:url(#ah)}
+.ar.lit{stroke:#1f3a4d;stroke-width:4}
+.ar.dash{stroke-dasharray:7 6}
+/* poster */
+.poster{background:#fff;border:1px solid #b9ad92;border-radius:6px;overflow:hidden;max-width:760px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.poster .hd{background:#1d2f66;color:#fff;padding:12px 16px}
+.poster .hd b{font:600 15px Georgia,serif;display:block}
+.poster .hd small{opacity:.8;font-size:11px}
+.poster .abs{margin:8px;padding:8px;border:1px dashed #9aa;font-size:12px;color:#667;text-align:center}
+.poster .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 8px}
+.poster .tiles div{border:1px dashed #9aa;border-radius:4px;padding:6px;text-align:center;font-size:12px;color:#667}
+.poster .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
+@media(max-width:700px){.poster .cols{grid-template-columns:1fr 1fr}}
+.poster .pn{margin-bottom:8px;opacity:0;transform:translateY(8px);transition:all .5s}
+.poster.in .pn{opacity:1;transform:none}
+.poster .pn h4{margin:0;padding:3px 6px;font:600 11.5px system-ui;color:#fff}
+.poster .pn.a h4{background:#1b8a8a}.poster .pn.b h4{background:#6b3fa0}
+.poster .pn div{border:1px dashed #9aa;border-top:0;padding:8px 6px;font-size:11.5px;color:#667;min-height:64px}
+.poster .ft{background:#1d2f66;color:#fff;font-size:11px;padding:5px 12px}
+footer{margin:40px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Spatiotemporal Superpixel Clustering for Agricultural Field Boundary Delineation from Multi-Temporal Satellite Imagery</h1>
+<div class="wt">(working title)</div>
+<p>A detailed, animated walk through the project. Everything on this page is a synthetic, procedurally generated illustration. It contains no real imagery, no project data and no results. Each animation starts when it scrolls into view and has play, pause and a scrubber.</p>
+</div></header>
+<nav class="toc"><div class="wrap"><a href="#s1">1 Orbit</a><a href="#s2">2 Clouds</a><a href="#s3">3 NDVI</a><a href="#s4">4 One image fails</a><a href="#s5">5 Superpixels</a><a href="#s6">6 Merging</a><a href="#s7">7 Other methods</a><a href="#s8">8 Checking</a><a href="#s9">9 No training</a><a href="#s10">10 Regions</a><a href="#s11">11 Demo</a><a href="#s12">12 Poster</a></div></nav>
+
+<main class="wrap">
+<section id="s1">
+<h2><span class="num">1</span>From orbit to a field</h2>
+<p class="lead">Sentinel-2 satellites sweep a strip about 290 km wide along their orbit. Zoom in far enough and the picture is a grid of 10 m pixels. Each pixel is one measurement.</p>
+<div class="card"><div class="fig"><canvas id="c1" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="s1stg">Orbit</span></div>
+<div class="ctl"><button id="p1">Pause</button><input type="range" id="t1" min="0" max="1000" value="0" aria-label="Progress"></div>
+<div class="cap" id="s1cap"></div></div>
+</section>
+
+<section id="s2">
+<h2><span class="num">2</span>Clouds and monthly composites</h2>
+<p class="lead">One pass is often spoiled by cloud. A monthly composite is built from several passes: mask the cloud and its shadow, then take the median of what is left. We use six composites, March to August.</p>
+<div class="card"><div class="fig"><canvas id="c2" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="s2stg">March</span></div>
+<div class="ctl"><button id="p2">Pause</button><input type="range" id="t2" min="0" max="1000" value="0" aria-label="Progress"><div class="chips" id="m2" style="margin:0"></div></div>
+<div class="cap" id="s2cap"></div></div>
+</section>
+
+<section id="s3">
+<h2><span class="num">3</span>NDVI: how green is a pixel?</h2>
+<p class="lead">Healthy leaves absorb red light and reflect near-infrared. The ratio below turns two bands into one greenness number. Click the picture to try another pixel.</p>
+<div class="card"><div class="fig"><canvas id="c3" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="s3stg">Two bands</span></div>
+<div class="ctl"><button id="p3">Pause</button><input type="range" id="t3" min="0" max="1000" value="0" aria-label="Progress"></div>
+<div class="cap">The numbers in the worked example are illustrative values derived from a synthetic pixel.</div></div>
+<div class="card"><div class="fig"><canvas id="c3b" width="1152" height="560"></canvas><span class="tag">Illustration (synthetic), not real data</span></div>
+<div class="ctl"><button id="p3b">Pause</button></div>
+<div class="cap">Crop calendars: each crop has its own NDVI curve through the season. Winter wheat greens early and is gone by July. Maize and potato come late. Grass stays green.</div></div>
+</section>
+
+<section id="s4">
+<h2><span class="num">4</span>Why one image is not enough</h2>
+<p class="lead">Two neighbouring fields can look identical on one date, and the pixels along their edge are a blend of both. Only the months tell them apart.</p>
+<div class="card"><div class="gridh">
+<div class="fig"><canvas id="c4a" width="768" height="512"></canvas><span class="tag">Illustration (synthetic)</span><span class="stg">One image: July</span></div>
+<div class="fig"><canvas id="c4b" width="768" height="512"></canvas><span class="tag">Illustration (synthetic)</span><span class="stg" id="s4stg">March</span></div></div>
+<div class="ctl"><button id="p4">Pause</button><input type="range" id="t4" min="0" max="1000" value="0" aria-label="Progress"><span style="font-size:13px">Difference between the two fields</span><div class="meter"><b id="gm"></b></div></div>
+<div class="cap" id="s4cap"></div></div>
+<p class="thesis">A single image cannot resolve a field border; two adjacent fields with different phenology can.</p>
+<div class="card" style="margin-top:14px"><div class="fig"><canvas id="c4c" width="1152" height="640"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg">Mixed pixels</span></div>
+<div class="ctl"><button id="p4c">Pause</button><input type="range" id="t4c" min="0" max="1000" value="0" aria-label="Progress"></div>
+<div class="cap" id="s4ccap">At a field edge, one 10 m pixel covers parts of two fields, so its colour is a blend. This is one reason boundaries are hard to find.</div></div>
+</section>
+
+<section id="s5">
+<h2><span class="num">5</span>Step 1: superpixels (SLIC)</h2>
+<p class="lead">SLIC cuts the picture into small regions of similar pixels. It works like k-means: seeds on a grid claim nearby pixels that look alike over all six months, then move to the centre of their pixels. Repeat a few times.</p>
+<div class="card"><div class="fig"><canvas id="c5" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="s5stg">Iteration 0</span></div>
+<div class="ctl"><button id="p5">Pause</button><input type="range" id="t5" min="0" max="1000" value="0" aria-label="Progress"></div>
+<div class="ctl"><span style="font-size:13px">Compactness: hug the colour edges</span><input type="range" id="m5" min="0" max="1000" value="350" aria-label="Compactness"><span style="font-size:13px">compact blobs</span></div>
+<div class="cap" id="s5cap"></div></div>
+</section>
+
+<section id="s6">
+<h2><span class="num">6</span>Step 2: merging (Ward on a region adjacency graph)</h2>
+<p class="lead">Each superpixel is a node, and neighbours are joined by an edge. The cheapest pair to join goes first. The cost is how much the variation inside the merged region grows. A threshold tau stops the merging.</p>
+<div class="card"><div class="fig"><canvas id="c6" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span><span class="stg" id="s6stg">Merging</span></div>
+<div class="ctl"><button id="p6">Pause</button><span style="font-size:13px">tau low</span><input type="range" id="t6" min="0" max="1000" value="0" aria-label="Threshold tau"><span style="font-size:13px">tau high</span></div>
+<div class="cap" id="s6cap"></div></div>
+</section>
+
+<section id="s7">
+<h2><span class="num">7</span>Other methods on the same scene</h2>
+<p class="lead">How do simpler ideas do on the same synthetic landscape? Qualitative only: no scores here.</p>
+<div class="card"><div class="fig"><canvas id="c7" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span></div>
+<div class="ctl"><button id="p7">Pause</button><input type="range" id="t7" min="0" max="1000" value="0" aria-label="Progress"></div>
+<div class="cap"><b>A1</b>: one July image only; the look-alike border is missed. <b>Edge baseline</b>: a bright edge map, thresholded into lines that have gaps and stray bits. <b>Pixel clustering</b> (k-means style): speckled, and fields are split by variation inside them. <b>Ours</b>: superpixels, then merging over six months.</div></div>
+<div class="card"><div class="fig"><canvas id="c7f" width="1152" height="384"></canvas><span class="tag">Illustration (synthetic)</span></div>
+<div class="cap">Floors: a plain grid, and plain superpixels with no merging, are sanity checks. A real method has to be clearly better than doing almost nothing.</div></div>
+</section>
+
+<section id="s8">
+<h2><span class="num">8</span>How we check it</h2>
+<p class="lead">Concepts only, on toy shapes. Any value shown on this page is a toy example, not a result.</p>
+<div class="card"><div class="fig"><canvas id="c8a" width="1152" height="576"></canvas><span class="tag">Toy example (synthetic)</span><span class="stg" id="s8astg">Boundary matching</span></div>
+<div class="ctl"><button id="p8a">Pause</button><input type="range" id="t8a" min="0" max="1000" value="0" aria-label="Progress"></div>
+<div class="cap">Pixel level: a predicted line counts as right if it lies within a small buffer around the reference line. Blue is inside the buffer, yellow is outside it (extra), orange is a reference line the prediction missed.</div></div>
+<div class="card"><div class="fig"><canvas id="c8b" width="1152" height="576"></canvas><span class="tag">Toy example (synthetic)</span><span class="stg" id="s8bstg">Field matching</span></div>
+<div class="ctl"><button id="p8b">Pause</button><input type="range" id="t8b" min="0" max="1000" value="0" aria-label="Progress"></div>
+<div class="cap">Field level: two shapes match by overlap, intersection over union (IoU). Over-segmentation cuts one field into pieces; under-segmentation fuses several fields into one.</div></div>
+<div class="card"><div class="fig"><canvas id="c8c" width="1152" height="768"></canvas><span class="tag">Illustration (synthetic), not real data</span></div>
+<div class="ctl" id="cmodes"><button id="cpl">Pause sweep</button><button data-m="pred">Prediction</button><button data-m="ref">Reference</button><button data-m="both" class="on">Both</button><span id="clegend"></span></div>
+<div class="cap">Drag the divider: picture on the left, boundaries on the right. In "Both", mismatches pulse.</div></div>
+</section>
+
+<section id="s9">
+<h2><span class="num">9</span>No training, honest tuning</h2>
+<p class="lead">No labels are used to train anything. The few settings are chosen without looking at the test set.</p>
+<div class="card"><svg id="flow" viewBox="0 0 1000 430" width="100%" role="img" aria-label="Flow diagram">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b6556"/></marker></defs>
+<g class="nd" id="f1"><rect x="10" y="60" width="200" height="70" rx="10"/><text x="110" y="90" text-anchor="middle">6 monthly images</text><text x="110" y="112" text-anchor="middle">(no labels)</text></g>
+<g class="nd" id="f2"><rect x="280" y="60" width="200" height="70" rx="10"/><text x="380" y="90" text-anchor="middle">Superpixels</text><text x="380" y="112" text-anchor="middle">(SLIC)</text></g>
+<g class="nd" id="f3"><rect x="550" y="60" width="200" height="70" rx="10"/><text x="650" y="90" text-anchor="middle">Merge neighbours</text><text x="650" y="112" text-anchor="middle">(Ward, threshold tau)</text></g>
+<g class="nd" id="f4"><rect x="800" y="60" width="190" height="70" rx="10"/><text x="895" y="90" text-anchor="middle">Field boundaries</text><text x="895" y="112" text-anchor="middle">(GeoJSON)</text></g>
+<path class="ar" id="a1" d="M210 95H278"/><path class="ar" id="a2" d="M480 95H548"/><path class="ar" id="a3" d="M750 95H798"/>
+<g class="nd" id="f5"><rect x="250" y="250" width="230" height="70" rx="10"/><text x="365" y="280" text-anchor="middle">Validation chips</text><text x="365" y="302" text-anchor="middle">pick the settings</text></g>
+<g class="nd" id="f6"><rect x="520" y="250" width="230" height="70" rx="10"/><text x="635" y="280" text-anchor="middle">Label-free rule</text><text x="635" y="302" text-anchor="middle">pick the settings</text></g>
+<path class="ar" id="a4" d="M365 250V190Q365 150 400 138"/><path class="ar" id="a5" d="M635 250V190Q635 150 650 134"/>
+<g class="nd warn" id="f7"><rect x="780" y="250" width="210" height="70" rx="10"/><text x="885" y="280" text-anchor="middle">Test split: closed</text><text x="885" y="302" text-anchor="middle">read once, at the end</text></g>
+<path class="ar dash" id="a6" d="M895 250V134"/>
+<g class="nd" id="f8"><rect x="10" y="350" width="980" height="56" rx="10"/><text x="500" y="384" text-anchor="middle" style="font-weight:600">Nothing is trained and no labels are used for training. Settings are fixed before the single test read.</text></g>
+</svg>
+<div class="ctl"><button id="p9">Pause</button></div></div>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>Three regions</h2>
+<p class="lead">France is the main study. Austria tests whether the French settings travel, plus local tuning. Punjab has no labels, so it is a qualitative stress test with small, fragmented plots.</p>
+<div class="grid3">
+<div class="card"><span class="rtag">Scored</span><div class="fig"><canvas id="r1" width="768" height="512"></canvas><span class="tag">Illustration (synthetic)</span></div><div class="cap"><b>France</b>: large parcels, hedgerows, farmsteads.</div></div>
+<div class="card"><span class="rtag">Scored: transfer and local tuning</span><div class="fig"><canvas id="r2" width="768" height="512"></canvas><span class="tag">Illustration (synthetic)</span></div><div class="cap"><b>Austria</b>: mixed parcels, more woodland and streams.</div></div>
+<div class="card"><span class="rtag u">Not scored: qualitative stress test</span><div class="fig"><canvas id="r3" width="768" height="512"></canvas><span class="tag">Illustration (synthetic)</span></div><div class="cap"><b>Punjab</b>: tiny plots, tree rows on field bunds, a village, brick kilns, a canal.</div></div>
+</div>
+<div class="ctl"><button id="rg">Show the 10 m pixels</button><span class="cap" style="margin:0">Many Punjab plots are only a few pixels wide, so a pixel often covers more than one plot.</span></div>
+</section>
+
+<section id="s11">
+<h2><span class="num">11</span>The demo endpoint</h2>
+<p class="lead">A mock of the web demo (Django + Leaflet). Switch the region and the map flies there. Zoom in and the 10 m pixels appear.</p>
+<div class="demo">
+ <div class="top"><b>Field boundary demo</b><span>Region</span>
+  <select id="reg"><option>France</option><option>Austria</option><option>Punjab</option></select>
+  <span style="opacity:.75">Arm</span><select id="arm"><option>A6</option><option>A1</option></select></div>
+ <div class="banner" id="banner"></div>
+ <div class="mapwrap"><canvas id="cd" width="1152" height="768"></canvas>
+  <div class="zoom"><button id="zi">+</button><button id="zo">&minus;</button></div>
+  <span class="tag" style="left:8px;top:8px;bottom:auto">Illustration (synthetic), not real data</span>
+  <div class="fly" id="fly"></div><div class="attr">Leaflet (mock) | synthetic imagery</div></div>
+ <div class="panel"><h3>Layers</h3>
+  <label><input type="checkbox" id="l-pred" checked> <span>Predicted boundaries</span></label>
+  <label><input type="checkbox" id="l-ref"> <span id="l-ref-t">Reference parcels</span></label>
+  <label><input type="checkbox" id="l-ndvi"> <span>NDVI composite</span></label>
+  <div class="ctl" style="margin:2px 0 4px"><input type="range" id="l-m" min="0" max="5" value="0" aria-label="NDVI month"><output id="l-mo">2019-03-01</output></div>
+  <label><input type="checkbox" id="l-cov"> <span>Chip footprints (coverage)</span></label>
+  <h3>Chip-level numbers</h3><div id="scores" class="cap" style="margin:0">[scores appear here for labelled chips]</div></div>
+</div>
+<div class="cap">Banner wording is copied from the project's own banner definitions. The France line shown is the validation-split one. With both reference and prediction on, lines are blue (agree), orange (missed), yellow (extra).</div>
+<div class="card" style="margin-top:14px"><b>One feature a boundary layer returns</b> (fake coordinates and values; property names follow the exporter)
+<pre style="margin-top:8px">{
+  "type": "Feature",
+  "geometry": { "type": "Polygon", "coordinates": [[[73.100, 31.200], [73.103, 31.200], [73.103, 31.203], [73.100, 31.203], [73.100, 31.200]]] },
+  "properties": {
+    "chip_id": <span class="str">"PK_0001"</span>, "split": <span class="str">"unlabelled"</span>, "arm": <span class="str">"A6"</span>, "label": 17,
+    "area_px": 140, "area_ha": 1.4,
+    "touches_frame": false,
+    "status": <span class="str">"none"</span>, "matched_ref": null, "iou": null, "best_for_refs": null, "under_seg": false,
+    "ndvi_mean": [0.31, 0.44, 0.62, 0.55, 0.28, 0.20]   // one value per month
+  }
+}</pre></div>
+</section>
+
+<section id="s12">
+<h2><span class="num">12</span>Poster preview</h2>
+<p class="lead">A thumbnail of the planned poster layout. Boxes in square brackets are placeholders.</p>
+<div class="poster" id="poster">
+ <div class="hd"><b>Spatiotemporal Superpixel Clustering for Agricultural Field Boundary Delineation (working title)</b><small>[authors, programme, supervisor]</small></div>
+ <div class="abs">[abstract: one paragraph]</div>
+ <div class="tiles"><div>[key number]</div><div>[key number]</div><div>[key number]</div><div>[key number]</div></div>
+ <div class="cols">
+  <div><div class="pn a"><h4>1 Introduction</h4><div>[diagram: one image vs six months]</div></div><div class="pn b"><h4>2 Objectives</h4><div>[bullets]</div></div><div class="pn a"><h4>Where the numbers come from</h4><div>[coverage map]</div></div></div>
+  <div><div class="pn b"><h4>3 Theory</h4><div>[equations: NDVI, SLIC distance, Ward cost]</div></div><div class="pn a"><h4>4 Methodology</h4><div>[workflow diagram, settings table]</div></div></div>
+  <div><div class="pn b"><h4>5 Key results</h4><div>[metric table]<br>[boundary figure]</div></div><div class="pn a"><h4>Does it travel?</h4><div>[France vs Austria sentences]</div></div></div>
+  <div><div class="pn b"><h4>Where it is needed</h4><div>[Punjab tile: true colour, NDVI strip, segments]</div></div><div class="pn a"><h4>7 Conclusions, 8 Limits</h4><div>[bullets]</div></div><div class="pn b"><h4>References</h4><div>[about 8 entries]</div></div></div>
+ </div>
+ <div class="ft">[date, event, programme, class]</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+Data: Sentinel-2 monthly composites via AI4Boundaries (France, Austria; 10 m pixels, 256x256 chips); Sentinel-2 for Punjab (no labels). Stack: Python, scikit-image, scikit-learn; Django + Leaflet. All imagery on this page is synthetic illustration.
+</div></footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash2(ix,iy,s){let h=Math.imul(ix,374761393)+Math.imul(iy,668265263)+Math.imul(s,1274126177);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function vnoise(x,y,s){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);const a=hash2(ix,iy,s),b=hash2(ix+1,iy,s),c=hash2(ix,iy+1,s),d=hash2(ix+1,iy+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const MONTHS=["March","April","May","June","July","August"],MS=["Mar","Apr","May","Jun","Jul","Aug"];
+const MSTATE=["Mostly bare soil, winter crops starting","Winter crops greening, rapeseed in flower","Winter crops at their peak","Summer crops emerging, cereals ripening","Summer crops at peak, cereals golden or cut","Harvest: stubble, ripe and dying crops"];
+const LUT=(()=>{const st=[[0,[122,92,58]],[.25,[200,178,122]],[.45,[214,210,122]],[.65,[127,176,74]],[.85,[47,122,47]],[1,[20,80,42]]];const L=new Uint8Array(768);for(let i=0;i<256;i++){const v=i/255;let k=0;while(k<st.length-2&&v>st[k+1][0])k++;const a=st[k],b=st[k+1],f=clamp((v-a[0])/(b[0]-a[0]),0,1);for(let c=0;c<3;c++)L[i*3+c]=a[1][c]+(b[1][c]-a[1][c])*f}return L})();
+/* crops: n = NDVI by month (Mar..Aug), c = true colour by month, row = row contrast */
+const CROPS={
+ wheat:{n:[.40,.65,.85,.70,.28,.18],c:[100,104,62,84,120,54,66,128,48,160,156,72,212,182,96,186,160,104],row:.03},
+ rapeseed:{n:[.50,.80,.70,.28,.20,.18],c:[92,118,60,196,184,56,150,150,52,150,130,70,160,140,92,178,150,104],row:.03},
+ grass:{n:[.55,.62,.66,.64,.60,.58],c:[96,118,70,88,128,62,78,132,56,86,130,58,96,124,60,100,118,66],row:0},
+ maize:{n:[.15,.18,.30,.62,.85,.82],c:[122,94,68,118,92,66,110,104,66,76,112,52,38,98,40,44,100,42],row:.12},
+ sunflower:{n:[.12,.14,.28,.62,.78,.45],c:[120,92,66,116,90,64,100,100,60,70,112,50,206,172,36,128,112,60],row:.10},
+ potato:{n:[.12,.15,.35,.72,.85,.45],c:[120,94,68,116,90,64,88,110,60,58,112,46,38,98,40,128,112,64],row:.12},
+ beet:{n:[.15,.22,.50,.76,.80,.72],c:[118,92,66,112,100,64,84,118,56,60,118,48,52,112,46,60,110,50],row:.10},
+ barley:{n:[.18,.55,.80,.52,.24,.16],c:[112,100,66,84,120,54,70,126,50,190,172,86,208,178,98,184,160,104],row:.03},
+ soy:{n:[.14,.16,.30,.55,.78,.70],c:[122,94,68,120,92,66,112,102,66,92,118,60,56,116,48,70,114,52],row:.09},
+ rice:{n:[.10,.12,.20,.50,.80,.88],c:[148,124,90,150,128,92,140,130,100,110,124,96,74,130,60,58,128,52],row:.02},
+ cotton:{n:[.12,.14,.25,.45,.70,.80],c:[150,126,92,148,124,90,130,120,80,104,126,64,76,124,56,70,120,52],row:.08}};
+const curveAt=(c,t)=>{const i=Math.min(4,Math.floor(t)),f=t-i;return c[i]+(c[i+1]-c[i])*f};
+/* kind codes: 0 field, 1 road, 2 river, 3 wood, 4 farmstead, 5 village, 6 brick kiln */
+
+function genScene(o){
+ const TS=3,W=96,H=64,P=W*H,TW=W*TS,TH=H*TS,N=TW*TH,r=mulberry32(o.seed);
+ const cols=Math.max(2,Math.round(Math.sqrt(o.n*W/H))),rows=Math.max(2,Math.ceil(o.n/cols)),cw=W/cols,ch=H/rows,sd=[];
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=r()*Math.PI;sd.push({x:(i+.5+(r()-.5)*.85)*cw,y:(j+.5+(r()-.5)*.85)*ch,c:Math.cos(a),s:Math.sin(a),k:1+r()*r()*o.aniso,w:.8+r()*.6})}
+ const nS=sd.length,hr=new Int16Array(N);
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const X=x/TS,Y=y/TS,wx=X+(vnoise(X/9,Y/9,o.seed)-.5)*o.warp+(vnoise(X/3.5,Y/3.5,o.seed+4)-.5)*o.warp*.35,wy=Y+(vnoise(X/9+40,Y/9,o.seed+1)-.5)*o.warp+(vnoise(X/3.5,Y/3.5+30,o.seed+5)-.5)*o.warp*.35;let b=1e9,bi=0;for(let s=0;s<nS;s++){const q=sd[s],dx=wx-q.x,dy=wy-q.y,u=(dx*q.c+dy*q.s)/q.k,v=(-dx*q.s+dy*q.c)*q.k,d=(u*u+v*v)/(q.w*q.w);if(d<b){b=d;bi=s}}hr[y*TW+x]=bi}
+ let nid=nS;const special=[];
+ for(const c of(o.roads||[]).concat(o.river?[Object.assign({river:1},o.river)]:[])){const id=nid++;special.push([id,c.river?2:1]);const hz=c.o==="h",L=hz?W:H,M=hz?H:W;
+  for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const X=x/TS,Y=y/TS,a=hz?X:Y,b=hz?Y:X,ph=a/c.l*6.2832+c.p,f=c.c*M+c.A*Math.sin(ph)+c.A2*Math.sin(ph*2.3+1),df=(c.A*6.2832/c.l)*Math.cos(ph),d=Math.abs(b-f)/Math.sqrt(1+df*df)+(vnoise(X/5,Y/5,9)-.5)*.5;if(d<c.w)hr[y*TW+x]=id}}
+ const lab=new Int16Array(P),mp=new Map();
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;lab[p]=hr[(y*TS+1)*TW+x*TS+1];if(!mp.has(lab[p]))mp.set(lab[p],mp.size);}
+ const rlab=new Int16Array(P);for(let p=0;p<P;p++)rlab[p]=mp.get(lab[p]);
+ for(let i=0;i<N;i++){const id=hr[i];hr[i]=mp.has(id)?mp.get(id):rlab[(((i/TW)|0)/TS|0)*W+(((i%TW)/TS)|0)]}
+ const R=mp.size,kc=new Uint8Array(R);for(const[id,k]of special)if(mp.has(id))kc[mp.get(id)]=k;
+ const area=new Int32Array(R),nb=Array.from({length:R},()=>new Map());
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,a=rlab[p];area[a]++;for(const q of[x<W-1?p+1:-1,y<H-1?p+W:-1]){if(q<0)continue;const b=rlab[q];if(a!==b){nb[a].set(b,(nb[a].get(b)||0)+1);nb[b].set(a,(nb[b].get(a)||0)+1)}}}
+ let pair=null,pb=0;for(let a=0;a<R;a++)if(!kc[a]&&area[a]>80)for(const[b,c]of nb[a])if(b>a&&!kc[b]&&area[b]>80&&c>pb){pb=c;pair=[a,b]}
+ const cand=[];for(let f=0;f<R;f++)if(!kc[f]&&!(pair&&(f===pair[0]||f===pair[1])))cand.push(f);for(let i=cand.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
+ const take=(n,cond,code)=>{let c=0;for(const f of cand){if(c>=(n||0))break;if(!kc[f]&&cond(f)){kc[f]=code;c++}}};
+ take(o.wood,f=>area[f]>=50,3);take(o.farm,f=>area[f]>=25&&area[f]<=140,4);take(o.village,f=>area[f]>=45,5);take(o.kiln,f=>area[f]>=14&&area[f]<=50,6);
+ const crop=new Array(R).fill(null),mix=o.mix;if(pair){crop[pair[0]]="maize";crop[pair[1]]="potato"}
+ for(let f=0;f<R;f++){if(kc[f]||crop[f])continue;const bad=new Set();for(const[b]of nb[f])if(crop[b])bad.add(crop[b]);const opts=mix.filter(c=>!bad.has(c)),pool=opts.length?opts:mix;crop[f]=pool[Math.floor(r()*pool.length)]}
+ const isPair=f=>pair&&(f===pair[0]||f===pair[1]),off=new Float32Array(R),shift=new Float32Array(R);
+ for(let f=0;f<R;f++)if(!isPair(f)){off[f]=(r()-.5)*.05;shift[f]=(r()-.5)*.3}
+ const nd=[];for(let m=0;m<6;m++)nd.push(new Float32Array(P));
+ const wn=[.70,.74,.80,.82,.82,.80];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,f=rlab[p],k=kc[f],soil=(vnoise(x/5,y/5,3)-.5)*.05;for(let m=0;m<6;m++){let v;
+  if(k===1)v=.10+(r()-.5)*.03;else if(k===2)v=.05+(r()-.5)*.02;else if(k===3)v=wn[m]+(r()-.5)*.04;else if(k>=4)v=.30+(r()-.5)*.08;
+  else{const t=clamp(m+shift[f],0,5);v=curveAt(CROPS[crop[f]].n,t)+off[f]+soil+(vnoise(x/4,y/4,20+m)-.5)*.03+(r()-.5)*.05}
+  nd[m][p]=clamp(v,0,1)}}
+ const cen=[];for(let f=0;f<R;f++)cen.push([0,0]);for(let p=0;p<P;p++){cen[rlab[p]][0]+=(p%W)+.5;cen[rlab[p]][1]+=Math.floor(p/W)+.5}for(let f=0;f<R;f++){cen[f][0]/=area[f]||1;cen[f][1]/=area[f]||1}
+ function near(f){let b=1e9,bp=0;for(let p=0;p<P;p++)if(rlab[p]===f){const d=(p%W+.5-cen[f][0])**2+(Math.floor(p/W)+.5-cen[f][1])**2;if(d<b){b=d;bp=p}}return bp}
+ /* buildings */
+ const feats=[],roofs=[[140,82,62],[165,160,152],[196,190,178],[120,70,56]];
+ for(let f=0;f<R;f++){const k=kc[f];if(k<4)continue;const cx=cen[f][0]*TS,cy=cen[f][1]*TS,n=k===4?7:k===5?46:1,spread=k===4?26:k===5?Math.sqrt(area[f])*TS*.42:0;
+  for(let i=0;i<n;i++){const w=k===5?4+r()*3:6+r()*5,h=k===5?4+r()*3:5+r()*5,rx=cx+(r()-.5)*2*spread,ry=cy+(r()-.5)*2*spread;if(hr[clamp(Math.round(ry),0,TH-1)*TW+clamp(Math.round(rx),0,TW-1)]!==f)continue;if(k===5&&(Math.floor(rx/9)%3===0))continue;feats.push({k:"b",x:rx,y:ry,w,h,c:roofs[Math.floor(r()*4)]})}
+  if(k===6)feats.push({k:"kiln",x:cx,y:cy})}
+ return{seed:o.seed,TS,W,H,P,TW,TH,hr,ref:rlab,R,kc,crop,nd,pair,cen,area,near,feats,nb,opts:o,tex:null,ndc:null};
+}
+
+function bake(sc){
+ if(sc.tex)return sc.tex;
+ const{TW,TH,hr,R,kc,crop,opts:o}=sc,N=TW*TH,r=mulberry32(sc.seed*13+5),S=sc.seed,
+  low=new Float32Array(N),mid=new Float32Array(N),grain=new Float32Array(N),patch=new Float32Array(N),lodge=new Float32Array(N),sh=new Float32Array(N);
+ const relief=(x,y)=>vnoise(x/50,y/50,S+11)*.8+vnoise(x/19,y/19,S+12)*.3;
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const p=y*TW+x;low[p]=vnoise(x/24,y/24,S+1)*.6+vnoise(x/9,y/9,S+2)*.4;mid[p]=vnoise(x/3.2,y/3.2,S+3);grain[p]=r();patch[p]=vnoise(x/46,y/46,S+6)*.7+vnoise(x/17,y/17,S+8)*.3;lodge[p]=vnoise(x/13,y/13,S+9);sh[p]=1+(relief(x-2,y-1)-relief(x+2,y+1))*.55}
+ const fp=[],fc=[],pa=sc.pair,bb=[];
+ for(let f=0;f<R;f++){const ip=pa&&(f===pa[0]||f===pa[1]),a=ip?.9:r()*Math.PI,per=ip?4.2:3+r()*3,br=ip?1:.95+r()*.1,j=ip?[1,1,1]:[1+(r()-.5)*.06,1+(r()-.5)*.05,1+(r()-.5)*.06];
+  fp.push({c:Math.cos(a),s:Math.sin(a),per,a});bb.push([1e9,1e9,-1,-1]);const col=new Float32Array(18);
+  if(kc[f]===0){const c=CROPS[crop[f]].c;for(let m=0;m<6;m++)for(let q=0;q<3;q++)col[m*3+q]=c[m*3+q]*br*j[q]}
+  else{const base=[[0,0,0],[176,168,152],[60,90,108],[34,70,38],[112,118,86],[122,116,96],[150,104,80]][kc[f]];for(let m=0;m<6;m++){const lf=kc[f]===3?Math.min(1,.55+m*.2):1;for(let q=0;q<3;q++)col[m*3+q]=kc[f]===3?lerp([80,78,58][q],base[q],lf):base[q]}}
+  fc.push(col)}
+ for(let p=0;p<N;p++){const f=hr[p],x=p%TW,y=(p/TW)|0,b=bb[f];if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(x>b[2])b[2]=x;if(y>b[3])b[3]=y}
+ const edg=new Uint8Array(N),ok=f=>kc[f]===0||kc[f]===3,hp=o.hedge||0;
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const p=y*TW+x,a=hr[p];for(const q of[x<TW-1?p+1:-1,y<TH-1?p+TW:-1]){if(q<0)continue;const b=hr[q];if(a===b||!ok(a)||!ok(b))continue;if(pa&&((a===pa[0]&&b===pa[1])||(a===pa[1]&&b===pa[0])))continue;const h1=hash2(Math.min(a,b),Math.max(a,b),S),h2=hash2(Math.max(a,b),Math.min(a,b),S+3),t=h1<hp?1:h2<.22?3:h2<.3?4:2;if(!edg[p]||edg[p]===2||t===1)edg[p]=t;if(!edg[q]||edg[q]===2||t===1)edg[q]=t}}
+ if(o.hedgeW)for(let p=0;p<N-TW-1;p++)if(edg[p]===1){if(!edg[p+1]&&ok(hr[p+1]))edg[p+1]=1;if(!edg[p+TW]&&ok(hr[p+TW]))edg[p+TW]=1}
+ /* distance to the nearest parcel edge (headlands) */
+ const dist=new Uint8Array(N).fill(60);
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const p=y*TW+x,a=hr[p];if((x<TW-1&&hr[p+1]!==a)||(y<TH-1&&hr[p+TW]!==a)||(x>0&&hr[p-1]!==a)||(y>0&&hr[p-TW]!==a))dist[p]=0}
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const p=y*TW+x;let d=dist[p];if(x>0)d=Math.min(d,dist[p-1]+1);if(y>0)d=Math.min(d,dist[p-TW]+1);dist[p]=d}
+ for(let y=TH-1;y>=0;y--)for(let x=TW-1;x>=0;x--){const p=y*TW+x;let d=dist[p];if(x<TW-1)d=Math.min(d,dist[p+1]+1);if(y<TH-1)d=Math.min(d,dist[p+TW]+1);dist[p]=d}
+ const HZ=[.07,.04,.02,.03,.05,.04],tex={m:[]};
+ for(let m=0;m<6;m++){const cv=document.createElement("canvas");cv.width=TW;cv.height=TH;const cx=cv.getContext("2d"),id=cx.createImageData(TW,TH),d=id.data,hz=HZ[m];
+  for(let p=0;p<N;p++){const f=hr[p],k=kc[f],x=p%TW,y=(p/TW)|0,c=fc[f],o4=p*4;let v,R_=c[m*3],G_=c[m*3+1],B_=c[m*3+2];
+   if(k===0){const q=fp[f],cr=crop[f],cd=CROPS[cr],head=dist[p]<5&&edg[p]<=2,al=x*q.c+y*q.s,pe=-x*q.s+y*q.c,g=clamp((curveAt(cd.n,m)-.1)/.75,0,1),amp=cd.row*(.35+.65*g)+(1-g)*.05*(cd.row>0?1:.2),ph=(head?pe:al)/q.per*6.2832;
+    v=1+(low[p]-.5)*.2+(mid[p]-.5)*.1+(grain[p]-.5)*.07+Math.sin(ph)*(head?Math.max(amp,.07):amp);
+    v*=1+(patch[p]-.5)*(.3-.16*g);
+    if(head)v*=.95;
+    if(g>.25&&cr!=="grass"){const tm=((al%26)+26)%26;if(tm<1.3)v*=.92}
+    if((cr==="wheat"||cr==="barley")&&m>=2&&m<=4&&lodge[p]>.78){v*=1.09;R_+=8;G_+=4}
+    if(cr==="grass"&&m>=2)v+=((Math.floor(al/16)&1)?.045:-.045)}
+   else if(k===3)v=.6+mid[p]*.8+(grain[p]-.5)*.2;
+   else v=1+(mid[p]-.5)*.18+(grain[p]-.5)*.08;
+   const e=edg[p];
+   if(e===1){const lf=.5+Math.min(1,m*.25)*.5;R_=lerp(84,32,lf);G_=lerp(84,66,lf);B_=lerp(60,34,lf);v=.62+mid[p]*.8+(grain[p]-.5)*.3}
+   else if(e===3){R_=104;G_=134;B_=70;v=.9+mid[p]*.2}
+   else if(e===4){R_=52;G_=78;B_=62;v=.85+mid[p]*.2}
+   else if(e===2&&k===0)v*=.9;
+   v*=sh[p];
+   R_=lerp(R_*v,205,hz);G_=lerp(G_*v,212,hz);B_=lerp(B_*v,222,hz);
+   d[o4]=clamp(R_,0,255);d[o4+1]=clamp(G_,0,255);d[o4+2]=clamp(B_,0,255);d[o4+3]=255}
+  cx.putImageData(id,0,0);
+  if(m===5)for(let f=0;f<R;f++){if(kc[f]!==0||(crop[f]!=="wheat"&&crop[f]!=="barley"))continue;const q=fp[f],b=bb[f],mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2;for(let u=-150;u<=150;u+=20)for(let w=-110;w<=110;w+=17){const x=mx+u*q.c-w*q.s,y=my+u*q.s+w*q.c,xi=Math.round(x),yi=Math.round(y);if(xi<0||yi<0||xi>=TW||yi>=TH)continue;const p=yi*TW+xi;if(hr[p]!==f||dist[p]<7)continue;cx.fillStyle="rgba(30,24,10,.35)";cx.beginPath();cx.ellipse(x+1.5,y+1.5,4.4,3.1,q.a,0,7);cx.fill();cx.fillStyle="rgb(218,190,112)";cx.beginPath();cx.ellipse(x,y,4.2,3,q.a,0,7);cx.fill();cx.fillStyle="rgba(255,240,190,.5)";cx.beginPath();cx.ellipse(x-1,y-1,2,1.2,q.a,0,7);cx.fill()}}
+  for(const ft of sc.feats){if(ft.k==="b"){cx.fillStyle="rgba(20,18,12,.38)";cx.fillRect(ft.x+2,ft.y+2,ft.w,ft.h);cx.fillStyle="rgb("+ft.c.join(",")+")";cx.fillRect(ft.x,ft.y,ft.w,ft.h);cx.fillStyle="rgba(255,255,255,.18)";cx.fillRect(ft.x,ft.y,ft.w,1.5)}else{cx.fillStyle="rgba(20,18,12,.4)";cx.beginPath();cx.arc(ft.x+5,ft.y+3,3,0,7);cx.fill();cx.fillStyle="#6a5a52";cx.beginPath();cx.arc(ft.x,ft.y,3,0,7);cx.fill()}}
+  tex.m.push(cv)}
+ sc.tex=tex;return tex;
+}
+/* what the satellite sees: each 10 m pixel is the average of a 3x3 block, so edge pixels blend two fields */
+function sensor(sc){
+ if(sc.sens)return sc.sens;const{W,H,TS,TW}=sc;
+ sc.sens=bake(sc).m.map(cv=>{const d=cv.getContext("2d").getImageData(0,0,TW,sc.TH).data;return imgCanvas(W,H,(p,o,q)=>{const x=p%W,y=(p/W)|0;let a=0,b=0,c=0;for(let j=0;j<TS;j++)for(let i=0;i<TS;i++){const t=((y*TS+j)*TW+x*TS+i)*4;a+=d[t];b+=d[t+1];c+=d[t+2]}o[q]=a/9;o[q+1]=b/9;o[q+2]=c/9})});
+ return sc.sens;
+}
+function ndviC(sc){if(sc.ndc)return sc.ndc;sc.ndc=sc.nd.map(a=>imgCanvas(sc.W,sc.H,(p,d,o)=>{const i=clamp(Math.round(a[p]*255),0,255)*3;d[o]=LUT[i];d[o+1]=LUT[i+1];d[o+2]=LUT[i+2]}));return sc.ndc}
+function imgCanvas(W,H,fn){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),id=x.createImageData(W,H),d=id.data;for(let p=0;p<W*H;p++){fn(p,d,p*4);d[p*4+3]=255}x.putImageData(id,0,0);return c}
+function compC(sc){if(sc.cmp)return sc.cmp;return sc.cmp=imgCanvas(sc.W,sc.H,(p,d,o)=>{d[o]=Math.min(255,sc.nd[1][p]*300);d[o+1]=Math.min(255,sc.nd[3][p]*300);d[o+2]=Math.min(255,sc.nd[5][p]*300)})}
+
+/* ---------- SLIC and Ward (real, small) ---------- */
+function slic(feat,D,W,H,K,m,iters,keep){
+ const P=W*H,S=Math.sqrt(P/K),nx=Math.max(1,Math.round(W/S)),ny=Math.max(1,Math.round(H/S)),k=nx*ny,Sx=W/nx,Sy=H/ny,Sm=(Sx+Sy)/2;
+ const cx=new Float32Array(k),cy=new Float32Array(k),cf=new Float32Array(k*D),hist=[];
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const c=j*nx+i;cx[c]=(i+.5)*Sx;cy[c]=(j+.5)*Sy;const p=Math.floor(cy[c])*W+Math.floor(cx[c]);for(let d=0;d<D;d++)cf[c*D+d]=feat[p*D+d]}
+ if(keep)hist.push({cx:cx.slice(),cy:cy.slice(),lab:null});
+ const dist=new Float32Array(P),lab=new Int32Array(P);
+ for(let it=0;it<iters;it++){dist.fill(1e9);lab.fill(0);
+  for(let c=0;c<k;c++){const x0=Math.max(0,Math.floor(cx[c]-1.5*Sx)),x1=Math.min(W-1,Math.ceil(cx[c]+1.5*Sx)),y0=Math.max(0,Math.floor(cy[c]-1.5*Sy)),y1=Math.min(H-1,Math.ceil(cy[c]+1.5*Sy));
+   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const p=y*W+x;let dc=0;for(let d=0;d<D;d++){const e=feat[p*D+d]-cf[c*D+d];dc+=e*e}dc/=D;const dd=dc+m*m*(((x+.5-cx[c])**2+(y+.5-cy[c])**2)/(Sm*Sm));if(dd<dist[p]){dist[p]=dd;lab[p]=c}}}
+  const n=new Float64Array(k),sx=new Float64Array(k),sy=new Float64Array(k),sf=new Float64Array(k*D);
+  for(let p=0;p<P;p++){const c=lab[p];n[c]++;sx[c]+=p%W+.5;sy[c]+=Math.floor(p/W)+.5;for(let d=0;d<D;d++)sf[c*D+d]+=feat[p*D+d]}
+  for(let c=0;c<k;c++)if(n[c]){cx[c]=sx[c]/n[c];cy[c]=sy[c]/n[c];for(let d=0;d<D;d++)cf[c*D+d]=sf[c*D+d]/n[c]}
+  if(keep)hist.push({cx:cx.slice(),cy:cy.slice(),lab:lab.slice()})}
+ const comp=new Int32Array(P).fill(-1),sizes=[];let nc=0;const st=[];
+ for(let s=0;s<P;s++){if(comp[s]>=0)continue;comp[s]=nc;st.push(s);let sz=0;while(st.length){const p=st.pop();sz++;const x=p%W;for(const q of[x>0?p-1:-1,x<W-1?p+1:-1,p>=W?p-W:-1,p<P-W?p+W:-1]){if(q>=0&&comp[q]<0&&lab[q]===lab[p]){comp[q]=nc;st.push(q)}}}sizes.push(sz);nc++}
+ const par=Array.from({length:nc},(_,i)=>i),find=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a]}return a};
+ const minSz=Sx*Sy/4,nbr=new Int32Array(nc).fill(-1);
+ for(let p=0;p<P;p++){const x=p%W;for(const q of[x<W-1?p+1:-1,p<P-W?p+W:-1]){if(q<0)continue;const a=comp[p],b=comp[q];if(a!==b){if(nbr[a]<0)nbr[a]=b;if(nbr[b]<0)nbr[b]=a}}}
+ const ord=[...Array(nc).keys()].sort((a,b)=>sizes[a]-sizes[b]);
+ for(const c of ord)if(sizes[c]<minSz&&nbr[c]>=0){const a=find(c),b=find(nbr[c]);if(a!==b){par[a]=b;sizes[b]+=sizes[a]}}
+ const mp=new Map(),out=new Int32Array(P);for(let p=0;p<P;p++){const r=find(comp[p]);if(!mp.has(r))mp.set(r,mp.size);out[p]=mp.get(r)}
+ return{labels:out,nR:mp.size,hist};
+}
+function ward(labels,nR,feat,D,W,H){
+ const P=W*H,n=new Float64Array(nR),mu=new Float64Array(nR*D);
+ for(let p=0;p<P;p++){const l=labels[p];n[l]++;for(let d=0;d<D;d++)mu[l*D+d]+=feat[p*D+d]}
+ for(let l=0;l<nR;l++)for(let d=0;d<D;d++)mu[l*D+d]/=n[l];
+ const adj=Array.from({length:nR},()=>new Set());
+ for(let p=0;p<P;p++){const x=p%W;for(const q of[x<W-1?p+1:-1,p<P-W?p+W:-1]){if(q<0)continue;const a=labels[p],b=labels[q];if(a!==b){adj[a].add(b);adj[b].add(a)}}}
+ const alive=new Uint8Array(nR).fill(1),merges=[];let run=0;
+ for(let s=0;s<nR-1;s++){let best=1e18,ba=-1,bb=-1;
+  for(let a=0;a<nR;a++){if(!alive[a])continue;for(const b of adj[a]){if(b<a)continue;let sq=0;for(let d=0;d<D;d++){const e=mu[a*D+d]-mu[b*D+d];sq+=e*e}const c=n[a]*n[b]/(n[a]+n[b])*sq/D;if(c<best){best=c;ba=a;bb=b}}}
+  if(ba<0)break;run=Math.max(run,best);merges.push([ba,bb,run]);
+  for(let d=0;d<D;d++)mu[ba*D+d]=(mu[ba*D+d]*n[ba]+mu[bb*D+d]*n[bb])/(n[ba]+n[bb]);n[ba]+=n[bb];
+  for(const c of adj[bb])if(c!==ba){adj[c].delete(bb);adj[c].add(ba);adj[ba].add(c)}adj[ba].delete(bb);adj[bb].clear();alive[bb]=0}
+ return merges;
+}
+function mergedLabels(base,nR,merges,k){const par=new Int32Array(nR);for(let i=0;i<nR;i++)par[i]=i;const find=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a]}return a};for(let i=0;i<k;i++)par[merges[i][1]]=merges[i][0];const mp=new Map(),out=new Int16Array(base.length),rm=new Int32Array(nR);for(let i=0;i<nR;i++){const r=find(i);if(!mp.has(r))mp.set(r,mp.size);rm[i]=mp.get(r)}for(let p=0;p<base.length;p++)out[p]=rm[base[p]];return{lab:out,rm,n:mp.size}}
+function pipeline(sc,bands,K,keep){
+ const D=bands.length,feat=new Float32Array(sc.P*D);for(let p=0;p<sc.P;p++)for(let d=0;d<D;d++)feat[p*D+d]=sc.nd[bands[d]][p];
+ const s=slic(feat,D,sc.W,sc.H,K,.10,8,keep);return{slic:s,merges:ward(s.labels,s.nR,feat,D,sc.W,sc.H)};
+}
+const kForCount=(pp,t)=>Math.max(0,pp.slic.nR-t);
+const finalLabels=(pp,k)=>mergedLabels(pp.slic.labels,pp.slic.nR,pp.merges,k).lab;
+
+/* ---------- vector outlines: chain, smooth ---------- */
+function edges(lab,W,H){const E=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,l=lab[p];if(x<W-1&&lab[p+1]!==l)E.push([x+1,y,x+1,y+1,p,p+1]);if(y<H-1&&lab[p+W]!==l)E.push([x,y+1,x+1,y+1,p,p+W])}return E}
+function bmask(E,P){const m=new Uint8Array(P);for(const e of E){m[e[4]]=1;m[e[5]]=1}return m}
+function finChain(pts,closed){
+ if(closed)pts=pts.slice(0,-1);
+ for(let it=0;it<3;it++){const n=pts.length,o=[];for(let i=0;i<n;i++){if(!closed&&(i===0||i===n-1)){o.push(pts[i]);continue}const a=pts[(i-1+n)%n],b=pts[i],c=pts[(i+1)%n];o.push([a[0]*.25+b[0]*.5+c[0]*.25,a[1]*.25+b[1]*.5+c[1]*.25])}pts=o}
+ const n=pts.length,o=[];
+ if(closed){for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(o[0])}
+ else{o.push(pts[0]);for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(pts[n-1])}
+ const f=new Float32Array(o.length*2);let len=0;for(let i=0;i<o.length;i++){f[i*2]=o[i][0];f[i*2+1]=o[i][1];if(i)len+=Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1])}
+ return{p:f,len};
+}
+function chainsOf(E,W){
+ const n=E.length,st=W+1,adj=new Map(),key=(x,y)=>y*st+x;
+ for(let i=0;i<n;i++){const e=E[i];for(const k of[key(e[0],e[1]),key(e[2],e[3])]){let a=adj.get(k);if(!a){a=[];adj.set(k,a)}a.push(i)}}
+ const used=new Uint8Array(n),out=[],other=(e,k)=>{const k1=key(E[e][0],E[e][1]);return k1===k?key(E[e][2],E[e][3]):k1},xy=k=>[k%st,(k/st)|0];
+ function walk(k0,e0){const ks=[k0];let k=k0,e=e0;for(;;){used[e]=1;k=other(e,k);ks.push(k);const a=adj.get(k);if(a.length!==2)break;const ne=a[0]===e?a[1]:a[0];if(used[ne])break;e=ne}return ks}
+ for(const[k,a]of adj)if(a.length!==2)for(const e of a)if(!used[e]){const ks=walk(k,e);out.push(finChain(ks.map(xy),false))}
+ for(let i=0;i<n;i++)if(!used[i]){const ks=walk(key(E[i][0],E[i][1]),i);out.push(finChain(ks.map(xy),ks[0]===ks[ks.length-1]))}
+ out.sort((a,b)=>a.p[0]-b.p[0]);return out;
+}
+const chainsOfLab=(lab,W,H)=>chainsOf(edges(lab,W,H),W);
+function classify(pl,rl,W,H){const Ep=edges(pl,W,H),Er=edges(rl,W,H),mp=bmask(Ep,W*H),mr=bmask(Er,W*H),pm=[],pe=[],rm=[];
+ for(const e of Ep)(mr[e[4]]||mr[e[5]]?pm:pe).push(e);for(const e of Er)if(!(mp[e[4]]||mp[e[5]]))rm.push(e);
+ return{pred:chainsOf(Ep,W),ref:chainsOf(Er,W),pm:chainsOf(pm,W),pe:chainsOf(pe,W),rm:chainsOf(rm,W)}}
+
+/* ---------- drawing ---------- */
+const COL={match:"#56B4E9",miss:"#E69F00",extra:"#F0E442",pred:"#ffffff",ref:"#CC79A7"};
+const trFull=(sc,IW)=>({k:IW/sc.W,ox:0,oy:0});
+function paintIm(ctx,sc,t,view,tr,IW,IH){
+ ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle="#1b2024";ctx.fillRect(0,0,IW,IH);
+ const px=view==="rgb"&&tr.k>32,src=view==="ndvi"?ndviC(sc):px?sensor(sc):bake(sc).m,m0=Math.min(4,Math.floor(t)),f=Math.min(1,t-m0),w=sc.W*tr.k,h=sc.H*tr.k;
+ ctx.imageSmoothingEnabled=view==="rgb"&&!px;ctx.imageSmoothingQuality="high";ctx.drawImage(src[m0],tr.ox,tr.oy,w,h);
+ if(f>.002){ctx.globalAlpha=f;ctx.drawImage(src[m0+1],tr.ox,tr.oy,w,h);ctx.globalAlpha=1}
+ if(tr.k>32||(view==="ndvi"&&tr.k>24))drawGrid(ctx,sc,tr,IW,IH,Math.min(.4,(tr.k-26)/60));
+}
+function drawGrid(ctx,sc,tr,IW,IH,a){if(a<=0)return;ctx.save();ctx.strokeStyle="rgba(255,255,255,"+a+")";ctx.lineWidth=1;ctx.beginPath();
+ const x0=Math.max(0,Math.floor(-tr.ox/tr.k)),x1=Math.min(sc.W,Math.ceil((IW-tr.ox)/tr.k)),y0=Math.max(0,Math.floor(-tr.oy/tr.k)),y1=Math.min(sc.H,Math.ceil((IH-tr.oy)/tr.k));
+ for(let x=x0;x<=x1;x++){ctx.moveTo(tr.ox+x*tr.k+.5,Math.max(0,tr.oy+y0*tr.k));ctx.lineTo(tr.ox+x*tr.k+.5,Math.min(IH,tr.oy+y1*tr.k))}
+ for(let y=y0;y<=y1;y++){ctx.moveTo(Math.max(0,tr.ox+x0*tr.k),tr.oy+y*tr.k+.5);ctx.lineTo(Math.min(IW,tr.ox+x1*tr.k),tr.oy+y*tr.k+.5)}
+ ctx.stroke();ctx.restore()}
+function strokeCh(ctx,chs,tr,col,w,alpha,prog){
+ if(!chs||!chs.length)return;if(prog===undefined)prog=1;if(prog<=0)return;
+ ctx.save();ctx.globalAlpha=alpha===undefined?1:alpha;ctx.lineJoin=ctx.lineCap="round";
+ let total=0;if(prog<1)for(const c of chs)total+=c.len;const target=prog*total;let acc=0;
+ ctx.beginPath();
+ for(const c of chs){const p=c.p,n=p.length/2;if(prog>=1){ctx.moveTo(tr.ox+p[0]*tr.k,tr.oy+p[1]*tr.k);for(let i=1;i<n;i++)ctx.lineTo(tr.ox+p[i*2]*tr.k,tr.oy+p[i*2+1]*tr.k)}
+  else{if(acc>=target)break;ctx.moveTo(tr.ox+p[0]*tr.k,tr.oy+p[1]*tr.k);for(let i=1;i<n;i++){const sx=p[i*2-2],sy=p[i*2-1],ex=p[i*2],ey=p[i*2+1],l=Math.hypot(ex-sx,ey-sy);if(acc+l>target){const f=(target-acc)/l;ctx.lineTo(tr.ox+(sx+(ex-sx)*f)*tr.k,tr.oy+(sy+(ey-sy)*f)*tr.k);acc=target;break}acc+=l;ctx.lineTo(tr.ox+ex*tr.k,tr.oy+ey*tr.k)}}}
+ ctx.strokeStyle="rgba(255,255,255,.2)";ctx.lineWidth=w+6;ctx.stroke();ctx.strokeStyle="rgba(8,6,2,.62)";ctx.lineWidth=w+2.4;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.restore();
+}
+function drawB(ctx,cl,tr,mode,w,pulse){const a=pulse===undefined?1:pulse;
+ if(mode==="pred")strokeCh(ctx,cl.pred,tr,COL.pred,w);else if(mode==="ref")strokeCh(ctx,cl.ref,tr,COL.ref,w);
+ else{strokeCh(ctx,cl.pm,tr,COL.match,w);strokeCh(ctx,cl.rm,tr,COL.miss,w,a);strokeCh(ctx,cl.pe,tr,COL.extra,w,a)}}
+function fillLab(ctx,lab,cols,sc,tr,alpha){const c=imgCanvas(sc.W,sc.H,(p,d,o)=>{const q=cols[lab[p]];d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2]});ctx.save();ctx.globalAlpha=alpha;ctx.imageSmoothingEnabled=true;ctx.drawImage(c,tr.ox,tr.oy,sc.W*tr.k,sc.H*tr.k);ctx.restore()}
+function meanCols(lab,n,sc){const s=new Float64Array(n*3),c=new Float64Array(n);for(let p=0;p<sc.P;p++){const l=lab[p];c[l]++;s[l*3]+=Math.min(255,sc.nd[1][p]*300);s[l*3+1]+=Math.min(255,sc.nd[3][p]*300);s[l*3+2]+=Math.min(255,sc.nd[5][p]*300)}const o=[];for(let i=0;i<n;i++)o.push([s[i*3]/c[i],s[i*3+1]/c[i],s[i*3+2]/c[i]]);return o}
+function pill(ctx,txt,x,y,sz,alpha){ctx.save();ctx.globalAlpha=alpha===undefined?1:alpha;ctx.font="600 "+sz+"px system-ui";const w=ctx.measureText(txt).width+sz*1.2;ctx.fillStyle="rgba(15,22,28,.78)";ctx.beginPath();ctx.roundRect(x-w/2,y-sz*.95,w,sz*1.9,sz);ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,x,y);ctx.restore()}
+function pairInfo(sc){const[a,b]=sc.pair,W=sc.W;let sx=0,sy=0,n=0;const ps=[];for(let p=0;p<sc.P;p++){const x=p%W;for(const q of[x<W-1?p+1:-1,p<sc.P-W?p+W:-1]){if(q<0)continue;const u=sc.ref[p],v=sc.ref[q];if((u===a&&v===b)||(u===b&&v===a)){const mx=((p%W)+(q%W))/2+.5+(q===p+1?.5:0),my=(Math.floor(p/W)+Math.floor(q/W))/2+.5+(q===p+W?.5:0);ps.push([mx,my]);sx+=mx;sy+=my;n++}}}sx/=n;sy/=n;return{sx,sy,n}}
+function dpx(c,ev){const r=c.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*c.width,(ev.clientY-r.top)/r.height*c.height]}
+const vis=new Map(),first=new Map();let io=null;try{io=new IntersectionObserver(es=>es.forEach(e=>{vis.set(e.target,e.isIntersecting);if(e.intersectionRatio>=.3&&first.has(e.target)){const f=first.get(e.target);first.delete(e.target);f()}}),{threshold:[0,.05,.3]})}catch(x){}
+function watch(el,onFirst){vis.set(el,true);if(io){io.observe(el);if(onFirst)first.set(el,onFirst)}else if(onFirst)onFirst()}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const loops=[];function frame(ts){for(const f of loops)f(ts);requestAnimationFrame(frame)}
+
+/* ---------- main scene ---------- */
+const MAIN=genScene({seed:7,n:19,warp:7,aniso:2.2,hedge:.5,hedgeW:0,wood:2,farm:1,roads:[{o:"h",c:.3,A:7,A2:2,l:80,p:1,w:1.5}],river:{o:"v",c:.68,A:5,A2:1.5,l:60,p:2,w:1.1},mix:["wheat","rapeseed","grass","beet","barley","soy","maize","potato"]});
+const pp6=pipeline(MAIN,[0,1,2,3,4,5],170,true);
+const kMain=kForCount(pp6,MAIN.R),predMain=finalLabels(pp6,kMain);
+const clMain=classify(predMain,MAIN.ref,MAIN.W,MAIN.H);
+const PAIR=pairInfo(MAIN),[PA,PB]=MAIN.pair,pxA=MAIN.near(PA),pxB=MAIN.near(PB);
+const pairEdges=chainsOf(edges(MAIN.ref,MAIN.W,MAIN.H).filter(e=>{const u=MAIN.ref[e[4]],v=MAIN.ref[e[5]];return(u===PA&&v===PB)||(u===PB&&v===PA)}),MAIN.W);
+const ndAt=(sc,p,t)=>{const m=Math.min(4,Math.floor(t)),f=t-m;return sc.nd[m][p]+(sc.nd[m+1][p]-sc.nd[m][p])*f};
+window.__expl={};
+
+/* ================= shared helpers ================= */
+const PI=Math.PI,ez=sm;
+function txt(ctx,s,x,y,sz,col,al,align,wt){ctx.save();ctx.globalAlpha=al===undefined?1:al;ctx.font=(wt||600)+" "+sz+"px system-ui";ctx.fillStyle=col||"#fff";ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillText(s,x,y);ctx.restore()}
+function stageOf(T,D){let a=0;for(let s=0;s<D.length;s++){if(T<a+D[s])return[s,(T-a)/D[s]];a+=D[s]}return[D.length-1,1]}
+function Anim(name,c,dur,render,o){o=o||{};
+ const a={T:0,playing:false,hold:0,last:0,dur};
+ const btn=o.btn?$(o.btn):null,sl=o.sl?$(o.sl):null,setBtn=()=>{if(btn)btn.textContent=a.playing?"Pause":"Play"};
+ function draw(){render(a.T,a.T/dur);if(sl)sl.value=Math.round(a.T/dur*1000)}
+ a.draw=draw;a.seek=T=>{a.T=clamp(T,0,dur-.001);a.playing=false;setBtn();draw()};
+ watch(c,()=>{a.T=0;a.hold=0;a.playing=!reduced;setBtn()});
+ if(btn)btn.onclick=()=>{a.playing=!a.playing;if(a.playing&&a.T>=dur-.05)a.T=0;setBtn()};
+ if(sl)sl.addEventListener("input",()=>{a.T=sl.value/1000*dur;a.playing=false;setBtn();draw()});
+ loops.push(ts=>{const dt=Math.min(.1,(ts-a.last)/1000||0);a.last=ts;if(!vis.get(c))return;
+  if(a.playing){if(a.T>=dur-.02){a.hold+=dt;if(a.hold>(o.hold||2.2)){a.T=0;a.hold=0;if(o.onLoop)o.onLoop()}}else a.T=Math.min(dur-.001,a.T+dt)}else if(!o.always)return;draw()});
+ setBtn();window.__expl[name]=a.seek;window.__expl[name+"A"]=a;draw();return a}
+const trWin=(IW,cx,cy,ww)=>{const k=IW/ww;return{k,ox:IW/2-cx*k,oy:(IW*2/3)/2-cy*k}};
+const feat6=(()=>{const f=new Float32Array(MAIN.P*6);for(let p=0;p<MAIN.P;p++)for(let d=0;d<6;d++)f[p*6+d]=MAIN.nd[d][p];return f})();
+const SPEC={
+ France:{seed:11,n:12,warp:6,aniso:2.4,hedge:.35,wood:1,farm:1,mix:["wheat","rapeseed","grass","beet","barley","maize","potato","sunflower"],roads:[{o:"h",c:.62,A:6,A2:2,l:75,p:.5,w:1.4}],river:{o:"v",c:.3,A:6,A2:2,l:55,p:3,w:1},K:150,labelled:true},
+ Austria:{seed:23,n:26,warp:9,aniso:1.8,hedge:.5,wood:3,farm:2,mix:["wheat","grass","maize","soy","barley","rapeseed","sunflower"],roads:[{o:"v",c:.55,A:8,A2:2,l:50,p:1,w:1.3}],river:{o:"h",c:.22,A:5,A2:1,l:60,p:2,w:1.1},K:200,labelled:true},
+ Punjab:{seed:5,n:175,warp:3.5,aniso:.7,hedge:.4,wood:0,village:1,kiln:2,mix:["wheat","rice","cotton","maize","grass","beet","sunflower"],roads:[{o:"h",c:.5,A:2,A2:.5,l:90,p:0,w:1.3}],river:{o:"h",c:.18,A:1.2,A2:.3,l:100,p:0,w:.8},K:560,labelled:false}};
+const RS={},RP={};let tauF=null;
+function regionScene(n){if(!RS[n]){RS[n]=genScene(SPEC[n]);bake(RS[n]);ndviC(RS[n])}return RS[n]}
+function regionPred(n){if(RP[n])return RP[n];const sc=regionScene(n),sp=SPEC[n],p6=pipeline(sc,[0,1,2,3,4,5],sp.K),p1=pipeline(sc,[4],sp.K);let k6,k1;
+ if(n==="Punjab"&&tauF!==null){k6=p6.merges.filter(m=>m[2]<=tauF).length;k1=p1.merges.filter(m=>m[2]<=tauF).length}
+ else{k6=kForCount(p6,sc.R);k1=kForCount(p1,sc.R);if(n==="France"){const m=p6.merges;tauF=Math.sqrt(m[Math.max(0,k6-1)][2]*m[Math.min(m.length-1,k6)][2])}}
+ return RP[n]={A6:classify(finalLabels(p6,k6),sc.ref,96,64),A1:classify(finalLabels(p1,k1),sc.ref,96,64)}}
+
+/* ================= 1. orbit to field ================= */
+(function(){
+ const c=$("#c1"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,GS=480,GR=228,tilt=.5,lon0=36*PI/180,D=[6.5,3.6,3,4.4],DUR=D.reduce((a,b)=>a+b);
+ const rs=mulberry32(3),stars=[];for(let i=0;i<150;i++)stars.push([rs()*IW,rs()*IH,rs()*1.3+.3,rs()]);
+ const pins=[{n:"Europe (France, Austria)",lat:46*PI/180,lon:6*PI/180},{n:"Punjab, Pakistan",lat:31*PI/180,lon:73*PI/180}];
+ const bump=(lat,lon,p)=>{const dl=Math.atan2(Math.sin(lon-p.lon),Math.cos(lon-p.lon)),d=Math.hypot((lat-p.lat)*1.3,dl*Math.cos(p.lat));return Math.exp(-d*d/.06)};
+ const TXW=512,TXH=256,tex=new Uint8ClampedArray(TXW*TXH*4);
+ for(let v=0;v<TXH;v++)for(let u=0;u<TXW;u++){const lon=(u/TXW)*2*PI-PI,lat=PI/2-(v/TXH)*PI,n=vnoise(u/52,v/52,1)*.55+vnoise(u/23,v/23,2)*.3+vnoise(u/9,v/9,3)*.15+.34*(bump(lat,lon,pins[0])+bump(lat,lon,pins[1])),o=(v*TXW+u)*4;let R_,G_,B_;
+  if(Math.abs(lat)>1.22+vnoise(u/14,v/14,5)*.2){R_=235;G_=240;B_=245}
+  else if(n>.53){const ar=vnoise(u/30,v/30,7),gr=lerp(.1,.9,clamp((n-.53)*5,0,1)),m=clamp(ar*1.3-.1+Math.max(0,.35-Math.abs(lat-.45))*.5,0,1);R_=lerp(80,176,m)*(.92+gr*.08);G_=lerp(124,150,m);B_=lerp(66,104,m)}
+  else{const d=clamp(n*1.7,0,1);R_=lerp(10,36,d);G_=lerp(34,98,d);B_=lerp(76,152,d)}
+  tex[o]=R_;tex[o+1]=G_;tex[o+2]=B_;tex[o+3]=255}
+ const p3=(lat,lon)=>{const L=lon-lon0,qx=Math.cos(lat)*Math.sin(L),qy=Math.sin(lat),qz=Math.cos(lat)*Math.cos(L);return[qx,qy*Math.cos(tilt)-qz*Math.sin(tilt),qy*Math.sin(tilt)+qz*Math.cos(tilt)]};
+ const P1=p3(pins[0].lat,pins[0].lon),P2=p3(pins[1].lat,pins[1].lon),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const nrm=nz(cr(P1,P2)),ax=P1,bx=cr(nrm,ax),ang=Math.acos(dt(P1,P2));
+ const base=document.createElement("canvas");base.width=GS;base.height=GS;const bx_=base.getContext("2d"),id=bx_.createImageData(GS,GS),dd=id.data,mi=[],mp=[];
+ for(let j=0;j<GS;j++)for(let i=0;i<GS;i++){const x=(i+.5-GS/2)/GR,yy=-(j+.5-GS/2)/GR,r2=x*x+yy*yy,o=(j*GS+i)*4;if(r2>1){const g=Math.max(0,1-(Math.sqrt(r2)-1)*14);dd[o]=90;dd[o+1]=150;dd[o+2]=255;dd[o+3]=g*70;continue}
+  const z=Math.sqrt(1-r2),lat=Math.asin(clamp(yy*Math.cos(tilt)+z*Math.sin(tilt),-1,1)),lon=Math.atan2(x,z*Math.cos(tilt)-yy*Math.sin(tilt))+lon0,u=(((lon+PI)/(2*PI))%1+1)%1,tu=Math.min(TXW-1,Math.floor(u*TXW)),tv=Math.min(TXH-1,Math.floor((PI/2-lat)/PI*TXH)),t=(tv*TXW+tu)*4,lg=clamp(.25+.85*(x*.45+yy*.35+z*.8),.1,1.15),rim=Math.pow(1-z,3)*50;
+  dd[o]=tex[t]*lg+rim*.4;dd[o+1]=tex[t+1]*lg+rim*.7;dd[o+2]=tex[t+2]*lg+rim;dd[o+3]=255;
+  const dn=x*nrm[0]+yy*nrm[1]+z*nrm[2];if(Math.abs(dn)<.05){mi.push(o);mp.push(Math.atan2(x*bx[0]+yy*bx[1]+z*bx[2],x*ax[0]+yy*ax[1]+z*ax[2]),Math.abs(dn)/.05)}}
+ bx_.putImageData(id,0,0);
+ const ov=document.createElement("canvas");ov.width=GS;ov.height=GS;const ox_=ov.getContext("2d"),oid=ox_.createImageData(GS,GS);
+ const pinXY=pins.map((p,i)=>{const q=i?P2:P1;return[GS/2+q[0]*GR,GS/2-q[1]*GR]});
+ function sat(th,rad){const v=[0,1,2].map(i=>(Math.cos(th)*ax[i]+Math.sin(th)*bx[i])*rad);return[GS/2+v[0]*GR,GS/2-v[1]*GR,v[2],Math.hypot(v[0],v[1])]}
+ function drawGlobe(S,gx,gy,al,swT){
+  ctx.save();ctx.globalAlpha=al;ctx.translate(IW/2,IH/2);ctx.scale(S,S);ctx.translate(-gx,-gy);ctx.drawImage(base,0,0);
+  const th=-1.4+swT*(ang+2.8),trail=1.3;oid.data.fill(0);const od=oid.data;
+  for(let q=0;q<mi.length;q++){const d=th-mp[q*2];if(d>0&&d<trail){const o=mi[q],a=(1-d/trail)*(1-mp[q*2+1]*.6);od[o]=150;od[o+1]=230;od[o+2]=255;od[o+3]=a*150}}
+  ox_.putImageData(oid,0,0);ctx.drawImage(ov,0,0);
+  /* orbit ring */
+  ctx.lineWidth=1.2/S*S*.0+1.4;ctx.strokeStyle="rgba(255,255,255,.35)";ctx.beginPath();let pen=false;for(let a=-PI;a<=PI;a+=.04){const s=sat(a,1.14);const hid=s[3]<1&&s[2]<0;if(hid){pen=false;continue}pen?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);pen=true}ctx.stroke();
+  const s=sat(th,1.14);if(!(s[3]<1&&s[2]<0)){ctx.save();ctx.translate(s[0],s[1]);ctx.rotate(-.5);ctx.fillStyle="#d8dde2";ctx.fillRect(-7,-4,14,8);ctx.fillStyle="#2a4f8f";ctx.fillRect(-22,-3,13,6);ctx.fillRect(9,-3,13,6);ctx.restore()}
+  pinXY.forEach((p,i)=>{const q=i?P2:P1;if(q[2]<0)return;const pu=.5+.5*Math.sin(swT*30+i);ctx.fillStyle="#ff6a3d";ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],5+pu*2,0,7);ctx.fill();ctx.stroke()});
+  ctx.restore()}
+ function render(T,u){const[s,q]=stageOf(T,D);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;const g=ctx.createLinearGradient(0,0,0,IH);g.addColorStop(0,"#05080f");g.addColorStop(1,"#0b1522");ctx.fillStyle=g;ctx.fillRect(0,0,IW,IH);
+  for(const t of stars){ctx.fillStyle="rgba(255,255,255,"+(.3+.5*t[3])+")";ctx.fillRect(t[0],t[1],t[2],t[2])}
+  const S0=IH*.88/GS;let cap="";
+  if(s===0){const swT=sm(q);drawGlobe(S0,GS/2,GS/2,1,swT);
+   for(const[i,p]of pinXY.entries()){const X=IW/2+(p[0]-GS/2)*S0,Y=IH/2+(p[1]-GS/2)*S0;txt(ctx,pins[i].n,X+(i?-20:-24),Y-24,17,"#fff",.95,i?"right":"right")}
+   txt(ctx,"Sentinel-2 swath: about 290 km wide",IW/2,40,20,"#cfe9ff",1);cap="A satellite flies along its orbit. The strip it images is about 290 km wide. Two satellites together revisit a place about every 5 days. (Stylised globe, not to scale.)";$("#s1stg").textContent="Orbit"}
+  else{const e=s===1?ez(q):1,S=Math.exp(lerp(Math.log(S0),Math.log(S0*7.5),e)),gx=lerp(GS/2,pinXY[0][0],e),gy=lerp(GS/2,pinXY[0][1],e),al=sm((e-.35)/.45);
+   let tr;
+   if(s===1)tr=trWin(IW,48,32,96);else if(s===2)tr=trWin(IW,48,32,Math.exp(lerp(Math.log(96),Math.log(48),ez(q))));
+   else tr=trWin(IW,lerp(48,PAIR.sx,ez(q)),lerp(32,PAIR.sy,ez(q)),Math.exp(lerp(Math.log(48),Math.log(10),ez(q))));
+   paintIm(ctx,sc,4,"rgb",tr,IW,IH);
+   if(s===1){drawGlobe(S,gx,gy,1-al,1);$("#s1stg").textContent="Zoom to a field area";cap="Zooming from orbit down to a patch of farmland."}
+   else if(s===2){const k=tr.k;ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.setLineDash([10,6]);ctx.strokeRect(tr.ox+24*tr.k,tr.oy+16*tr.k,48*tr.k,32*tr.k);ctx.setLineDash([]);pill(ctx,"One chip (256 x 256 pixels in real data; smaller here)",IW/2,IH-36,21);$("#s1stg").textContent="One chip";cap="The data come as small square chips. Each chip is cut from a monthly composite."}
+   else{const cx0=Math.floor(PAIR.sx),cy0=Math.floor(PAIR.sy);if(q>.35){const a=sm((q-.35)/.3);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle="#ffe14d";ctx.lineWidth=4;ctx.strokeRect(tr.ox+cx0*tr.k,tr.oy+cy0*tr.k,tr.k,tr.k);ctx.restore();pill(ctx,"One pixel = 10 m x 10 m",IW/2,IH-36,22,a)}$("#s1stg").textContent="10 m pixels";cap="Zoomed in, the picture is a grid of 10 m pixels. One pixel is one measurement per band. Fields are made of many pixels."}}
+  $("#s1cap").textContent=cap}
+ Anim("orbit",c,DUR,render,{btn:"#p1",sl:"#t1"});
+})();
+
+/* ================= 2. clouds and composites ================= */
+(function(){
+ const c=$("#c2"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,CW=144,CH=96,TH_=[.55,.59,.53,.6,.57],D=[4,3,4,4],DUR=15;
+ function cloudSet(seed,th){const a=new Float32Array(CW*CH),s=new Float32Array(CW*CH);for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){const n=vnoise(x/24,y/24,seed)*.55+vnoise(x/10,y/10,seed+1)*.3+vnoise(x/4.5,y/4.5,seed+2)*.15;a[y*CW+x]=sm((n-th)/.13)}
+  for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){const xs=x-8,ys=y-5;s[y*CW+x]=xs>=0&&ys>=0?a[ys*CW+xs]*.85:0}
+  const mk=(fn)=>{const cv=document.createElement("canvas");cv.width=CW;cv.height=CH;const x=cv.getContext("2d"),id=x.createImageData(CW,CH);for(let p=0;p<CW*CH;p++)fn(p,id.data,p*4);x.putImageData(id,0,0);return cv};
+  return{a,s,cl:mk((p,d,o)=>{d[o]=246;d[o+1]=248;d[o+2]=251;d[o+3]=a[p]*240}),sh:mk((p,d,o)=>{d[o]=10;d[o+1]=14;d[o+2]=24;d[o+3]=s[p]*150}),mask:mk((p,d,o)=>{const m=a[p]>.3||s[p]>.25;d[o]=230;d[o+1]=40;d[o+2]=140;d[o+3]=m?170:0})}}
+ const clouds=[0,1,2,3,4].map(p=>cloudSet(40+p*7,TH_[p]));
+ let curM=0,passes=null;const done=[0,0,0,0,0,0];
+ function build(m){const tmp=document.createElement("canvas");tmp.width=CW;tmp.height=CH;const t=tmp.getContext("2d");t.imageSmoothingQuality="high";t.drawImage(bake(sc).m[m],0,0,CW,CH);const bd=t.getImageData(0,0,CW,CH).data,rr=mulberry32(100+m),P_=[];
+  for(let p=0;p<5;p++){const g=1+(rr()-.5)*.1,pd=new Float32Array(CW*CH*3);const cv=document.createElement("canvas");cv.width=CW;cv.height=CH;const x=cv.getContext("2d"),id=x.createImageData(CW,CH);for(let i=0;i<CW*CH;i++)for(let q=0;q<3;q++){const v=clamp(bd[i*4+q]*g+(rr()-.5)*9,0,255);pd[i*3+q]=v;id.data[i*4+q]=v;id.data[i*4+3]=255}x.putImageData(id,0,0);P_.push({pd,cv})}
+  const oc=document.createElement("canvas");oc.width=CW;oc.height=CH;const ox=oc.getContext("2d"),oid=ox.createImageData(CW,CH);
+  for(let i=0;i<CW*CH;i++){const ok=[];for(let p=0;p<5;p++)if(clouds[p].a[i]<=.3&&clouds[p].s[i]<=.25)ok.push(p);if(!ok.length){let b=0;for(let p=1;p<5;p++)if(clouds[p].a[i]<clouds[b].a[i])b=p;ok.push(b)}
+   for(let q=0;q<3;q++){const v=ok.map(p=>P_[p].pd[i*3+q]).sort((a,b)=>a-b),n=v.length;oid.data[i*4+q]=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2}oid.data[i*4+3]=255}
+  ox.putImageData(oid,0,0);passes={P:P_,comp:oc}}
+ build(0);
+ const fw=200,fh=133,gap=22,x0=32,y0=70,cw=540,chh=360,cx0=306,cy0=250;
+ const chips=$("#m2");MONTHS.forEach((m,i)=>{const b=document.createElement("button");b.textContent=MS[i];b.onclick=()=>{curM=i;build(i);an.T=0;an.hold=0;an.playing=!reduced;$("#p2").textContent="Pause"};chips.appendChild(b)});
+ function render(T,u){const[s,q]=stageOf(T,D);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;const g=ctx.createLinearGradient(0,0,0,IH);g.addColorStop(0,"#172733");g.addColorStop(1,"#10181f");ctx.fillStyle=g;ctx.fillRect(0,0,IW,IH);ctx.imageSmoothingEnabled=true;
+  const fa=s===2?.5:s===3?.35:1;
+  for(let p=0;p<5;p++){const x=x0+p*(fw+gap),a=sm((T-p*.35)/.5)*fa;ctx.globalAlpha=a;ctx.drawImage(passes.P[p].cv,x,y0,fw,fh);
+   const wob=s===0?Math.sin(T*1.6+p)*(1-q*.6)*5:0;ctx.drawImage(clouds[p].sh,x+wob*.6,y0,fw,fh);ctx.drawImage(clouds[p].cl,x+wob,y0,fw,fh);
+   if(s>=1){ctx.globalAlpha=a*(s===1?sm(q):1);ctx.drawImage(clouds[p].mask,x,y0,fw,fh)}
+   ctx.globalAlpha=1;ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=1.5;ctx.strokeRect(x,y0,fw,fh);txt(ctx,"Pass "+(p+1),x+fw/2,y0+fh+18,15,"#cfe0ee",a)}
+  ctx.setLineDash([8,6]);ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=2;ctx.strokeRect(cx0,cy0,cw,chh);ctx.setLineDash([]);
+  if(s===2){for(let p=0;p<5;p++){const x=x0+p*(fw+gap)+fw/2;ctx.strokeStyle="rgba(255,225,77,"+(.7*sm(q*2))+")";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x,y0+fh+30);ctx.quadraticCurveTo(x,cy0-14,cx0+cw/2+(p-2)*40,cy0);ctx.stroke()}}
+  if(s>=2){const w=s===2?cw*sm(q):cw;ctx.save();ctx.beginPath();ctx.rect(cx0,cy0,w,chh);ctx.clip();ctx.drawImage(passes.comp,cx0,cy0,cw,chh);ctx.restore();if(s===2){ctx.fillStyle="#ffe14d";ctx.fillRect(cx0+w-2,cy0,4,chh)}}
+  else txt(ctx,"Monthly composite",cx0+cw/2,cy0+chh/2,22,"#8fa3b3",.8);
+  const lab=["Five passes in one month: cloud falls in different places each time","Mask the cloud and its shadow (magenta)","Take the median of the clear pixels, pixel by pixel","A clean monthly composite: "+MONTHS[curM]][s];txt(ctx,lab,IW/2,34,22,"#fff",1);
+  if(s===3&&q>.2)done[curM]=1;
+  for(let m=0;m<6;m++){const x=91+m*164,y=640,a=(m===curM&&s<3)?.35:done[m]||m<curM?1:.35;ctx.globalAlpha=a;ctx.drawImage(bake(sc).m[m],x,y,150,100);ctx.globalAlpha=1;ctx.strokeStyle=m===curM?"#ffe14d":"rgba(255,255,255,.6)";ctx.lineWidth=m===curM?3:1.5;ctx.strokeRect(x,y,150,100);txt(ctx,MS[m],x+75,y+116,15,"#cfe0ee",1)}
+  $("#s2stg").textContent=MONTHS[curM];[...chips.children].forEach((b,i)=>b.classList.toggle("on",i===curM));
+  $("#s2cap").textContent=["Cloud and cloud shadow are different on each pass.","The cloud mask flags bad pixels so they are ignored.","Where clouds hid a pixel on one pass, another pass shows it. The median also averages out small differences between passes.","Six clean monthly composites, March to August, are the input to the method."][s]}
+ const an=Anim("clouds",c,DUR,render,{btn:"#p2",sl:"#t2",onLoop(){curM=(curM+1)%6;if(curM===0)done.fill(0);build(curM)}});
+})();
+
+/* ================= 3. NDVI ================= */
+(function(){
+ const c=$("#c3"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,m=4,D=[3,3,5,3.5],Pw=360,Ph=240,xs=[12,396,780],y0=60;
+ const red=p=>.03+.2*Math.pow(1-sc.nd[m][p],1.3),nir=p=>{const n=sc.nd[m][p],r=red(p);return Math.min(.62,r*(1+n)/(1-n+1e-3))};
+ const rC=imgCanvas(sc.W,sc.H,(p,d,o)=>{const v=clamp(red(p)/.3*255,0,255);d[o]=d[o+1]=d[o+2]=v}),nC=imgCanvas(sc.W,sc.H,(p,d,o)=>{const v=clamp(nir(p)/.62*255,0,255);d[o]=d[o+1]=d[o+2]=v});
+ let pick=[pxA%sc.W,Math.floor(pxA/sc.W)];
+ c.addEventListener("pointerdown",e=>{const[x,y]=dpx(c,e);for(const px of xs)if(x>=px&&x<=px+Pw&&y>=y0&&y<=y0+Ph){pick=[clamp(Math.floor((x-px)/Pw*sc.W),0,sc.W-1),clamp(Math.floor((y-y0)/Ph*sc.H),0,sc.H-1)];an.draw()}});
+ function render(T,u){const[s,q]=stageOf(T,D);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;const g=ctx.createLinearGradient(0,0,0,IH);g.addColorStop(0,"#172733");g.addColorStop(1,"#10181f");ctx.fillStyle=g;ctx.fillRect(0,0,IW,IH);ctx.imageSmoothingEnabled=false;
+  const p=pick[1]*sc.W+pick[0],r2=Math.round(red(p)*100)/100,n2=Math.round(nir(p)*100)/100,num=n2-r2,den=n2+r2,nd=num/den;
+  const panel=(i,img,lab,a,sub)=>{ctx.globalAlpha=a;ctx.drawImage(img,xs[i],y0,Pw,Ph);ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=1.5;ctx.strokeRect(xs[i],y0,Pw,Ph);ctx.globalAlpha=1;txt(ctx,lab,xs[i]+Pw/2,y0-22,20,"#fff",a);if(sub)txt(ctx,sub,xs[i]+Pw/2,y0+Ph+20,14,"#a9bccb",a)}
+  panel(0,rC,"Red band",s===0?sm(q*2):1,"leaves absorb red (dark)");panel(1,nC,"Near-infrared band",s===0?sm(q*2-.4):1,"leaves reflect NIR (bright)");
+  const na=s<3?0:sm(q);ctx.globalAlpha=na;if(na>0){const w=Pw*na;ctx.save();ctx.beginPath();ctx.rect(xs[2],y0,w,Ph);ctx.clip();ctx.drawImage(ndviC(sc)[m],xs[2],y0,Pw,Ph);ctx.restore();ctx.strokeStyle="rgba(255,255,255,.7)";ctx.strokeRect(xs[2],y0,Pw,Ph)}ctx.globalAlpha=1;txt(ctx,"NDVI",xs[2]+Pw/2,y0-22,20,"#fff",s<3?.3:1);
+  if(s<3)txt(ctx,"?",xs[2]+Pw/2,y0+Ph/2,60,"#58708a",.8);
+  if(s>=1){const pu=.5+.5*Math.sin(T*6);for(const x of xs){const X=x+(pick[0]+.5)/sc.W*Pw,Y=y0+(pick[1]+.5)/sc.H*Ph;ctx.strokeStyle="#ffe14d";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X,Y,7+pu*3,0,7);ctx.stroke()}}
+  if(s>=1){const a=s===1?sm(q):1;txt(ctx,"NDVI = (NIR - Red) / (NIR + Red)",IW/2,372,34,"#ffe14d",a)}
+  if(s>=2){const st=s===2?q*4:9,L=(i,t,y,col)=>txt(ctx,t,IW/2,y,26,col||"#fff",sm(st-i));
+   L(0,"One synthetic pixel (illustrative values):  Red = "+r2.toFixed(2)+",  NIR = "+n2.toFixed(2),430);L(1,"NDVI = ("+n2.toFixed(2)+" - "+r2.toFixed(2)+") / ("+n2.toFixed(2)+" + "+r2.toFixed(2)+")",482);L(2,"= "+num.toFixed(2)+" / "+den.toFixed(2),532);L(3,"= "+nd.toFixed(2)+"   (dense green leaves)",584,"#8fe0a0")}
+  if(s===3&&q>.3){const a=sm((q-.3)/.4);ctx.globalAlpha=a;const gx=300,gw=552,gy=648;for(let i=0;i<gw;i++){const k=Math.round(i/gw*255)*3;ctx.fillStyle="rgb("+LUT[k]+","+LUT[k+1]+","+LUT[k+2]+")";ctx.fillRect(gx+i,gy,1,22)}ctx.globalAlpha=1;txt(ctx,"0 (bare, dry)",gx,gy+42,15,"#cfe0ee",a,"left");txt(ctx,"1 (dense leaves)",gx+gw,gy+42,15,"#cfe0ee",a,"right");txt(ctx,"NDVI scale",gx+gw/2,gy-14,15,"#cfe0ee",a)}
+  const st=["Two bands from the satellite: red and near-infrared.","The formula turns the two bands into one number.","Worked example on one pixel (click a picture to pick another).","The NDVI picture: one greenness value per pixel."][s];$("#s3stg").textContent=["Two bands","Formula","Worked example","NDVI"][s];$("#s3stg").title=st}
+ const an=Anim("ndvi",c,DUR_(D),render,{btn:"#p3",sl:"#t3"});
+ function DUR_(d){return d.reduce((a,b)=>a+b)}
+})();
+(function(){
+ const c=$("#c3b"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,L=90,R=300,T_=50,B=70,X=m=>L+(IW-L-R)*m/5,Y=v=>IH-B-(IH-B-T_)*v;
+ const CR=[["wheat","Winter wheat","#E69F00","greens early, golden in July, harvested"],["rapeseed","Rapeseed","#009E73","yellow flowers in April and May"],["maize","Maize","#0072B2","sown late, peaks in July"],["potato","Potato","#CC79A7","peaks in July, dies back in August"],["sunflower","Sunflower","#D55E00","late, peaks July to August"],["grass","Grassland","#666666","flat, mown in stripes"]];
+ function cr(p,t){const n=p.length,i=clamp(Math.floor(t),0,n-2),f=t-i,a=p[Math.max(0,i-1)],b=p[i],c2=p[i+1],d=p[Math.min(n-1,i+2)];return .5*(2*b+(-a+c2)*f+(2*a-5*b+4*c2-d)*f*f+(-a+3*b-3*c2+d)*f*f*f)}
+ function render(T){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#fffdf7";ctx.fillRect(0,0,IW,IH);ctx.strokeStyle="#e2d9c2";ctx.lineWidth=1;
+  for(let m=0;m<6;m++){ctx.beginPath();ctx.moveTo(X(m),T_);ctx.lineTo(X(m),IH-B);ctx.stroke();txt(ctx,MS[m],X(m),IH-B+24,18,"#6b6556")}
+  for(let v=0;v<=1;v+=.25){ctx.beginPath();ctx.moveTo(L,Y(v));ctx.lineTo(IW-R,Y(v));ctx.stroke();txt(ctx,v.toFixed(2),L-10,Y(v),16,"#6b6556",1,"right")}
+  ctx.save();ctx.translate(26,IH/2);ctx.rotate(-PI/2);txt(ctx,"NDVI (greenness)",0,0,17,"#6b6556");ctx.restore();
+  CR.forEach((cw,i)=>{const p=CROPS[cw[0]].n,t0=i*.9,pr=clamp((T-t0)/2,0,1),col=cw[2];ctx.strokeStyle=col;ctx.lineWidth=4;ctx.lineJoin="round";ctx.beginPath();const N=60,top=Math.floor(N*pr);for(let k=0;k<=top;k++){const t=k/N*5,x=X(t),y=Y(clamp(cr(p,t),0,1));k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+   if(pr>0){const t=pr*5;ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(t),Y(clamp(cr(p,t),0,1)),6,0,7);ctx.fill()}
+   const ly=70+i*70,a=sm((T-t0)/.6);ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fillRect(IW-R+20,ly-14,28,6);txt(ctx,cw[1],IW-R+58,ly-8,18,"#2a2822",1,"left");txt(ctx,cw[3],IW-R+58,ly+16,13.5,"#6b6556",1,"left",400);ctx.globalAlpha=1});
+  if(T>7)txt(ctx,"Each crop has its own curve: that is what separates neighbouring fields.",L+(IW-L-R)/2,24,20,"#7a5c3a",sm((T-7)/.8))}
+ Anim("calendar",c,11,render,{btn:"#p3b"});
+})();
+
+/* ================= 4. why one image fails ================= */
+(function(){
+ const a=$("#c4a"),b=$("#c4b"),ca=a.getContext("2d"),cb=b.getContext("2d"),IW=a.width,IH=a.height,sc=MAIN,ww=44,tr={k:IW/ww,ox:-(clamp(PAIR.sx-ww/2,0,sc.W-ww))*IW/ww,oy:-(clamp(PAIR.sy-ww*IH/IW/2,0,sc.H-ww*IH/IW))*IW/ww};
+ function render(T,u){const t=clamp(T/9,0,1)*5,g=Math.abs(ndAt(sc,pxA,t)-ndAt(sc,pxB,t)),p=sm((g-.06)/.2);
+  paintIm(ca,sc,4,"rgb",tr,IW,IH);paintIm(cb,sc,t,"rgb",tr,IW,IH);pill(ca,"Where is the border?",IW/2,IH-34,22,1);strokeCh(cb,pairEdges,tr,"#ffffff",3,1,p);
+  $("#s4stg").textContent=MONTHS[Math.min(5,Math.round(t))];$("#gm").style.width=Math.round(clamp(g/.5,0,1)*100)+"%";
+  $("#s4cap").textContent=g<.06?"The two fields look the same here. No border can be seen.":g<.2?"The fields start to differ. The border begins to show.":"Clearly different: the border can be drawn."}
+ Anim("split",a,12,render,{btn:"#p4",sl:"#t4"});
+})();
+(function(){
+ const c=$("#c4c"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,TS=sc.TS,W=sc.W,D=[5.5,5.5];
+ let best=null,bs=9;for(let y=0;y<sc.H;y++)for(let x=0;x<W;x++){if(Math.hypot(x+.5-PAIR.sx,y+.5-PAIR.sy)>6)continue;let na=0,nb=0;for(let j=0;j<TS;j++)for(let i=0;i<TS;i++){const l=sc.hr[(y*TS+j)*sc.TW+x*TS+i];if(l===PA)na++;if(l===PB)nb++}if(na+nb<9)continue;const sc2=Math.abs(na-nb);if(sc2<bs||(sc2===bs&&na>nb)){bs=sc2;best={x,y,fa:na/9,fb:nb/9}}}
+ const mx=best.x+.5,my=best.y+.5,d4=bake(sc).m[5].getContext("2d",{willReadFrequently:true}).getImageData(0,0,sc.TW,sc.TH).data,colAt=f=>{const d=d4;let s=[0,0,0],n=0;for(let p=0;p<sc.TW*sc.TH;p++)if(sc.hr[p]===f){s[0]+=d[p*4];s[1]+=d[p*4+1];s[2]+=d[p*4+2];n++}return s.map(v=>Math.round(v/n))};
+ const cA=colAt(PA),cB=colAt(PB);
+ function render(T,u){const[s,q]=stageOf(T,D),e=s===0?ez(q):1,ww=Math.exp(lerp(Math.log(40),Math.log(11),e)),tr=trWin(IW,lerp(PAIR.sx,mx,e),lerp(PAIR.sy,my,e),ww);tr.oy=IH/2-lerp(PAIR.sy,my,e)*tr.k;
+  paintIm(ctx,sc,5,"rgb",tr,IW,IH);
+  ctx.save();ctx.setLineDash([10,7]);strokeCh(ctx,pairEdges,tr,"#ffffff",3,Math.min(1,e*1.5));ctx.restore();
+  if(s===1){const a=sm(q*2),X=tr.ox+best.x*tr.k,Y=tr.oy+best.y*tr.k;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle="#ffe14d";ctx.lineWidth=5;ctx.strokeRect(X,Y,tr.k,tr.k);ctx.restore();
+   const bx=X+tr.k+40,by=Y-130;ctx.save();ctx.globalAlpha=a;ctx.fillStyle="rgba(15,22,28,.88)";ctx.beginPath();ctx.roundRect(bx,by,360,200,14);ctx.fill();ctx.restore();
+   const w=130,h=90,sx=bx+30,sy=by+36;ctx.save();ctx.globalAlpha=a;ctx.fillStyle="rgb("+cA.join(",")+")";ctx.fillRect(sx,sy,w,h);ctx.fillStyle="rgb("+cB.join(",")+")";ctx.beginPath();ctx.moveTo(sx+w,sy);ctx.lineTo(sx+w,sy+h);ctx.lineTo(sx+w*(1-best.fb/(best.fa+best.fb)),sy+h);ctx.lineTo(sx+w*(1-best.fb/(best.fa+best.fb)),sy);ctx.fill();ctx.restore();
+   txt(ctx,"One 10 m pixel",bx+180,by+20,17,"#fff",a);txt(ctx,"about "+Math.round(best.fa*10)*10+"% field X",bx+180,by+82,17,"#fff",a,"left");ctx.textAlign="left";txt(ctx,"about "+Math.round(best.fb*10)*10+"% field Y",bx+180,by+112,17,"#fff",a,"left");txt(ctx,"Its colour is a blend,",bx+180,by+152,15,"#cfe0ee",a);txt(ctx,"so the edge looks soft.",bx+180,by+174,15,"#cfe0ee",a)}
+  else pill(ctx,"Zooming in on the border (August, when the two fields differ)",IW/2,IH-36,21);
+  $("#s4ccap").textContent=s===0?"Zooming in on the border: the pixel grid appears.":"At a field edge, one 10 m pixel covers parts of two fields, so its colour is a blend. This is one reason boundaries are hard to find."}
+ Anim("mixed",c,11,render,{btn:"#p4c",sl:"#t4c"});
+})();
+/* ================= 5. SLIC ================= */
+function domLab(lab,f){const cnt=new Map();for(let p=0;p<MAIN.P;p++)if(MAIN.ref[p]===f)cnt.set(lab[p],(cnt.get(lab[p])||0)+1);let b=-1,bn=0;for(const[l,n]of cnt)if(n>bn){bn=n;b=l}return b}
+(function(){
+ const c=$("#c5"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,tr=trFull(sc,IW),sl=$("#m5"),cache={};
+ function getS(v){const key=Math.round(v/25);if(!cache[key]){const m=.03+.5*Math.pow(key*25/1000,1.4),r=slic(feat6,6,sc.W,sc.H,100,m,6,true);r.ch=[];cache[key]=r}return cache[key]}
+ function chAt(r,i){if(i<1)return null;if(!r.ch[i])r.ch[i]=chainsOfLab(i>=6?r.labels:r.hist[i].lab,sc.W,sc.H);return r.ch[i]}
+ function render(T,u){const r=getS(+sl.value),its=clamp(T/11,0,1)*6,i=Math.min(5,Math.floor(its)),f=its-i,a=r.hist[i],b=r.hist[i+1];
+  paintIm(ctx,sc,4,"rgb",tr,IW,IH);ctx.fillStyle="rgba(10,12,8,.22)";ctx.fillRect(0,0,IW,IH);
+  const oi=i+(f>.5?1:0),ch=chAt(r,oi);if(ch)strokeCh(ctx,ch,tr,"#ffffff",2.2,1);
+  const e=sm(f);for(let j=0;j<a.cx.length;j++){const x0=a.cx[j]*tr.k,y0=a.cy[j]*tr.k,x=lerp(a.cx[j],b.cx[j],e)*tr.k,y=lerp(a.cy[j],b.cy[j],e)*tr.k;if(f>0){ctx.strokeStyle="rgba(255,225,77,.8)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke()}ctx.fillStyle="#ffe14d";ctx.strokeStyle="rgba(0,0,0,.75)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.stroke()}
+  const n=its<=0?0:Math.min(6,Math.ceil(its-.001));$("#s5stg").textContent=n===0?"Start: grid seeds":n>=6&&its>=5.99?"Final regions":"Iteration "+Math.max(1,n)+" of 6";
+  $("#s5cap").textContent=n===0?"Seeds start on a regular grid.":its>=5.99?"Done. Compact small regions that follow colour edges. Slide compactness to trade edge-following against tidy shapes.":"Each pixel joins the nearest seed (similar over six months and close by). Then each seed moves to the middle of its pixels (yellow trails)."}
+ const an=Anim("slic",c,14,render,{btn:"#p5",sl:"#t5"});sl.addEventListener("input",()=>an.draw());
+})();
+
+/* ================= 6. merging ================= */
+(function(){
+ const c=$("#c6"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,sl=$("#t6"),pp=pipeline(sc,[0,1,2,3,4,5],60,false),mg=pp.merges,nR=pp.slic.nR,maxC=mg[mg.length-1][2],MAPW=640,tr={k:MAPW/96,ox:16,oy:62};
+ const nn=nR+mg.length,chd=new Array(nn),cur=[...Array(nR).keys()];for(let i=0;i<mg.length;i++){chd[nR+i]=[cur[mg[i][0]],cur[mg[i][1]]];cur[mg[i][0]]=nR+i}
+ const root=nn-1,xo=new Float32Array(nn);let leafN=0;(function dfs(n){if(n<nR){xo[n]=leafN++;return}const[a,b]=chd[n];dfs(a);dfs(b);xo[n]=(xo[a]+xo[b])/2})(root);
+ const yv=n=>n<nR?0:Math.cbrt(mg[n-nR][2]/maxC),DX=720,DY=84,DW=410,DH=320,X=n=>DX+xo[n]/(nR-1)*DW,Y=n=>DY+DH-yv(n)*DH;
+ let st={k:-1},manual=false;
+ function state(k){if(st.k===k)return st;const m=mergedLabels(pp.slic.labels,nR,mg,k),n=m.n,cnt=new Float64Array(n),sx=new Float64Array(n),sy=new Float64Array(n),sf=new Float64Array(n*6),es=new Set();
+  for(let p=0;p<sc.P;p++){const l=m.lab[p];cnt[l]++;sx[l]+=p%sc.W+.5;sy[l]+=Math.floor(p/sc.W)+.5;for(let d=0;d<6;d++)sf[l*6+d]+=feat6[p*6+d];const x=p%sc.W;for(const q of[x<sc.W-1?p+1:-1,p<sc.P-sc.W?p+sc.W:-1]){if(q<0)continue;const a=l,b=m.lab[q];if(a!==b)es.add(a<b?a*n+b:b*n+a)}}
+  m.cen=[];for(let i=0;i<n;i++)m.cen.push([sx[i]/cnt[i],sy[i]/cnt[i]]);m.edges=[];let mn=1e9,mi=-1,mx=0;
+  for(const key of es){const a=Math.floor(key/n),b=key%n;let sq=0;for(let d=0;d<6;d++){const e=sf[a*6+d]/cnt[a]-sf[b*6+d]/cnt[b];sq+=e*e}const cost=cnt[a]*cnt[b]/(cnt[a]+cnt[b])*sq/6;m.edges.push([a,b,cost]);if(cost<mn){mn=cost;mi=m.edges.length-1}if(cost>mx)mx=cost}
+  m.mn=mi;m.mx=mx;m.ch=chainsOfLab(m.lab,sc.W,sc.H);m.cols=meanCols(m.lab,n,sc);m.k=k;st=m;return m}
+ function render(T,u){if(!manual)sl.value=Math.round(1000*sm(clamp(T/15.5,0,1)));
+  const s=+sl.value,tau=maxC*Math.pow(s/1000,3);let k=0;{let lo=0,hi=mg.length;while(lo<hi){const m=(lo+hi)>>1;if(mg[m][2]<=tau)lo=m+1;else hi=m}k=lo}
+  const m=state(k);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;const g=ctx.createLinearGradient(0,0,0,IH);g.addColorStop(0,"#172733");g.addColorStop(1,"#10181f");ctx.fillStyle=g;ctx.fillRect(0,0,IW,IH);
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(compC(sc),tr.ox,tr.oy,MAPW,MAPW*2/3);fillLab(ctx,m.lab,m.cols,sc,tr,.86);strokeCh(ctx,m.ch,tr,"#ffffff",2,1);
+  for(let i=0;i<m.edges.length;i++){const[a,b,cost]=m.edges[i],f=clamp(cost/(m.mx+1e-9),0,1),hot=i===m.mn&&k<mg.length-1;ctx.strokeStyle=hot?"#ffe14d":"rgb("+Math.round(lerp(90,235,f))+","+Math.round(lerp(210,90,f))+",90)";ctx.lineWidth=hot?6:2.4;ctx.beginPath();ctx.moveTo(tr.ox+m.cen[a][0]*tr.k,tr.oy+m.cen[a][1]*tr.k);ctx.lineTo(tr.ox+m.cen[b][0]*tr.k,tr.oy+m.cen[b][1]*tr.k);ctx.stroke()}
+  for(const q of m.cen){ctx.fillStyle="#fff";ctx.strokeStyle="rgba(0,0,0,.8)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(tr.ox+q[0]*tr.k,tr.oy+q[1]*tr.k,6,0,7);ctx.fill();ctx.stroke()}
+  const fused=domLab(m.lab,PA)===domLab(m.lab,PB),ring=[tr.ox+PAIR.sx*tr.k,tr.oy+PAIR.sy*tr.k];ctx.save();ctx.setLineDash([8,6]);ctx.strokeStyle=fused?"#E69F00":"#56B4E9";ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(ring[0],ring[1],34,0,7);ctx.stroke();ctx.restore();
+  const stt=m.n>MAIN.R*1.5?"Over-segmented":m.n<MAIN.R*.72?"Under-segmented":"Close to the true field map";$("#s6stg").textContent=stt;
+  txt(ctx,"Graph: nodes = regions, edges = neighbours (green cheap, red costly)",16+MAPW/2,46,18,"#cfe0ee");txt(ctx,"Regions left: "+m.n+"    Look-alike pair (circled): "+(fused?"fused":"kept apart"),16+MAPW/2,62+MAPW*2/3+28,18,fused?"#ffcf8a":"#9fd4f5");
+  /* dendrogram */
+  txt(ctx,"Merge tree (dendrogram)",DX-8,46,18,"#cfe0ee",1,"left");ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=1;ctx.strokeRect(DX-8,DY-8,DW+16,DH+16);
+  ctx.lineJoin="round";for(let i=0;i<mg.length;i++){const n=nR+i,[a,b]=chd[n],y=Y(n);ctx.strokeStyle=i<k?"rgb("+m.cols[m.rm[mg[i][0]]].map(v=>Math.round(clamp(v*1.1+25,0,255))).join(",")+")":"rgba(190,200,210,.35)";ctx.lineWidth=i<k?2.4:1.4;ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(a),y);ctx.lineTo(X(b),y);ctx.lineTo(X(b),Y(b));ctx.stroke()}
+  for(let l=0;l<nR;l++){const cc=m.cols[m.rm[l]];ctx.fillStyle="rgb("+cc.map(v=>Math.round(clamp(v*1.1+25,0,255))).join(",")+")";ctx.beginPath();ctx.arc(X(l),DY+DH+4,3.2,0,7);ctx.fill()}
+  const yc=DY+DH-(s/1000)*DH;ctx.save();ctx.setLineDash([9,6]);ctx.strokeStyle="#ff7a59";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(DX-8,yc);ctx.lineTo(DX+DW+8,yc);ctx.stroke();ctx.restore();txt(ctx,"tau",DX+DW-12,yc-14,18,"#ff9b7d");
+  ctx.save();ctx.translate(DX-22,DY+DH/2);ctx.rotate(-PI/2);txt(ctx,"cost to join (low to high)",0,0,14,"#9fb2c2");ctx.restore();
+  const wy=470,sp=(T*.7)%5,L=(i,t,y,col,sz)=>txt(ctx,t,DX,y,sz||19,col||"#fff",sm(sp*1.4-i*.8+.6),"left");
+  txt(ctx,"Cost of joining regions A and B",DX,wy,20,"#ffe14d",1,"left");L(0,"cost = (nA x nB / (nA + nB)) x |mean A - mean B|^2",wy+34,"#fff",18);L(1,"in words: how much the variation inside grows",wy+64,"#cfe0ee",16);
+  txt(ctx,"Toy example (illustrative numbers)",DX,wy+104,17,"#9fb2c2",1,"left");L(2,"nA = 40 pixels, nB = 60 pixels, |mean A - mean B|^2 = 0.02",wy+134,"#fff",16);L(3,"cost = (40 x 60 / 100) x 0.02 = 0.48",wy+164,"#8fe0a0",19);
+  $("#s6cap").textContent=stt==="Over-segmented"?"Tau is low: only the cheapest joins happen. Every field stays cut into many small pieces.":stt==="Under-segmented"?"Tau is high: even costly joins are allowed. Neighbouring fields with similar phenology fuse into one region.":"Tau is in the middle: pieces of a field are joined, different fields stay apart."}
+ const an=Anim("merge",c,19,render,{btn:"#p6"});sl.addEventListener("input",()=>{manual=true;an.playing=false;$("#p6").textContent="Play";an.draw()});$("#p6").addEventListener("click",()=>{manual=false});
+ const sk=an.seek;window.__expl.merge=T=>{manual=false;sk(T)};
+})();
+
+/* ================= 7. other methods ================= */
+(function(){
+ const c=$("#c7"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,W=sc.W,H=sc.H,pw=480,ph=320,pos=[[60,70],[612,70],[60,430],[612,430]],tt=["A1: one July image","Edge baseline","Pixel clustering (k-means style)","Ours: superpixels + merging"];
+ const ppA=pipeline(sc,[4],170),labA=finalLabels(ppA,kForCount(ppA,sc.R)),chA=chainsOfLab(labA,W,H),fusedA=domLab(labA,PA)===domLab(labA,PB);
+ const mag=new Float32Array(sc.P);for(let b=0;b<6;b++){const v=sc.nd[b];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const p=y*W+x,gx=v[p-W+1]+2*v[p+1]+v[p+W+1]-v[p-W-1]-2*v[p-1]-v[p+W-1],gy=v[p+W-1]+2*v[p+W]+v[p+W+1]-v[p-W-1]-2*v[p-W]-v[p-W+1];mag[p]+=gx*gx+gy*gy}}
+ let mx=0;for(let p=0;p<sc.P;p++){mag[p]=Math.sqrt(mag[p]);if(mag[p]>mx)mx=mag[p]}const srt=Float32Array.from(mag).sort(),thr=srt[Math.floor(sc.P*.8)];
+ const eMap=imgCanvas(W,H,(p,d,o)=>{const v=clamp(mag[p]/(mx*.5),0,1)*255;d[o]=d[o+1]=d[o+2]=v});
+ const eLine=imgCanvas(W,H,(p,d,o)=>{const x=p%W,y=(p/W)|0,on=x>0&&y>0&&x<W-1&&y<H-1&&mag[p]>thr&&((mag[p]>=mag[p-1]&&mag[p]>=mag[p+1])||(mag[p]>=mag[p-W]&&mag[p]>=mag[p+W]));d[o]=d[o+1]=d[o+2]=on?255:20});
+ const kk=30,rk=mulberry32(77),cen=[];for(let i=0;i<kk;i++){const p=Math.floor(rk()*sc.P);cen.push(Array.from(feat6.slice(p*6,p*6+6)))}
+ const kl=new Int16Array(sc.P);for(let it=0;it<9;it++){const s=cen.map(()=>new Float64Array(7));for(let p=0;p<sc.P;p++){let b=0,bd=1e9;for(let i=0;i<kk;i++){let d=0;for(let q=0;q<6;q++){const e=feat6[p*6+q]-cen[i][q];d+=e*e}if(d<bd){bd=d;b=i}}kl[p]=b;for(let q=0;q<6;q++)s[b][q]+=feat6[p*6+q];s[b][6]++}for(let i=0;i<kk;i++)if(s[i][6])for(let q=0;q<6;q++)cen[i][q]=s[i][q]/s[i][6]}
+ const kcol=Array.from({length:kk},(_,i)=>[0,1,2].map(q=>Math.round(130+105*Math.cos((i*137.5+q*120)*PI/180)))),kC=imgCanvas(W,H,(p,d,o)=>{const q=kcol[kl[p]];d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2]});
+ function render(T,u){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;const g=ctx.createLinearGradient(0,0,0,IH);g.addColorStop(0,"#172733");g.addColorStop(1,"#10181f");ctx.fillStyle=g;ctx.fillRect(0,0,IW,IH);
+  for(let i=0;i<4;i++){const[x,y]=pos[i],p=sm((T-i*4)/3.2),tr={k:pw/96,ox:x,oy:y};txt(ctx,tt[i],x+pw/2,y-24,21,"#fff",1);
+   ctx.save();ctx.beginPath();ctx.rect(x,y,pw,ph);ctx.clip();ctx.fillStyle="#0c1218";ctx.fillRect(x,y,pw,ph);ctx.imageSmoothingEnabled=true;
+   if(i===0||i===3){ctx.globalAlpha=1;ctx.drawImage(bake(sc).m[4],x,y,pw,ph);ctx.fillStyle="rgba(10,12,8,.2)";ctx.fillRect(x,y,pw,ph);strokeCh(ctx,i===0?chA:clMain.pred,tr,"#ffffff",2.2,1,p)}
+   else if(i===1){ctx.imageSmoothingEnabled=false;ctx.globalAlpha=sm(p*2);ctx.drawImage(eMap,x,y,pw,ph);ctx.globalAlpha=sm(p*2-1);ctx.drawImage(eLine,x,y,pw,ph)}
+   else{ctx.imageSmoothingEnabled=false;ctx.save();ctx.beginPath();ctx.rect(x,y,pw*p,ph);ctx.clip();ctx.drawImage(kC,x,y,pw,ph);ctx.restore()}
+   ctx.restore();ctx.strokeStyle="rgba(255,255,255,.6)";ctx.lineWidth=1.5;ctx.strokeRect(x,y,pw,ph);
+   if(p>.92){const lab=i===0?(fusedA?"misses the look-alike border":"still confuses other fields"):i===1?"lines with gaps and stray bits":i===2?"labels pixels, not fields: no outlines":"fields follow the borders";pill(ctx,lab,x+pw/2,y+ph-22,16,sm((p-.92)/.08))}}}
+ Anim("methods",c,20,render,{btn:"#p7",sl:"#t7"});
+ const f=$("#c7f"),fx=f.getContext("2d"),fw=560,fh=373,ch2=chainsOfLab(pp6.slic.labels,W,H);
+ Anim("floors",f,8,(T,u)=>{fx.setTransform(1,0,0,1,0,0);fx.fillStyle="#10181f";fx.fillRect(0,0,f.width,f.height);[[10,"Floor 1: a plain grid"],[582,"Floor 2: plain superpixels, no merging"]].forEach(([x,t],i)=>{fx.imageSmoothingEnabled=true;fx.drawImage(bake(sc).m[4],x,8,fw,fh);fx.fillStyle="rgba(10,12,8,.25)";fx.fillRect(x,8,fw,fh);const p=sm(u*1.6);
+   if(i===0){fx.strokeStyle="#fff";fx.lineWidth=2.4;fx.beginPath();for(let q=1;q<8;q++){fx.moveTo(x+q*fw/8,8);fx.lineTo(x+q*fw/8,8+fh*p)}for(let q=1;q<6;q++){fx.moveTo(x,8+q*fh/6);fx.lineTo(x+fw*p,8+q*fh/6)}fx.stroke()}
+   else strokeCh(fx,ch2,{k:fw/96,ox:x,oy:8},"#fff",2,1,p);pill(fx,t,x+fw/2,fh-8,17)})},{hold:3});
+})();
+
+/* ================= 8. checking ================= */
+(function(){
+ const c=$("#c8a"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN;
+ let ch0=clMain.ref[0];for(const q of clMain.ref)if(q.len>ch0.len)ch0=q;
+ const rp=[];{const P=ch0.p;let acc=0,next=0;for(let i=1;i<P.length/2;i++){const sx=P[i*2-2],sy=P[i*2-1],ex=P[i*2],ey=P[i*2+1],l=Math.hypot(ex-sx,ey-sy);while(next<=acc+l){const f=(next-acc)/l;rp.push([sx+(ex-sx)*f,sy+(ey-sy)*f]);next+=.35}acc+=l}}
+ const n=rp.length,pr=[],sp=[];for(let i=0;i<n;i++){const a=rp[Math.max(0,i-1)],b=rp[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,s=i*.35,d=1.3*Math.sin(s*.45)+.9*Math.sin(s*1.1+1),fr=i/n;pr.push(fr>.42&&fr<.56?null:[rp[i][0]+nx*d,rp[i][1]+ny*d]);sp.push(fr>.72&&fr<.86?[rp[i][0]+nx*3.6,rp[i][1]+ny*3.6]:null)}
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of rp){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}
+ const wx=x1-x0+14,wy=y1-y0+14,k=Math.min(IW/wx,IH/wy),tr={k,ox:clamp(IW/2-(x0+x1)/2*k,IW-96*k,0),oy:clamp(IH/2-(y0+y1)/2*k,IH-64*k,0)};
+ const mind=(p,arr,step)=>{let b=1e9;for(let i=0;i<arr.length;i+=step){const q=arr[i];if(!q)continue;const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<b)b=d}return b};
+ const X=p=>tr.ox+p[0]*k,Y=p=>tr.oy+p[1]*k;
+ function render(T,u){const tol=.25+2.2*(.5-.5*Math.cos(2*PI*u));paintIm(ctx,sc,4,"rgb",tr,IW,IH);ctx.fillStyle="rgba(10,12,8,.5)";ctx.fillRect(0,0,IW,IH);
+  ctx.lineCap=ctx.lineJoin="round";ctx.strokeStyle="rgba(255,255,255,.26)";ctx.lineWidth=2*tol*k;ctx.beginPath();rp.forEach((p,i)=>i?ctx.lineTo(X(p),Y(p)):ctx.moveTo(X(p),Y(p)));ctx.stroke();
+  ctx.setLineDash([6,6]);ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();rp.forEach((p,i)=>i?ctx.lineTo(X(p),Y(p)):ctx.moveTo(X(p),Y(p)));ctx.stroke();ctx.setLineDash([]);
+  const hit=[],miss=[];const seg=(arr,forcedMiss)=>{for(let i=1;i<arr.length;i++){const a=arr[i-1],b=arr[i];if(!a||!b)continue;const d=mind(b,rp,2);(!forcedMiss&&d<=tol?hit:miss).push([a,b])}};seg(pr,false);seg(sp,true);
+  const all=pr.concat(sp),lost=[];for(let i=1;i<n;i++){if(mind(rp[i],all,2)>tol)lost.push([rp[i-1],rp[i]])}
+  const dr=(L,col)=>{ctx.strokeStyle="rgba(8,6,2,.7)";ctx.lineWidth=8;ctx.beginPath();for(const[a,b]of L){ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b))}ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=4.5;ctx.beginPath();for(const[a,b]of L){ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b))}ctx.stroke()};
+  dr(lost,COL.miss);dr(miss,COL.extra);dr(hit,COL.match);
+  pill(ctx,"Buffer around the reference line: "+tol.toFixed(1)+" pixels (toy example)",IW/2,40,22);
+  [[COL.match,"predicted, inside the buffer"],[COL.extra,"predicted, outside (extra)"],[COL.miss,"reference not found (missed)"]].forEach(([cl,t],i)=>{const x=60+i*370;ctx.fillStyle=cl;ctx.fillRect(x,IH-40,30,8);txt(ctx,t,x+40,IH-36,16,"#fff",1,"left")});
+  $("#s8astg").textContent="Buffer "+tol.toFixed(1)+" px"}
+ Anim("match",c,14,render,{btn:"#p8a",sl:"#t8a"});
+})();
+(function(){
+ const c=$("#c8b"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,oc=document.createElement("canvas");oc.width=162;oc.height=144;const ox=oc.getContext("2d",{willReadFrequently:true});
+ function blob(g,cx,cy,rx,ry,rot,ph){g.beginPath();for(let i=0;i<=64;i++){const a=i/64*2*PI,r=1+.07*Math.sin(3*a+ph)+.05*Math.sin(5*a+2*ph),x=Math.cos(a)*r*rx,y=Math.sin(a)*r*ry,X=cx+x*Math.cos(rot)-y*Math.sin(rot),Y=cy+x*Math.sin(rot)+y*Math.cos(rot);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.closePath()}
+ function render(T,u){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;const gr=ctx.createLinearGradient(0,0,0,IH);gr.addColorStop(0,"#172733");gr.addColorStop(1,"#10181f");ctx.fillStyle=gr;ctx.fillRect(0,0,IW,IH);
+  const A=[290,300,170,120,.2,.5],B=[290+75*Math.sin(T*.6),300+34*Math.cos(T*.45),170*(1+.12*Math.sin(T*.8)),120*(1+.12*Math.cos(T*.55)),.2+.25*Math.sin(T*.4),1.3];
+  ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,162,144);ox.setTransform(.3,0,0,.3,-6,-18);ox.globalCompositeOperation="source-over";ox.fillStyle="rgb(255,0,0)";blob(ox,...A);ox.fill();ox.globalCompositeOperation="lighter";ox.fillStyle="rgb(0,255,0)";blob(ox,...B);ox.fill();
+  const d=ox.getImageData(0,0,162,144).data;let I=0,U=0;for(let i=0;i<d.length;i+=4){const r=d[i]>128,g=d[i+1]>128;if(r&&g)I++;if(r||g)U++}const iou=U?I/U:0;
+  blob(ctx,...A);ctx.fillStyle="rgba(0,114,178,.35)";ctx.fill();ctx.strokeStyle="#56B4E9";ctx.lineWidth=4;ctx.stroke();
+  blob(ctx,...B);ctx.fillStyle="rgba(230,159,0,.30)";ctx.fill();ctx.strokeStyle="#E69F00";ctx.lineWidth=4;ctx.stroke();
+  ctx.save();blob(ctx,...A);ctx.clip();blob(ctx,...B);ctx.fillStyle="rgba(120,220,120,.55)";ctx.fill();ctx.restore();
+  txt(ctx,"Reference (blue)",120,92,18,"#9fd4f5");txt(ctx,"Prediction (orange)",470,92,18,"#ffcf8a");
+  txt(ctx,"IoU = overlap / union",290,48,22,"#fff");txt(ctx,"Toy example value: "+iou.toFixed(2),290,544,22,"#8fe0a0");
+  /* over / under */
+  const p1=sm((T-1)/4),p2=sm((T-6)/4);ctx.strokeStyle="rgba(255,255,255,.2)";ctx.beginPath();ctx.moveTo(600,20);ctx.lineTo(600,IH-20);ctx.stroke();
+  txt(ctx,"Over-segmentation: one field in pieces",800,38,19,"#fff");
+  const R=[865,160,200,85,0,1.2];blob(ctx,...R);ctx.fillStyle="rgba(0,114,178,.2)";ctx.fill();ctx.strokeStyle="#56B4E9";ctx.lineWidth=4;ctx.stroke();
+  ctx.save();blob(ctx,...R);ctx.clip();const xs=[800,915],cl=["rgba(230,159,0,.35)","rgba(0,158,115,.35)","rgba(204,121,167,.35)"];
+  [[600,xs[0]],[xs[0],xs[1]],[xs[1],1130]].forEach(([a,b],i)=>{ctx.fillStyle=cl[i];ctx.globalAlpha=p1;ctx.fillRect(a,50,b-a,230)});ctx.globalAlpha=1;
+  ctx.strokeStyle="#E69F00";ctx.lineWidth=5;for(const x of xs){ctx.beginPath();ctx.moveTo(x,60);ctx.lineTo(x+14,60+210*p1);ctx.stroke()}ctx.restore();
+  txt(ctx,"Under-segmentation: several fields fused",865,318,19,"#fff");
+  const U3=[[725,430,70,62,0,.4],[865,440,70,62,0,1.1],[1005,430,70,62,0,2]];U3.forEach((b,i)=>{blob(ctx,...b);ctx.fillStyle="rgba(0,114,178,.2)";ctx.fill();ctx.strokeStyle="#56B4E9";ctx.lineWidth=4;ctx.stroke()});
+  ctx.globalAlpha=p2;blob(ctx,865,436,230,92,0,.8);ctx.strokeStyle="#E69F00";ctx.lineWidth=6;ctx.setLineDash([14,8]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="rgba(230,159,0,.16)";ctx.fill();ctx.globalAlpha=1;
+  if(p2>.5)txt(ctx,"borders between fields are lost",865,545,17,"#ffcf8a",sm((p2-.5)*2))}
+ Anim("iou",c,14,render,{btn:"#p8b",sl:"#t8b"});
+})();
+(function(){
+ const c=$("#c8c"),ctx=c.getContext("2d"),IW=c.width,IH=c.height,sc=MAIN,tr=trFull(sc,IW);
+ let mode="both",div=.5,sweep=!reduced,drag=false;
+ const L={pred:[["#fff","Prediction"]],ref:[["#CC79A7","Reference"]],both:[["#56B4E9","Match"],["#E69F00","Missed"],["#F0E442","Extra"]]};
+ function render(T){const now=performance.now();if(sweep&&!drag)div=.5+.38*Math.sin(now/2400);const dx=div*IW;paintIm(ctx,sc,4,"rgb",tr,IW,IH);
+  ctx.save();ctx.beginPath();ctx.rect(dx,0,IW-dx,IH);ctx.clip();ctx.fillStyle="rgba(10,12,8,.18)";ctx.fillRect(0,0,IW,IH);drawB(ctx,clMain,tr,mode,3,.45+.55*(.5+.5*Math.sin(now/260)));ctx.restore();
+  ctx.fillStyle="#fff";ctx.fillRect(dx-1.5,0,3,IH);ctx.beginPath();ctx.arc(dx,IH/2,24,0,7);ctx.fill();ctx.fillStyle="#1f3a4d";ctx.font="600 22px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("↔",dx,IH/2+1);
+  pill(ctx,"Imagery",90,64,20);pill(ctx,"Boundaries",IW-110,64,20);
+  $("#clegend").innerHTML='<span class="legend">'+L[mode].map(x=>'<span><i style="background:'+x[0]+'"></i>'+x[1]+"</span>").join("")+"</span>"}
+ c.addEventListener("pointerdown",e=>{drag=true;sweep=false;$("#cpl").textContent="Sweep";c.setPointerCapture(e.pointerId);div=clamp(dpx(c,e)[0]/IW,.02,.98)});
+ c.addEventListener("pointermove",e=>{if(drag)div=clamp(dpx(c,e)[0]/IW,.02,.98)});c.addEventListener("pointerup",()=>drag=false);
+ $("#cpl").textContent=sweep?"Pause sweep":"Sweep";$("#cpl").onclick=()=>{sweep=!sweep;$("#cpl").textContent=sweep?"Pause sweep":"Sweep"};
+ document.querySelectorAll("#cmodes [data-m]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;document.querySelectorAll("#cmodes [data-m]").forEach(x=>x.classList.toggle("on",x===b))}));
+ Anim("swipe",c,1000,render,{always:true});window.__expl.swipeSet=(d,m)=>{sweep=false;div=d;if(m)mode=m};
+})();
+
+/* ================= 9. flow ================= */
+(function(){
+ const svg=$("#flow"),ids=["f1","f2","f3","f4","f5","f6","f7","f8","a1","a2","a3","a4","a5","a6"],steps=[["f1"],["a1","f2"],["f5","f6","a4","a5"],["a2","f3"],["a3","f4"],["f7","a6"],["f8"]];
+ function render(T){const st=Math.min(6,Math.floor(T/2)),lit=new Set();for(let i=0;i<=st;i++)steps[i].forEach(x=>lit.add(x));
+  for(const id of ids){const el=svg.querySelector("#"+id),on=lit.has(id),isA=id[0]==="a";el.setAttribute("class",isA?"ar"+(id==="a6"?" dash":"")+(on?" lit":""):"nd"+(on?(id==="f7"?" warn":" lit"):""))}}
+ Anim("flow",svg,15,render,{btn:"#p9",hold:2.5});
+})();
+
+/* ================= 10. regions ================= */
+(function(){
+ const cs=["#r1","#r2","#r3"].map($),names=["France","Austria","Punjab"],ctxs=cs.map(c=>c.getContext("2d")),IW=768,IH=512;let grid=false;
+ $("#rg").onclick=e=>{grid=!grid;e.target.textContent=grid?"Show the whole area":"Show the 10 m pixels"};
+ function render(T,u){names.forEach((n,i)=>{const sc=regionScene(n),a=2*PI*u+i*2;let ww,cx,cy;
+  if(grid){ww=16;cx=48+22*Math.sin(a);cy=32+10*Math.cos(a)}else{ww=lerp(96,62,.5-.5*Math.cos(a));cx=48+(96-ww)/2*.8*Math.sin(a*1.3);cy=32+(64-ww*2/3)/2*.8*Math.cos(a)}
+  const tr=trWin(IW,cx,cy,ww);paintIm(ctxs[i],sc,4,"rgb",tr,IW,IH);pill(ctxs[i],n,70,IH-34,20)})}
+ Anim("regions",cs[0],20,render,{always:true});
+})();
+
+/* ================= 11. demo endpoint ================= */
+(function(){
+ const BAN={France:"France validation split. These are selection numbers, not results: parameters were chosen on these same chips.",Austria:"Austria test split: scored once, at the end (template wording; the test split is still closed and nothing has been read)",Punjab:"Unscored illustration: no ground truth exists for these tiles. Parameters frozen on France; not a result."};
+ const c=$("#cd"),ctx=c.getContext("2d"),IW=c.width,IH=c.height;watch(c);
+ let reg="France",arm="A6",view={z:1,cx:48,cy:32},fly=null;
+ const cl_=()=>{if(view.z>=1){const hw=48/view.z,hh=32/view.z;view.cx=clamp(view.cx,hw,96-hw);view.cy=clamp(view.cy,hh,64-hh)}else{view.cx=48;view.cy=32}};
+ function render(){const sc=regionScene(reg),cl=regionPred(reg)[arm];cl_();const k=IW/96*view.z,tr={k,ox:IW/2-view.cx*k,oy:IH/2-view.cy*k};
+  paintIm(ctx,sc,4,"rgb",tr,IW,IH);
+  if($("#l-ndvi").checked){const m=+$("#l-m").value;ctx.save();ctx.globalAlpha=.82;ctx.imageSmoothingEnabled=false;ctx.drawImage(ndviC(sc)[m],tr.ox,tr.oy,96*k,64*k);ctx.restore();if(k>32)drawGrid(ctx,sc,tr,IW,IH,.3)}
+  const p=$("#l-pred").checked,r=$("#l-ref").checked&&SPEC[reg].labelled;
+  if(p&&r)drawB(ctx,cl,tr,"both",2.6);else if(p)drawB(ctx,cl,tr,"pred",2.6);else if(r)drawB(ctx,cl,tr,"ref",2.6);
+  if($("#l-cov").checked){ctx.save();ctx.setLineDash([10,6]);ctx.strokeStyle="#7fe0ff";ctx.lineWidth=2.5;for(let i=0;i<3;i++)for(let j=0;j<3;j++)ctx.strokeRect(tr.ox+(i*32+1)*k,tr.oy+(j*21.3+.7)*k,30*k,19.6*k);ctx.restore()}
+  if(fly){ctx.fillStyle="rgba(10,16,22,"+.35*Math.sin(Math.min(1,fly.t)*PI)+")";ctx.fillRect(0,0,IW,IH)}}
+ function setReg(){const lab=SPEC[reg].labelled;$("#banner").textContent=BAN[reg];$("#l-ref").disabled=!lab;if(!lab)$("#l-ref").checked=false;$("#l-ref-t").textContent=lab?"Reference parcels":"Reference parcels (none: unlabelled)";$("#scores").textContent=lab?"[scores appear here for labelled chips]":"No score: no reference data exists for these tiles.";view={z:1,cx:48,cy:32}}
+ function flyTo(name){if(name===reg&&!fly)return;fly={t:0,to:name,sw:false};const f=$("#fly");f.textContent="Flying to "+name+"...";f.style.opacity=1}
+ $("#reg").addEventListener("change",e=>flyTo(e.target.value));$("#arm").addEventListener("change",e=>{arm=e.target.value;render()});
+ for(const id of["l-pred","l-ref","l-ndvi","l-cov"])$("#"+id).addEventListener("change",render);
+ $("#l-m").addEventListener("input",e=>{$("#l-mo").textContent="2019-0"+(3+ +e.target.value)+"-01";$("#l-ndvi").checked=true;render()});
+ const zoom=f=>{view.z=clamp(view.z*f,1,5);render()};$("#zi").onclick=()=>zoom(1.6);$("#zo").onclick=()=>zoom(1/1.6);
+ let drag=null;c.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,view.cx,view.cy];c.setPointerCapture(e.pointerId)});c.addEventListener("pointerup",()=>drag=null);
+ c.addEventListener("pointermove",e=>{if(!drag||fly)return;const r=c.getBoundingClientRect(),k=IW/96*view.z*(r.width/IW);view.cx=drag[2]-(e.clientX-drag[0])/k;view.cy=drag[3]-(e.clientY-drag[1])/k;render()});
+ setReg();render();setTimeout(()=>regionPred("Austria"),600);setTimeout(()=>regionPred("Punjab"),1800);
+ let last=0;loops.push(ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(!fly)return;fly.t+=dt/1.6;const p=fly.t;
+  if(p<.5)view.z=lerp(1,.4,sm(p/.5));else{if(!fly.sw){fly.sw=true;reg=fly.to;setReg();view.z=.4}view.z=lerp(.4,1,sm((p-.5)/.5))}
+  if(p>=1){fly=null;view.z=1;$("#fly").style.opacity=0}render()});
+ window.__expl.fly=n=>{$("#reg").value=n;flyTo(n)};window.__expl.demoZoom=z=>{view.z=z;render()};
+})();
+
+/* ================= 12. poster ================= */
+(function(){const p=$("#poster");p.querySelectorAll(".pn").forEach((e,i)=>e.style.transitionDelay=(i*.12)+"s");watch(p,()=>p.classList.add("in"))})();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

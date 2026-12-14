@@ -1,0 +1,20 @@
+{
+ "bytes": 31127460,
+ "stac_bytes": 5633956,
+ "decoded_window_bytes": 25493504,
+ "minutes": 48.58,
+ "n_search": 12,
+ "n_windows": 254,
+ "tiles": {
+  "Faisalabad": [
+   "PK_11"
+  ],
+  "Sahiwal": [],
+  "Okara": []
+ },
+ "tile_rule_sha256_after": "5dccd49aa47bf86d79024ecc14d8e4726a370618baf032202a66408f5381034f",
+ "bytes_note": "decoded window bytes plus STAC response bytes; compressed COG blocks are not observable"
+}
+worklog line to write after Fatimah's go: GO PK-tiles (Fatimah, YYYY-MM-DD): "<words>"; pilot 31127460 transferred, 48.58 min
+re-hash line to write first: PK tile_rule.json sha256=5dccd49aa47bf86d79024ecc14d8e4726a370618baf032202a66408f5381034f
+exit 0
