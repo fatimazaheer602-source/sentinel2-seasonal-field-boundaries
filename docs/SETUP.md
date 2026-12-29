@@ -26,20 +26,14 @@ current folder or from `PYTHONPATH`; this matters because the scripts read downl
 
 ```
 python3 -m venv .venv
-.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
-```
-
-`requirements.txt` lists the packages the code was written and tested against, each at an exact version.
-`requirements.lock` is the full list of everything installed in the author's environment, again at exact versions
-(including pip 26.3). To reproduce that environment exactly, install from the lock instead:
-
-```
 .venv/bin/python -m pip install --only-binary=:all: -r requirements.lock
 ```
 
-Note: the frozen-run checks (`verify_frozen`) compare the interpreter's installed packages with `requirements.lock`.
-They can complain on a machine whose packages differ. This affects only the reproduction of the frozen runs, not
-the web app or the unit tests.
+`requirements.lock` holds the exact versions of everything in the author's environment (including pip 26.3), and it
+is what to install.
+
+`requirements.txt` lists only the direct packages. Installing from it alone picks up newer versions of some indirect
+packages; the checks on frozen settings then refuse to run and part of `tests` fails.
 
 ## 3. Get the data
 

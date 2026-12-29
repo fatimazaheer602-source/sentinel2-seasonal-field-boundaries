@@ -88,7 +88,7 @@ A step-by-step tour with screenshots is in [`docs/tutorial/demo-tutorial.md`](do
 
 ```
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.lock
 ```
 
 Then follow [`docs/SETUP.md`](docs/SETUP.md): it covers getting the data, running the web app, the tests and
