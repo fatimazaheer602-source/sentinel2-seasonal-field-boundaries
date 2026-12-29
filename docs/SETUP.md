@@ -248,7 +248,7 @@ npm install
 
 `docs/poster-v3/` is the current poster, and `docs/poster/` and `docs/poster-v2/` are earlier versions.
 
-Poster 2 (`docs/poster-v2/`, A0 portrait; the current poster):
+Poster 2 (`docs/poster-v2/`, A0 portrait; an earlier version):
 
 ```
 bash docs/poster-v2/scripts/build.sh
@@ -268,7 +268,7 @@ Poster 1 is kept for the record.
 
 ## 8. Where to start reading
 
-1. **The poster**: [`docs/poster-v2/poster.pdf`](poster-v2/poster.pdf), the whole project on one page.
+1. **The poster**: [`docs/poster-v3/poster.pdf`](poster-v3/poster.pdf), the whole project on one page.
 2. **The tutorial**: [`docs/tutorial/demo-tutorial.md`](tutorial/demo-tutorial.md), a tour of the web map.
 3. **The decisions**: [`docs/decisions/`](decisions/) holds one short record for each design, method and
    evaluation choice, with the reasoning. Start with `docs/decisions/README.md`.
