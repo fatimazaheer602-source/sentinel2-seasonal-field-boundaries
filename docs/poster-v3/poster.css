@@ -1,0 +1,145 @@
+@page { size: 1000mm 2200mm; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+:root { --gold:#E0A526; --red:#B3261E; --purple:#6B4FA0; --navy:#1F2A55; --light:#F2F3F6; --ink:#1B1F2A }
+html, body { width: 1000mm }
+body { font-family: "Liberation Sans", sans-serif; font-size: 26pt; line-height: 1.25; color: var(--ink);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.page { width: 1000mm; height: 2200mm; display: flex; flex-direction: column; overflow: hidden; background: #fff }
+.row { margin: 10mm 20mm 0; flex: none; min-width: 0 }
+img, svg { display: block }
+ul { padding-left: 10mm } li { margin-bottom: 1.5mm }
+p { margin-bottom: 3mm }
+.cap { font-size: 23pt; line-height: 1.25; margin-top: 2mm }
+.bar { background: var(--navy); color: #fff; font-size: 36pt; font-weight: 700; padding: 1mm 6mm; border-radius: 3mm; margin-bottom: 4mm }
+
+header.row { margin: 0; height: 115mm; background: var(--navy); color: #fff; display: flex; align-items: center; padding: 0 20mm; gap: 15mm }
+.logo { width: 70mm; height: 70mm; object-fit: contain; background: #fff; border-radius: 4mm; padding: 2mm }
+.htext { flex: 1; text-align: center }
+h1 { font-size: 92pt; line-height: 1.08; font-weight: 700 }
+.sub { font-size: 34pt; margin-top: 1mm }
+.names { font-size: 36pt; font-weight: 700; color: var(--gold); margin-top: 2mm }
+.meta { font-size: 28pt; margin-top: 1mm }
+
+.abstract { background: var(--light); border-radius: 4mm; padding: 4mm 10mm }
+.abstract b { color: var(--navy) }
+
+.keys { display: grid; grid-template-columns: 243fr 190fr 243fr 254fr; gap: 10mm }
+.key { border-top: 6pt solid var(--gold); padding-top: 3mm; text-align: center }
+.key .n { font-size: 80pt; font-weight: 700; color: var(--navy); line-height: 1.05 }
+.key .l { line-height: 1.25 }
+
+.glossary { background: var(--light); border-radius: 4mm; padding: 4mm 8mm 4mm; font-size: 24pt }
+.gtitle { font-weight: 700; color: var(--navy); font-size: 29pt; margin-bottom: 3mm }
+.cells { display: flex; gap: 9mm; align-items: flex-start }
+.cells + .cells { margin-top: 4mm }
+.cells > div { flex: 1 1 0; min-width: 0 }
+.cells b { color: var(--navy) }
+
+.r5, .r6, .r9 { display: flex; gap: 14mm; align-items: stretch }
+.cell { display: flex; flex-direction: column; min-width: 0 }
+.third { width: 310.7mm; flex: none }
+.two { width: 635.3mm; flex: none }
+.chart { flex: none }
+.bar.second { margin-top: auto }
+.r5 .cap + .bar.second { margin-top: auto }
+
+.datapair { display: flex; gap: 14mm; margin-top: 1mm }
+.mapcell { width: 310mm; flex: none }
+.gridcell { width: 311.3mm; flex: none }
+.map { position: relative; width: 310mm; height: 239.3mm }
+.map > img { width: 310mm; height: 239.3mm }
+.ml { position: absolute; font-size: 23pt; line-height: 1.15; background: rgba(255,255,255,.9); padding: .5mm 2mm; white-space: nowrap }
+.ml.country { font-weight: 700; color: var(--navy); font-size: 29pt; background: rgba(255,255,255,.82) }
+.ml.km { background: none }
+.ml.bare { background: none; padding: 0 }
+.sq { display: inline-block; width: 6mm; height: 6mm; margin-right: 2.5mm }
+.sq.val { background: #A06BE0 } .sq.test { background: var(--navy) }
+.ndvi { display: grid; grid-template-columns: repeat(3, 97mm); gap: 1mm 3mm; justify-content: center }
+.ndvi figcaption { font-size: 23pt; font-weight: 700; text-align: center }
+.ndvi img { width: 97mm; height: 97mm; image-rendering: pixelated }
+.cbar { height: 6mm; margin-top: 3mm }
+.cbar, .cbl { width: 297mm; margin-left: auto; margin-right: auto }
+.cbl { display: flex; justify-content: space-between; font-size: 23pt }
+
+.full { width: 960mm; flex: none }
+.flow { display: flex; align-items: flex-start; }
+.step { width: 179mm; flex: none }
+.six { position: relative; width: 179mm; height: 119mm }
+.six span { position: absolute; transform: translate(-50%,-50%); font-size: 23pt; font-weight: 700; line-height: 1.15; background: rgba(255,255,255,.9); padding: .3mm 2mm; white-space: nowrap }
+.st { font-size: 26pt; font-weight: 700; height: 14mm; display: flex; align-items: center; justify-content: center; gap: 2.5mm; white-space: nowrap; line-height: 1.15 }
+.num { display: inline-flex; flex: none; width: 11mm; height: 11mm; border-radius: 50%; background: var(--navy); color: #fff; align-items: center; justify-content: center; font-size: 23pt }
+.step img { width: 179mm; height: 119mm; object-fit: cover }
+.sx { margin-top: 2mm; text-align: center; padding: 0 1mm }
+.arrow { width: 10mm; height: 9mm; flex: none; margin: 69mm 3mm 0; fill: var(--navy) }
+.dash { width: 0; border-left: 1.2mm dashed var(--navy); height: 119mm; margin: 14mm 7.4mm 0; flex: none }
+
+.tcap { font-size: 23pt; font-weight: 700; margin-bottom: 2mm }
+table { border-collapse: collapse; width: 100%; font-size: 23pt; line-height: 1.2 }
+.t1 { table-layout: fixed; width: 960mm; border-collapse: separate; border-spacing: 0; font-size: 23pt; line-height: 1.25 }
+.t1 th, .t1 td { padding: 2.5mm 3mm; text-align: left; vertical-align: top }
+.t1 th { background: var(--navy); color: #fff }
+.t1 td { border-bottom: 1.5pt solid #c6cad6 }
+.t1 .an { font-size: 24pt }
+.t1 tr.grp td { background: var(--light); font-size: 24pt; font-weight: 700; padding-top: 1mm; padding-bottom: 1mm }
+.t1 th:first-child { border-left: 3mm solid var(--navy) }
+.t1 tr.ours td:first-child { border-left: 3mm solid var(--gold) }
+.t1 tr.other td:first-child { border-left: 3mm solid #8F97A6 }
+.s5 { margin: 4mm 0 0 }
+.katex { font-size: 1em }
+.maths .katex-display { overflow: visible; white-space: nowrap; margin: 4mm 0; text-align: left }
+.maths .katex-display > .katex { text-align: left; white-space: nowrap }
+.intro { margin-bottom: 4mm }
+.start { display: flex; gap: 10mm; border: 1.5pt solid #c6cad6; border-radius: 4mm; padding: 2mm 6mm; align-items: center }
+.sl { width: 475mm; flex: none }
+.ndviline { font-size: 28pt }
+.sr { flex: 1 }
+.st6 th, .st6 td { padding: .5mm 1.5mm; text-align: right; border-bottom: 1.5pt solid #c6cad6; font-variant-numeric: tabular-nums }
+.st6 td:first-child { text-align: left; font-weight: 700 }
+.avg { margin-top: 1.5mm }
+.intro { margin-bottom: 3mm }
+.cards { display: grid; grid-template-columns: 473mm 473mm; gap: 5mm 14mm; margin-top: 4mm }
+.card { background: var(--light); border-radius: 4mm; padding: 4mm 5mm; display: flex; gap: 4mm; line-height: 1.2 }
+.work { width: 259mm; flex: none; display: flex; flex-direction: column }
+.side { width: 200mm; flex: none }
+.side .chart { margin: 0 auto }
+.ctitle { font-weight: 700; color: var(--navy); font-size: 29pt; margin-bottom: 1mm }
+.formula { font-size: 34pt }
+.subst { font-size: 28pt }
+.work .katex-display { margin: 4mm 0 0 !important }
+.work .out { margin-top: auto }
+.outgap { flex: none; height: 6mm }
+.out { font-weight: 700; border-left: 2mm solid var(--gold); padding-left: 4mm; margin-top: auto }
+.where { font-size: 23pt; line-height: 1.2; margin-top: 2mm }
+.nw { white-space: nowrap }
+
+.callout { border: 3pt solid var(--gold); border-radius: 4mm; text-align: center; font-size: 40pt; font-weight: 700; padding: 2mm }
+.trio { display: grid; grid-template-columns: repeat(3, 310.7mm); gap: 14mm }
+.trio.second { margin-top: 5mm }
+.head { font-size: 29pt; font-weight: 700; line-height: 1.2; color: var(--navy); margin-bottom: 2mm }
+.panels { display: flex; justify-content: space-between }
+.panels figcaption { font-size: 23pt; font-weight: 700; text-align: center; height: 10mm; white-space: nowrap }
+.panels img { width: 153mm; height: 102mm; object-fit: cover }
+.banner { background: var(--red); color: #fff; font-weight: 700; font-size: 29pt; text-align: center; border-radius: 2mm; margin-bottom: 2mm }
+
+.r9 .cell { background: var(--light); border-radius: 4mm; padding: 0 0 4mm }
+.r9 .cell > p, .r9 .cell > ul { margin-left: 4mm; margin-right: 4mm }
+.r9 .cell > ul { padding-left: 8mm }
+.r9 .third:first-child { width: 384mm }
+.r9 .third:nth-child(2) { width: 272mm }
+.r9 .third:nth-child(3) { width: 276mm }
+.fig10 img { width: 153mm; height: 102mm }
+
+.refs { font-size: 20pt; line-height: 1.25 }
+.rtitle { background: var(--navy); color: #fff; font-size: 29pt; font-weight: 700; padding: 1mm 6mm; border-radius: 3mm; margin-bottom: 3mm }
+.rcols { columns: 4; column-gap: 12mm }
+.rcols p.credits { column-span: all; margin: 3mm 0 0 }
+.rcols p { margin-bottom: 2mm; break-inside: avoid; overflow-wrap: anywhere }
+
+#R1b, #R2 { margin-top: 7mm }
+.fig8 { margin-top: 6mm }
+.banner { line-height: 1.15; margin-bottom: 1mm }
+.r9 .third:first-child { width: 304mm }
+.r9 .third:nth-child(2) { width: 400mm }
+.r9 .third:nth-child(3) { width: 228mm }
+.r5 .cap + .bar.second { margin-top: 8mm }
+.r9 .cell > p.ol { margin-bottom: 0 }

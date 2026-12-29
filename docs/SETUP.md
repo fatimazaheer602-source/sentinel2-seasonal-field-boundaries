@@ -246,6 +246,8 @@ Needs Node.js (v20 was used), Google Chrome or Chromium (`google-chrome` on the 
 npm install
 ```
 
+`docs/poster-v3/` is the current poster, and `docs/poster/` and `docs/poster-v2/` are earlier versions.
+
 Poster 2 (`docs/poster-v2/`, A0 portrait; the current poster):
 
 ```

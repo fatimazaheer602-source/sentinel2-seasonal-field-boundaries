@@ -6,7 +6,7 @@ a short "greenness over the season" curve, and groups neighbouring pixels that b
 trained and no GPU is needed. A few settings are chosen on labelled validation chips, and then frozen before the
 test chips are scored.
 
-![Poster preview](docs/poster-v2/poster-preview.png)
+![Poster preview](docs/poster-v3/poster-preview.png)
 
 ## Summary
 
@@ -15,6 +15,12 @@ the single best month (July). On Austrian chips, with the settings left exactly 
 was smaller but still clear (+0.1035 vs +0.1432). The method is not a finished field mapper: it often merges neighbouring fields into one and rarely
 recovers very small fields. The results below are the honest numbers, including where it loses to a simple
 baseline.
+
+## Demo video
+
+[![Demo video: the web map in side-by-side view](docs/demo-video/demo-thumbnail.jpg)](https://drive.google.com/file/d/1F09icmjlxlsNsQgNLhbsEbrZ75z2cEbA/view?usp=sharing)
+
+A four-minute walkthrough of the web map: France, Austria, Punjab and the large areas, the dashboard and the full details page. [https://drive.google.com/file/d/1F09icmjlxlsNsQgNLhbsEbrZ75z2cEbA/view?usp=sharing](https://drive.google.com/file/d/1F09icmjlxlsNsQgNLhbsEbrZ75z2cEbA/view?usp=sharing)
 
 ## Why it matters
 
@@ -110,10 +116,11 @@ rebuilding the poster. On Windows use `.venv\Scripts\python` in place of `.venv/
 
 ## Where to start reading
 
-1. The poster: [`docs/poster-v2/poster.pdf`](docs/poster-v2/poster.pdf)
-2. The demo tutorial: [`docs/tutorial/demo-tutorial.md`](docs/tutorial/demo-tutorial.md)
-3. The decisions and why: [`docs/decisions/`](docs/decisions/)
-4. The worked maths: [`docs/worked-maths/worked-maths.md`](docs/worked-maths/worked-maths.md)
+1. The demo video: [watch on Google Drive](https://drive.google.com/file/d/1F09icmjlxlsNsQgNLhbsEbrZ75z2cEbA/view?usp=sharing)
+2. The poster: [`docs/poster-v3/poster.pdf`](docs/poster-v3/poster.pdf)
+3. The demo tutorial: [`docs/tutorial/demo-tutorial.md`](docs/tutorial/demo-tutorial.md)
+4. The decisions and why: [`docs/decisions/`](docs/decisions/)
+5. The worked maths: [`docs/worked-maths/worked-maths.md`](docs/worked-maths/worked-maths.md)
 
 ## Data and credit
 
