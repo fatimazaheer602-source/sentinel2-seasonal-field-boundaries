@@ -78,17 +78,52 @@ Square brackets are 95% confidence intervals unless stated. Full tables are in
 
 The Django and Leaflet web map shows the delineated fields on France (validation tiles), Punjab (unscored) and three
 large areas (Sahiwal, Beauce, Marchfeld), with an overview page, a reading guide, a dashboard and full details. The
-Austria test-tile run is not shipped in the project ZIP (its reference outlines come from the test split), so the
+Austria test-tile run is not shipped in the dataset ZIP (its reference outlines come from the test split), so the
 Austria card is hidden in the app as shipped; the Austria results are in the tables and the Full details page. See [`docs/SETUP.md`](docs/SETUP.md) to run it.
 A step-by-step tour with screenshots is in [`docs/tutorial/demo-tutorial.md`](docs/tutorial/demo-tutorial.md).
 
 ![Side-by-side view in the web map](docs/tutorial/img/04-france-side-by-side.png)
+
+## The dataset
+
+| | |
+|---|---|
+| File | `sentinel2-seasonal-field-boundaries-dataset.zip` |
+| Download size | 5.24 GB (5,244,167,029 bytes); 5.43 GB after unpacking |
+| Free disk space needed | about 11 GB while the script runs (ZIP and unpacked files) |
+| Link | <https://drive.google.com/open?id=1s4hbbZT5V7Su5gSs0iL2nH10tx2_NDbU> |
+| sha256 | `3c5e98107a432c3e59f1bebcbf6749ce979ddf08444f1c1e4d82e80d7cfb5f52` |
+
+What it holds:
+
+- Sentinel-2 image chips (six monthly images each) and reference masks of the validation split: 281 French chips
+  with masks, and 305 Austrian image chips with 272 masks.
+- Ten Slovenian training-split chips with masks, used only for one qualitative figure.
+- The prepared display files of the web map.
+- Image composites of the three large areas and the six Punjab tiles.
+- Small reference files (district and country outlines, the published split list) and `data/SHA256SUMS.txt`.
+
+No test-split images, reference masks or reference data are included. Each test split was read once, after the
+settings were frozen, and is closed. Two small files give only the geographic extents of test chips, to show that
+the large areas do not overlap them.
 
 ## Quick start
 
 ```
 python3 -m venv .venv
 .venv/bin/python -m pip install --only-binary=:all: -r requirements.lock
+```
+
+Then download the dataset (see [The dataset](#the-dataset)). On Linux:
+
+```
+sh download_data.sh
+```
+
+On Windows:
+
+```
+download_data.bat
 ```
 
 Then follow [`docs/SETUP.md`](docs/SETUP.md): it covers getting the data, running the web app, the tests and
@@ -111,7 +146,7 @@ rebuilding the poster. On Windows use `.venv\Scripts\python` in place of `.venv/
 | `results/` | Tables, figures and hashed read-outs of each test read |
 | `tests/` | Test suite for the pipeline (synthetic data only) |
 | `docs/` | Poster, tutorial, decisions, design notes, research, [`PROJECT-NOTES.md`](docs/PROJECT-NOTES.md) (detailed internal notes) |
-| `data/` | Data folders (only the small reference files under `data/` are tracked in git; the rest comes from the ZIP or the download scripts, see [`docs/SETUP.md`](docs/SETUP.md)) |
+| `data/` | Data folders (only the small reference files under `data/` are tracked in git; the rest comes from the dataset ZIP through `download_data.py`, see [`docs/SETUP.md`](docs/SETUP.md)) |
 | `notebooks/` | Exploration only |
 
 ## Where to start reading

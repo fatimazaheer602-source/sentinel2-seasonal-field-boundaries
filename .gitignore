@@ -48,6 +48,7 @@ sealed/
 
 # Archives
 *.zip
+*.part
 
 # Operating system, editor and tool folders
 .DS_Store

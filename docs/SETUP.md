@@ -39,18 +39,37 @@ packages; the checks on frozen settings then refuse to run and part of `tests` f
 
 The code never reads from a hardcoded data path. Data is expected under `data/`. There are two ways to get it.
 
-### 3a. The full project ZIP (recommended)
+### 3a. Download the dataset (recommended)
 
-Download `sentinel2-seasonal-field-boundaries-full.zip` from Google Drive (the link is given with the submission).
-It contains this repository plus the data the demo and the validation steps need:
+On Linux:
+
+```
+sh download_data.sh
+```
+
+On Windows (Command Prompt):
+
+```
+download_data.bat
+```
+
+The script checks the free disk space (about 11 GB is needed while it runs), downloads
+`sentinel2-seasonal-field-boundaries-dataset.zip` (5.24 GB), checks its size and sha256, unpacks it into `data/` and
+then deletes the ZIP. If it is interrupted, run it again: it continues where it stopped. `--keep-zip` keeps the ZIP
+and `--verify` checks every unpacked file.
+
+If the download fails, download the file in a web browser from <https://drive.google.com/open?id=1s4hbbZT5V7Su5gSs0iL2nH10tx2_NDbU>
+and run `sh download_data.sh --zip /path/to/sentinel2-seasonal-field-boundaries-dataset.zip` (Windows:
+`download_data.bat --zip C:\path\to\sentinel2-seasonal-field-boundaries-dataset.zip`).
+
+The dataset holds the data the demo and the validation steps need:
 
 - `data/processed/demo/`: the prepared display files the web map serves,
 - `data/interim/`: the large-area mosaics and the Punjab tiles,
 - `data/raw/ai4boundaries/`: the validation image chips and masks (France, Austria), plus 10 Slovenian
   training-split chips used only for the qualitative stress figure.
 
-Unzip it, and the data is in place. Then continue at section 4. Keep the test-split chips out of any copy you share
-(see 3b).
+It holds no test-split images or reference masks. When it is unpacked, continue at section 4.
 
 ### 3b. Re-download from the source
 
@@ -89,7 +108,7 @@ results you need are already in `results/test/read_1/` and `results/at/test/read
 
 The demo's prepared display files (`data/processed/demo/`) and the mosaics are produced by the build steps in
 section 6. Re-creating them from scratch also needs Sentinel-2 composites that are not downloadable with the
-scripts above. Use the ZIP for those.
+scripts above. Use the dataset ZIP for those.
 
 ## 4. Run the web app
 
@@ -116,10 +135,10 @@ Open <http://127.0.0.1:8000/>. Use `127.0.0.1` or `localhost`; the server reject
 What each run is: `val` is the French validation tiles, `pk` the six unscored Punjab tiles, and `mosaic-pk`,
 `mosaic-fr`, `mosaic-at` the three 10 km large-area blocks (Sahiwal, Beauce, Marchfeld). Loading a run twice
 replaces it, so repeating a command is safe. If a checksum does not match, the command refuses the whole run:
-unzip again, and do not edit the files. There is also an optional `data/processed/demo/synthetic/` run (two
+unpack the dataset ZIP again, and do not edit the files. There is also an optional `data/processed/demo/synthetic/` run (two
 synthetic tiles) that can be loaded the same way if its folder is present.
 
-The Austrian test run (`data/processed/demo/at-test/`) is deliberately not in the ZIP, because its reference
+The Austrian test run (`data/processed/demo/at-test/`) is deliberately not in the dataset ZIP, because its reference
 outlines come from the test split. Without it, the Austria card on the start screen and the Austria navigation link
 are hidden, so the app as shipped shows France (validation tiles), Punjab and the three large areas (the Marchfeld
 block is in Austria, but it is listed under Large areas). The Austria test results are in
@@ -155,7 +174,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -I -B -m pytest -p no:
 
 The main suite (`tests/`) uses synthetic data only and takes a few minutes (383 tests).
 
-Expected on a fresh checkout without the ZIP data (counts as observed when this guide was written):
+Expected on a fresh checkout without the dataset ZIP data (counts as observed when this guide was written):
 
 | Suite | Result |
 |---|---|
