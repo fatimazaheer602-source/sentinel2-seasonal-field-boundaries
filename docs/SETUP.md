@@ -76,7 +76,7 @@ It holds no test-split images or reference masks. When it is unpacked, continue 
 Chips come from the AI4Boundaries open-data server of the European Commission Joint Research Centre. The official
 URL list is already in the repository:
 `data/raw/ai4boundaries/ai4boundaries_ftp_urls_sentinel2_split.csv`. Downloads resume if interrupted, and every file
-is verified. Do not download the dataset zips: fetch chips with these scripts.
+is verified. Do not download the source server's dataset zips: fetch chips with these scripts.
 
 France, validation split (images and masks):
 

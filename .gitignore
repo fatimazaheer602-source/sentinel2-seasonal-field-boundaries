@@ -15,6 +15,9 @@ db.sqlite3
 data/raw/**
 data/interim/**
 data/processed/**
+# Files the dataset ZIP unpacks directly into data/
+data/SHA256SUMS.txt
+data/DATASET_README.txt
 # Directories must be re-included so that the files below can be re-included
 !data/raw/**/
 !data/interim/**/
